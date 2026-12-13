@@ -1,0 +1,792 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.2cm]{geometry}
+\usepackage{fontspec}
+\usepackage[english, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage[colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{postulate}[theorem]{Postulate}
+\newtheorem{condition}[theorem]{Structural Condition}
+
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+
+\title{\textbf{Standard Model Structure from $SU(2)_8$ Entanglement Renormalization}}
+
+\author{
+  \textbf{Kent Abe}\\
+  Independent Researcher, Japan\\
+  ORCID: \href{https://orcid.org/0009-0007-3800-2342}{0009-0007-3800-2342}\\
+  \texttt{nerosbay@gmail.com}
+}
+
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+While the Standard Model (SM) of particle physics agrees with high-energy experiments to remarkable precision, it requires at least 19 continuous free parameters (excluding neutrino masses and mixings) as external inputs, leaving unexplained the global quotient structure of its gauge group, the number of fermion generations, the three gauge couplings, the quantum numbers and self-coupling of the Higgs doublet, and the fermion mass hierarchies and mixing angles. In this work, we construct a mathematical physics framework in which these internal algebraic structures and low-energy dimensionless constants co-emerge as the long-wavelength effective theory of a single, arithmetically determined discrete structure: a $(3+1)$-dimensional foliated string-net Multi-scale Entanglement Renormalization Ansatz (MERA) tensor network built on the modular tensor category $SU(2)_8$ with bond dimension $\chi = 9 = 3 \times 3$.
+
+In prior literature, the geometric polar angle $45^\circ$ (Foot 1994) and rational phase $2/9\text{ rad}$ (Brannen 2006) in Koide's charged-lepton mass relation, rational Koide extensions for quarks (Kartavtsev 2011; Kleppe 2025), internal matrix-algebra derivations of the Standard Model global quotient $/\mathbb{Z}_6$ and off-diagonal Higgs connections (Baez \& Huerta 2010; Todorov \& Dubois-Violette 2018), the ultraviolet (UV) flat criticality boundary condition $\lambda_H = \beta_{\lambda_H} = 0$ (Shaposhnikov \& Wetterich 2010), and Tri-bimaximal-Cabibbo lepton mixing (King 2012) were proposed independently in disconnected contexts. The central contribution of this paper is to prove algebraically that all of these structures co-emerge without adjustable continuous dimensionless parameters from the single modular category $SU(2)_8$ ($k = 8, \chi = 9$) and its coarse-grained bond endomorphism algebra $\mathrm{End}(\mathcal{H}_9^{\mathrm{eff}})$, and---fixing only seven external reference scales and threshold inputs ($M_P, M_Z, v_\mu, m_e, \Delta m_{21}^2, \Delta m_{31}^2$, and the five-flavor hadronic dispersion integral $\Delta\alpha_{\mathrm{had}}^{(5)}(M_Z^2)$)---to evaluate 19 representative SM and electroweak observables (Table~\ref{tab:obs19}) without ad-hoc fitting constants under a single UV boundary postulate identifying the bare minimal plaquette stiffness with the total squared quantum dimension $\mathcal{D}^2(8) = 10(3+\sqrt{5}) \approx 52.3607$ of the Levin--Wen zero-flux modular-$S$ projector.
+
+To ensure methodological rigor, we strictly separate (I) \textbf{purely algebraic theorems} (30 formal theorems) verified with zero unproven assumptions (\texttt{0 sorry}) using only the standard Lean 4 kernel (\texttt{su2\_8\_mera\_sm.lean}) from (II) \textbf{UV boundary postulates and structural ans\"{a}tze} governing string-net condensation and continuum renormalization matching, numerically validated via an exhaustive $SU(2)_8$ quantum-$6j$ pentagon/hexagon checker and a self-consistent 8-variable two-loop renormalization group and two-loop pole-mass matching solver (\texttt{su2\_8\_mera\_sm.py}). Quantitative blind predictions and falsification criteria for upcoming experiments (Hyper-Kamiokande, DUNE, JUNO, Euclid, LEGEND-1000/nEXO null tests, HL-LHC, ADMX, XLZD) are presented alongside three well-defined mathematical open problems required for a complete microscopic tensor-contraction reduction.
+\end{abstract}
+
+\section{Introduction and Discrete MERA Foundation: Uniqueness of $SU(2)_8$ ($\chi = 9$)}
+
+\subsection{Background, Fragmented Prior Structures, and Methodological Hierarchy}
+
+The Standard Model (SM) accurately describes known microscopic matter and non-gravitational interactions, yet offers no internal answer to several structural questions: (i) why physical spacetime is $(3+1)$-dimensional and chiral matter comes in three generations; (ii) why the gauge group assumes the global quotient $[SU(3)_C \times SU(2)_L \times U(1)_Y]/\mathbb{Z}_6$ with 16 Weyl fermions per generation carrying specific fractional hypercharges that cancel all local and global anomalies; (iii) why the elementary scalar sector consists solely of a single Higgs doublet $(\mathbf{1}_C, \mathbf{2}_L)_{Y=+1/2}$ whose electroweak scale $\Lambda_{EW} \sim 10^2\text{ GeV}$ maintains a 17-order-of-magnitude hierarchy below the Planck mass $M_P \sim 10^{19}\text{ GeV}$ while avoiding electroweak vacuum decay instability up to the Planck cutoff; and (iv) why the gauge couplings, fermion mass ratios, and mixing matrices take their observed values. Extra-dimensional compactifications in string theory face a vast moduli landscape, whereas traditional $SU(5)$ or $SO(10)$ Grand Unified Theories (GUTs) confront rapid gauge-mediated proton decay and doublet-triplet Higgs splitting problems.
+
+Over the past four decades, however, intriguing discrete and algebraic regularities among SM parameters have been uncovered in separate contexts. First, Koide's charged-lepton relation $Q_\ell = 2/3$~\cite{Koide1982,Koide1983PLB,Koide1983PRD} was geometrized as a $45^\circ$ polar angle between generation vectors by Foot~\cite{Foot1994}, while Brannen and \.{Z}enczykowski noticed that its cyclic phase matches the rational angle $\delta_\ell = 2/9\text{ rad}$ within experimental precision and induces a negative square-root eigenvalue $-\sqrt{m_1}$ for neutrinos~\cite{Brannen2006,Zenczykowski2012} (while raising a well-known radiative QED puzzle between running and pole masses; Sumino~\cite{Sumino2009}). Second, quark Koide ratios evaluated at a common perturbative renormalization scale approach simple rational values $Q_d \approx 3/4$ and $Q_u \approx 8/9$ (Kartavtsev; Kleppe~\cite{Kartavtsev2011,Kleppe2025}). Third, internal matrix-algebra models have studied how $S(U(2)\times U(3)) \cong [SU(3)_C \times SU(2)_L \times U(1)_Y]/\mathbb{Z}_6$ and an off-diagonal Higgs doublet arise from finite algebras (Baez \& Huerta; Todorov \& Dubois-Violette~\cite{BaezHuerta2010,TodorovDV2018}). Fourth, asymptotic-safety and SM criticality analyses studied flat Higgs criticality $\lambda_H = \beta_{\lambda_H} = 0$ near the Planck scale (Shaposhnikov \& Wetterich; Degrassi \textit{et al.}; Buttazzo \textit{et al.}~\cite{ShaposhnikovWetterich2010,Degrassi2012,Buttazzo2013}). Fifth, discrete $A_4$ flavor symmetry combined with a leading Cabibbo-sized rotation yields Tri-bimaximal-Cabibbo lepton mixing (King~\cite{King2012}).
+
+Previously, these five insights remained disconnected empirical patterns or isolated algebraic models: no single microscopic principle explained why the denominator $9$ governs the lepton phase, why $\{3, 4, 9\}$ appear in rational Koide deficits, how the $/\mathbb{Z}_6$ quotient, single Higgs doublet, and top-Yukawa-saturated criticality emerge without postulating exceptional Jordan or octonionic algebras, or what sets the UV initial values of the three gauge couplings. The purpose of this paper is to demonstrate that in a string-net MERA tensor network built on modular tensor categories $SU(2)_k$, the uniquely selected \textbf{minimal odd composite bond dimension $\chi = 9 = 3 \times 3$ (level $k = 8$)} serves as the common discrete algebraic origin generating all of these structures simultaneously together with the bare UV plaquette stiffness $\mathcal{D}^2(8) = 10(3+\sqrt{5})$.
+
+To ensure transparent parameter accounting, we explicitly delineate external reference inputs and independent degrees of freedom at the outset. Within this framework, \textbf{zero adjustable continuous dimensionless parameters} are introduced to evaluate the 19 representative dimensionless ratios, coupling constants, mixing parameters, and electroweak observables listed in Table~\ref{tab:obs19}. Converting dimensionless predictions into physical units, fixing absolute neutrino oscillation scales, and matching across non-perturbative low-energy QCD to the Thomson limit use exactly seven external reference inputs: the Planck mass $M_P \equiv G^{-1/2} = 1.220890 \times 10^{19}\text{ GeV}$, the $Z$-pole reference scale $M_Z = 91.1880\text{ GeV}$, the Fermi-constant electroweak VEV $v_\mu \equiv (\sqrt{2}G_\mu)^{-1/2} = 246.21964\text{ GeV}$, the electron pole mass $m_e = 0.51099895\text{ MeV}$, the solar and atmospheric neutrino squared-mass splittings $(\Delta m_{21}^2, \Delta m_{31}^2) = (7.41 \times 10^{-5},\, 2.507 \times 10^{-3})\text{ eV}^2$, and the five-flavor hadronic dispersion integral $\Delta\alpha_{\mathrm{had}}^{(5)}(M_Z^2) = 0.02768$. No experimental values of the derived top or Higgs pole masses and no empirical fit constants are fed into the zero-threshold (\texttt{[0-th]}) predictions. To avoid conflating the 19 continuous free parameters of the canonical SM with the 19 representative observables in Table~\ref{tab:obs19}, note their exact accounting: items 1--3 ($Q_\ell, Q_d, Q_u$) are algebraically determined consistency invariants of the six intra-generation mass ratios in items 4--9, while two inter-sector absolute Yukawa scales ($m_e/v_\mu$, referenced here via the external $m_e$ input, and $m_b/v_\mu$, bracketed in RGE running by $y_b \sim y_t/\chi^2$ and posed for exact contraction in Problem~3) remain to be derived from first principles; conversely, Table~\ref{tab:obs19} predicts five quantities outside or set by hand in the 19-parameter SM---the non-perturbative electroweak bion scale $\Lambda_{EW}$ (item~13), the three PMNS lepton mixing angles (item~16), and tree-level $\bar{\theta}_{QCD} = 0$ (item~19). Furthermore, our exposition strictly separates two methodological tiers:
+
+\begin{enumerate}
+  \item \textbf{Layer I (Formally Verified Purely Algebraic Theorems --- 30 Theorems in Lean 4):} Minimal uniqueness of $k = 8$ ($\chi = 9 = 3 \times 3$) over all natural numbers from oddness and nontrivial compositeness alone together with the discrete gap to $k = 14$ ($\chi = 15$); full commutative ring axioms (including multiplicative associativity) in $\mathbb{Z}[c]/(c^4-5c^2+5)$ and exact Verlinde/Chebyshev recursion proofs of $d_2 = 1 + \sqrt{5}$ (selecting the unique positive unitary Galois branch), $d_{9/2} = 0$, $\mathcal{D}^2(8) = 10(3+\sqrt{5})$, $\mathcal{D}_{\mathrm{low}}^2 : \mathcal{D}_{\mathrm{high}}^2 = 2 : 3$, unnormalized modular $S$-matrix involution $\tilde{S}^2 = \mathcal{D}^2(8)\hat{I}_9$, and Levin--Wen zero-flux plaquette projector stiffness $\sum_{2s=0}^8 d_s \tilde{S}_{2s,2j} = \mathcal{D}^2(8)\delta_{j,0}$; unique selection of $Q_L \oplus d_R$ on $\mathcal{H}_9^{\mathrm{eff}}$ from $\det\rho_9 = 1$, forced sixth-root quantization of arbitrary rational phases, and cyclic group isomorphism $\ker\rho_9 = \ker\overline{\rho}_{16} \cong \mathbb{Z}_6$; duplicate-free emergence of all 16 Weyl fermions per generation with matching left/right electromagnetic charges $Q_{EM}$ and exact cancellation of all six anomalies (upgrading $[SU(3)_C]^3$ to explicit cubic Cartan traces of $2\sqrt{3}T_8^C$ alongside Witten's global $SU(2)_L$ check); explicit $3 \times 3$ complex matrix involution and $\mathbb{Z}_2$-graded Lie bracket closure of $i\mathfrak{su}(3)_{EW}$ into a 4D even electroweak gauge subalgebra (excluding extra $Z'$ bosons) and a 4D odd single Higgs doublet $\Phi_H$; exact baryon conservation $\Delta B = 0$, algebraic exclusion of $SU(5)$ leptoquarks $(X, Y)$, and $24 + 8 + 32 = 64$ $G_{\mathrm{SM}}$ chiral/hypercharge decomposition of $(\mathbf{8}_C, \mathbf{8}_{EW})$ across all 81 endomorphisms in $\mathrm{End}(\mathcal{H}_9^{\mathrm{eff}})$; assumption-free derivation of $SU(3)_C$ and $U(1)_{EM}$ vector parity and quadratic chiral supertraces $(0, 0, +2, -2)$ per generation; and all-integer uniqueness of $N = 3$ ($\chi = 9$) in the rational Koide subspace formula. Every theorem in Layer I is machine-checked in Lean 4 (\texttt{su2\_8\_mera\_sm.lean}, \texttt{v4.36.0}) without external libraries (\texttt{Mathlib}), custom axioms, or unproven holes (\texttt{0 sorry}).
+  \item \textbf{Layer II (Condensation \& UV Boundary Postulates, Structural Ans\"{a}tze, and Multi-Loop Verification):} The multi-plaquette condensation map from anyon fusion labels $\mathcal{H}_9$ onto the internal fiber $\mathcal{H}_9^{\mathrm{eff}} \cong \mathcal{V}_C \otimes \mathcal{V}_{EW}$, thirteen \textbf{Tier 1} observables evaluated under the UV plaquette stiffness postulate $\alpha_{\mathrm{bare}}^{-1}(\mu_{UV}) = \mathcal{D}^2(8)$ with chiral ribbon-framing projection $(0, -3, +3)$ and projected $\mathbb{Z}_9$ slab bion ansatz, and six \textbf{Tier 2} quark-sector observables incorporating Casimir, phase-screening, and spatial projection ans\"{a}tze. Layer II is validated via \texttt{su2\_8\_mera\_sm.py}, which exhaustively checks all $SU(2)_8$ quantum-$6j$ pentagon and hexagon identities to machine epsilon, verifies $+2\pi/3$ $\mathbb{Z}_3$ central-flux generation alignment without post-hoc sorting, and solves the self-consistent 8-variable two-loop SM renormalization group equations (RGEs), analytic two-loop pole-mass matching, and UV gauge/Yukawa/quartic lattice threshold diagnostics. Remaining microscopic reductions are formulated as three open mathematical problems in Section~\ref{sec:open}.
+\end{enumerate}
+
+Let us clarify the scope of our formal verification and its distinction from contemporaneous efforts. Initiatives such as \texttt{HepLean}/\texttt{PhysLean}~\cite{ToobySmith2025,MoellerKrishnamachari2026} digitize continuum Lie groups and high-energy physics theorems within Lean 4 (\texttt{Mathlib}). Layer I of the present work (\texttt{su2\_8\_mera\_sm.lean}) does not claim to formalize continuum manifold QFT or dynamical coarse-graining of quantum-$6j$ tensors; rather, it provides a dependency-free kernel verification of the arithmetic uniqueness, cyclotomic modular-$S$ projector algebra, finite-dimensional representation and Lie-bracket algebra, and anomaly cancellation of the discrete skeleton, while dynamical continuum contraction is isolated in Section~\ref{sec:open}. Moreover, compared with qutrit ($\chi = 3$) lattice explorations of three spatial dimensions and Koide phases, setting $\chi = 3$ directly leaves insufficient internal degrees of freedom for the SM gauge algebra; identifying the minimal odd composite solution $\chi = 9 = 3 \times 3$ ($SU(2)_8$) simultaneously extracts the bare stiffness $\mathcal{D}^2(8)$ and the gauge-Higgs structure of $\mathrm{End}(\mathcal{H}_9^{\mathrm{eff}})$.
+
+\subsection{Planck UV Root Boundary $Q_0$ and Background-Independent Quantum-Group Network}
+
+The Multi-scale Entanglement Renormalization Ansatz (MERA; Vidal~\cite{Vidal2007}) represents long-range quantum entanglement through hierarchical layers of local unitary disentanglers $u$ and coarse-graining isometries $w$. Tracing the inverse coarse-graining (state-generation) flow along renormalization depth $\tau \in \mathbb{Z}_{\ge 0}$ from UV to IR, our foundational premise is that the UV terminus $\tau = 0$ closes on a minimal-complexity topological root boundary state $\lvert Q_0 \rangle$. By the Cobordism Conjecture in quantum gravity (McNamara \& Vafa~\cite{McNamaraVafa2019}), consistency requires trivial global cobordism ($\Omega_d^{\mathrm{QG}} = 0$), meaning spacetime manifolds must admit closure by end-of-the-world topological defects; $\lvert Q_0 \rangle$ realizes this minimal cobordism closure.
+
+No prior continuum background metric or fixed geometric lattice is assumed. The primitive algebraic datum consists solely of the fusion matrices ($F$-symbols) and braiding matrices ($R$-symbols) of the modular tensor category $SU(2)_k$ associated with the root-of-unity quantum group $U_q(\mathfrak{su}(2))$ at
+\begin{equation}
+  q = \exp\left(\frac{2\pi i}{k+2}\right), \qquad q^{1/2} = \exp\left(\frac{i\pi}{k+2}\right) \qquad (k \in \mathbb{Z}_{\ge 1}),
+\end{equation}
+where $q$ follows the Chern--Simons convention and $q^{1/2}$ defines quantum integers $[n]_q = (q^{n/2}-q^{-n/2})/(q^{1/2}-q^{-1/2})$. The underlying topological state sum is invariant under Pachner retriangulations, while the hierarchical MERA graph emerges as a canonical gauge-fixing minimizing state-preparation circuit complexity ($\delta\mathcal{C}_{\mathrm{circuit}} = 0$; at the level of local fusion trees, minimal nontrivial hierarchical coarse-graining corresponds to binary branching multiplicity $\gamma = 2$).
+
+\subsection{Arithmetic Uniqueness of $k = 8$ ($\chi = 9$) and Emergence of $(3+1)$D Spacetime and Three Generations}
+
+The modular tensor category $SU(2)_k$ possesses finitely many admissible anyon spin labels $j = 0, \tfrac{1}{2}, 1, \dots, \tfrac{k}{2}$ ($2j \in \{0, 1, \dots, k\}$). In string-net condensation (Levin \& Wen~\cite{LevinWen2003,LevinWen2005}) and string-net MERA (K\"{o}nig, Reichardt \& Vidal~\cite{KRV2009}), the state space carried by a single network edge (bond) is not an ordinary $SU(2)$ multiplet of dimension $2j+1$, but the Verlinde fusion-label space
+\begin{equation}
+  \mathcal{H}_\chi = \mathrm{span}\left\{\,\lvert j \rangle \;\middle|\; 2j \in \{0, 1, \dots, k\}\,\right\}, \qquad \chi \equiv \dim\mathcal{H}_\chi = \mathrm{rank}\big(SU(2)_k\big) = k + 1.
+\end{equation}
+Without assuming spacetime dimensionality, generation number, or gauge rank in advance, we impose three structural conditions on $(\chi, k)$:
+
+\begin{condition}[Admissible MERA Hardware; Lean 4: \texttt{AdmissibleMERA}]\label{cond:admissible}
+\leavevmode
+\begin{enumerate}
+  \item \textbf{Strict rank asymmetry under binary isometric branching (\texttt{IsOdd}):} Ordering link states by conformal weight $h_j$, minimal nontrivial binary branching ($\gamma = 2$) splits $\mathcal{H}_\chi = \mathcal{H}_{\mathrm{low}} \oplus \mathcal{H}_{\mathrm{high}}$ at the single-bond half-rank threshold $\theta = r/\chi = 1/2$ (Section~\ref{sec:foliated}). For any even bond dimension $\chi = 2m$ (such as qubit powers or $\chi = 4, 6$ at $k = 3, 5$), $\dim\mathcal{H}_{\mathrm{low}} = \dim\mathcal{H}_{\mathrm{high}} = m$ degenerates onto $\theta = 1/2$, failing to generate intrinsic rank asymmetry between branched low-spin matter/gauge channels and branch-skipping high-spin channels. Requiring strict non-degeneracy ($\dim\mathcal{H}_{\mathrm{low}} < \dim\mathcal{H}_{\mathrm{high}}$, no integer $r$ with $r/\chi = 1/2$) forces $\chi$ to be odd ($k$ even).
+  \item \textbf{Nontrivial tensor-product factorizability (\texttt{IsNontrivialComposite}):} For the condensed effective bond space to factorize into two nontrivial internal sectors $\mathcal{H}_\chi^{\mathrm{eff}} \cong \mathcal{V}_A \otimes \mathcal{V}_B$ ($\dim\mathcal{V}_A \ge 2, \dim\mathcal{V}_B \ge 2$), $\chi$ must be a nontrivial composite integer (excluding all primes $\chi = 2, 3, 5, 7, 11, 13, \dots$).
+  \item \textbf{Universal topological braiding (\texttt{IsFLWUniversal}):} By the Freedman--Larsen--Wang (FLW) theorem~\cite{FLW2002}, levels $k \in \{1, 2, 4\}$ whose spin-$1/2$ Jones braid representations fail to be dense in $SU(V)$ for $n \ge 4$ strands are excluded ($k \ge 1, k \notin \{1, 2, 4\}$; at $k = 8$, only the 3-strand sector has finite image whereas $n \ge 4$ braiding is topologically dense, ensuring universal quantum computation~\cite{FLW2002}).
+\end{enumerate}
+\end{condition}
+
+Notably, Conditions 1 and 2 alone determine the minimal solution $\chi = 9$ ($k = 8$), which then satisfies Condition 3 automatically:
+
+\begin{theorem}[Minimal Uniqueness of $k = 8, \chi = 9 = 3 \times 3$ and Discrete Gap; Lean 4: \texttt{odd\_composite\_min\_without\_flw}, \texttt{k8\_chi9\_admissible}, \texttt{admissible\_min\_unique}, \texttt{admissible\_gap\_9\_to\_15}]\label{thm:unique}
+Over all natural numbers $(k, \chi) \in \mathbb{N}^2$, Conditions 1 and 2 alone force $\chi \ge 9$, uniquely fixing the minimal bond dimension to $\chi = 9$ (level $k = 8$), which automatically satisfies Condition 3 ($8 \notin \{1, 2, 4\}$). Its nontrivial factorization is uniquely $a = 3, b = 3$ ($\chi = 3 \times 3$), and rejection of primes $\chi = 11, 13$ forces the next admissible solution to jump discontinuously to $\chi = 15 = 3 \times 5$ ($k = 14$).
+\end{theorem}
+
+\begin{proof}
+By Condition 2, $\chi = ab$ with $a, b \ge 2$. If $a = 2$ or $b = 2$, $\chi$ is even, violating Condition 1; thus $a \ge 3$ and $b \ge 3$, giving $\chi = ab \ge 9$. At $\chi = 9$, $k = \chi - 1 = 8$, satisfying Conditions 1, 2, and $8 \notin \{1, 2, 4\}$ (\texttt{odd\_composite\_min\_without\_flw}), with unique factor pair $(3,3)$. The only odd integers in $9 < \chi < 15$ are $11$ and $13$, both prime, so the next admissible bond dimension is $\chi \ge 15$ ($k = 14$). (Machine-verified over all $\mathbb{N}$ in \texttt{su2\_8\_mera\_sm.lean}, Module 1.)
+\end{proof}
+
+Here an essential physical bridge must be stated transparently. On a single bare link, the anyon basis $\{\lvert j\rangle\}_{2j=0}^8$ of $\mathcal{H}_9$ has non-uniform quantum dimensions $d_j \in \{1, 1.902, 2.618, 3.078, 3.236\}$ and obeys a strict $\mathbb{Z}_2$ integer/half-integer fusion-parity superselection split of $5 + 4$ states (distinct from the $6 \oplus 3$ chiral partition of $Q_L \oplus d_R$ in Section~\ref{sec:z6}), nor can single-layer Bais--Slingerland condensation of the unique nontrivial simple-current boson $j = 4$ ($d_4 = 1, \theta_4 = 1$) alone yield continuous $G_{\mathrm{SM}}$. Consequently, continuous gauge rotations cannot act as naive linear superpositions of bare single-edge $\lvert j\rangle$ labels; rather, following string-net condensation~\cite{LevinWen2005}, closed-loop vacuum fluctuations across coarse-grained multi-plaquette dressed defect cells (ribbon-operator algebras) reorganize blocked degrees of freedom onto an effective internal bond fiber (condensation map $\mathcal{U}_{\mathrm{cond}}: \mathcal{H}_9 \to \mathcal{H}_9^{\mathrm{eff}} \cong \mathcal{V}_C \otimes \mathcal{V}_{EW}$, $\dim\mathcal{V}_C = \dim\mathcal{V}_{EW} = 3$) where $\mathcal{V}_C$ aligns with isotropic 3D spatial vertex intertwiners while $\mathcal{V}_{EW}$ couples to oriented slab-boundary chiral branching (formulated explicitly as a Layer~II condensation ansatz whose microscopic derivation---including emergence of local $G_{\mathrm{SM}}$ Gauss-law projectors without gauge-variant relevant operators---is posed in Problem~1, Section~\ref{sec:open1}). Under this factorization, discrete rotational compatibility ($A_4 \subset SO(3) \subset SU(3)$) with $\mathcal{V}_C \cong \mathbb{C}^3$ fixes the spatial network dimension to $D_{\mathrm{space}} = 3$, yielding an emergent \textbf{$(3+1)$-dimensional physical spacetime} free of compact spatial extra dimensions, while the three orthogonal spatial-axis-oriented defect-folding modes $\{\lvert X\rangle, \lvert Y\rangle, \lvert Z\rangle\}$ transforming as the irreducible triplet $\mathbf{3}$ of $A_4 \subset SO(3)$ within $D_{\mathrm{space}} = 3$ span the generation space $\mathbb{C}^3_{\mathrm{gen}}$ ($N_{\mathrm{gen}} = D_{\mathrm{space}} = 3$). Stacking condensed 3D layers across the internal renormalization slab coordinate $\tau$ acts analogously in dimensional-reduction geometry to Quantum Link Models / D-theory (Brower, Chandrasekharan \& Wiese~\cite{Brower1999}---noting that whereas D-theory posits target-group covariant link algebras microscopically, here $G_{\mathrm{SM}}$ connections must emerge via $\mathcal{U}_{\mathrm{cond}}$), with weak effective coupling $g^2(\mu_*) = 4\pi/\mathcal{D}^2(8) \approx 0.24 \ll 1$ ($\mathcal{D}^2(8) \gg 1$) consistent with a deconfined continuum regime (Problem~1). Furthermore, the network exhibits \textbf{discrete rigidity} without continuous moduli in its total squared quantum dimension $\mathcal{D}^2(k) = \sum_{2j=0}^k d_j^2$ and modular $S$-matrix projector:
+
+\begin{proposition}[Three Fundamental Invariants of $SU(2)_8$, Ring Laws, Unitary Galois Branch, and Modular $S$-Matrix Projector; Lean 4: \texttt{zcyclo10\_comm\_ring\_laws}, \texttt{su2\_8\_exact\_quantum\_dimensions}]\label{prop:invariants}
+From $k = 8$ ($\chi = 9$) and binary branching multiplicity $\gamma = 2$ per spatial axis, three dimensionless invariants are uniquely fixed:
+\begin{equation}
+  \mathcal{D}^2(8) = \sum_{2j=0}^{8} d_j^2 = \frac{10}{2\sin^2(\pi/10)} = 10(3+\sqrt{5}) \approx 52.3606798, \quad \delta_\ell = \frac{\gamma}{\chi} = \frac{2}{9}\text{ rad}, \quad \phi = \arg(q^2) = \frac{2\pi}{5}\text{ rad}.
+\end{equation}
+In the quotient ring $\mathbb{Z}[c]/(c^4 - 5c^2 + 5)$ (verified to satisfy all commutative ring axioms including multiplicative associativity), the Verlinde recursion $d_{(n+2)/2} = c\,d_{(n+1)/2} - d_{n/2}$ ($d_0 = 1, d_{1/2} = c$) and Chebyshev sequence $U_n(c/2)$ ($U_0 = 0, U_1 = 1, U_{n+2} = c\,U_{n+1} - U_n$) algebraically prove: (i) $d_2 = 1 + (2c^2 - 5)$ and level-$8$ fusion truncation $d_{9/2} = 0$, so requiring $d_{1/2} = c > 0$ and $d_2 > 0$ purely algebraically selects $2c^2 - 5 = +\sqrt{5} > 0$ ($c = 2\cos(\pi/10)$, all $d_j > 0$) out of all four real roots $\pm 2\cos(\pi/10), \pm 2\cos(3\pi/10)$; (ii) $\sum_{n=0}^{8} d_{n/2}^2 = 10(3+\sqrt{5})$; and (iii) across all $81$ entries of the unnormalized modular $S$-matrix $\tilde{S}_{2s,2j} \equiv U_{(2s+1)(2j+1)}$, exact symmetry $\tilde{S}^T = \tilde{S}$, involution $\tilde{S}^2 = \mathcal{D}^2(8)\hat{I}_9$, and the Levin--Wen zero-flux plaquette projector identity $\sum_{2s=0}^8 d_s \tilde{S}_{2s,2j} = \mathcal{D}^2(8)\delta_{j,0}$. By contrast, the next admissible level $k = 14$ ($\chi = 15$) yields $\mathcal{D}^2(14) = 8/\sin^2(\pi/16) \approx 210.19$.
+\end{proposition}
+
+\begin{proof}
+By Eisenstein's criterion at $p = 5$, $\{1, c, c^2, c^3\}$ is a free $\mathbb{Z}$-basis of $\mathbb{Z}[c]/(c^4-5c^2+5)$; \texttt{zcyclo10\_comm\_ring\_laws} proves full ring associativity, commutativity, and distributivity of \texttt{zcMul}, and \texttt{su2\_8\_exact\_quantum\_dimensions} proves $s^2 = 5$ for $s \equiv 2c^2 - 5$, $d_2 = 1 + s$, $d_{9/2} = 0$, $\sum_{n=0}^8 d_{n/2}^2 = 10(3+s)$, $\tilde{S}^2 = 10(3+s)\hat{I}_9$, and $\sum_{a=0}^8 d_{a/2}\tilde{S}_{a,b} = 10(3+s)\delta_{b,0}$ with zero floating-point arithmetic. In any ordered real embedding, $d_2 = 1 + s > 0$ with $s^2 = 5$ forbids $s = -\sqrt{5} < -1$, while $d_{1/2} = c > 0$ excludes $c < 0$, uniquely selecting the positive unitary branch $c = +2\cos(\pi/10)$ (cross-checked in \texttt{su2\_8\_mera\_sm.py}). As shown in Section~\ref{sec:gauge_higgs}, $\mathcal{D}^2(8) \approx 52.36$ reproduces $\alpha_{EM}^{-1}(0) \approx 137.1$, whereas $\mathcal{D}^2(14) \approx 210.19$ gives $\alpha_{EM}^{-1}(0) \approx 467$, leaving $k = 8$ isolated.
+\end{proof}
+
+\subsection{$(3+1)$D Foliated MERA, Quantum-$6j$ Verification of $(w, u)$, and Canonical Orthogonal Subspaces}\label{sec:foliated}
+
+Extending string-net MERA~\cite{KRV2009} to higher dimensions requires distinguishing bulk topological phases: a single static 4D Euclidean Crane--Yetter--Walker--Wang (CYWW) manifold state sum~\cite{WalkerWang2012} is an invertible gapped TQFT in its 4D bulk whose dynamical anyon/gauge excitations reside on its 3D boundary. Accordingly, our architecture is not a static 4D Euclidean block, but a \textbf{foliated MERA tensor network in which 3D spatial string-net condensed (Levin--Wen) layers stack across discrete CYWW unitary reconnection and isometric branching steps}. Theorem~\ref{thm:unique} excludes compact spatial extra dimensions (Kaluza--Klein towers) so that the emergent physical spacetime on the IR boundary is $(3+1)$D Lorentzian spacetime $(x^0, \mathbf{x})$, whereas discrete MERA depth $\tau$ (and continuous scale $s = \tau\ln 2$ in Section~\ref{sec:cmera}) acts as an independent holographic internal scale (slab) coordinate hosting domain-wall chiral separation and anomaly inflow in Section~\ref{sec:chiral}.
+
+Microscopic isometries $w$ are fixed by $SU(2)_8$ quantum $6j$-symbols ($F$-matrices), and local disentanglers are unitary braiding reconnections
+\begin{equation}
+  u = F^\dagger R F \qquad (u^\dagger u = u u^\dagger = \hat{I}).
+\end{equation}
+Because $[10]_q = 0$ at $k = 8$, enforcing affine admissibility $j_a + j_b + j_c \le 8$ at all four fusion vertices bounds every Racah--Wigner quantum-factorial denominator argument to $\le 8$, constructing all $2,241$ nonempty $F$-blocks without $0/0$ singularities. In \texttt{su2\_8\_mera\_sm.py}, orthogonality across all $2,241$ blocks ($\lVert F^T F - \hat{I}\rVert_{\max} = 1.6 \times 10^{-15}$), disentangler unitarity ($\lVert u^\dagger u - \hat{I}\rVert_{\max} = 2.7 \times 10^{-15}$), \textbf{all $255,629$ pentagon identities (max error $1.8 \times 10^{-15}$)}, and \textbf{all $6,105 \times 2$ hexagon identities 1 \& 2 (max error $2.5 \times 10^{-15}$)} are verified at double-precision machine epsilon. The spin-$1$ ribbon twist eigenvalue
+\begin{equation}
+  \theta_j = \exp\left(\frac{2\pi i\, j(j+1)}{k+2}\right)\Bigg|_{j=1,\,k=8} = e^{2\pi i / 5}
+\end{equation}
+directly supplies the universal CP phase $\phi = 2\pi/5 \approx 1.2566371\text{ rad}$.
+
+Ordered by conformal weight $h_j = j(j+1)/10$ on each single-bond spectrum $\mathcal{H}_9$, partitioning a single parent bond symmetrically into $\gamma = 2$ non-degenerate child channels bounds the active low-weight branching input rank by $\lfloor \chi/\gamma \rfloor = \lfloor 9/2 \rfloor = 4$ (Lean: \texttt{canonical\_subspace\_ranks}), uniquely splitting $\mathcal{H}_9$ into strictly asymmetric canonical orthogonal subspaces:
+\begin{equation}
+  \mathcal{H}_9 = \mathcal{H}_{\mathrm{low}} \oplus \mathcal{H}_{\mathrm{high}}, \qquad \dim\mathcal{H}_{\mathrm{low}} = 4\ \ (2j \in \{0,1,2,3\}), \qquad \dim\mathcal{H}_{\mathrm{high}} = 5\ \ (2j \in \{4,5,6,7,8\}),
+\end{equation}
+with exact partial squared quantum dimensions verified in \texttt{ZCyclo10}:
+\begin{equation}
+  \mathcal{D}_{\mathrm{low}}^2 = \sum_{2j=0}^{3} d_j^2 = 4(3+\sqrt{5}), \qquad \mathcal{D}_{\mathrm{high}}^2 = \sum_{2j=4}^{8} d_j^2 = 6(3+\sqrt{5}), \qquad \mathcal{D}_{\mathrm{low}}^2 : \mathcal{D}_{\mathrm{high}}^2 = 2 : 3.
+\end{equation}
+Writing $\mathcal{W}(\mathbf{x}) = w_{\mathrm{branch}}\hat{P}_{\mathrm{low}}(\mathbf{x}) + \hat{I}_{\mathrm{skip}}\hat{P}_{\mathrm{high}}(\mathbf{x})$ ($\mathcal{W}^\dagger\mathcal{W} = \hat{I}_9$), where $w_{\mathrm{branch}}: \mathcal{H}_{\mathrm{low}} \to \mathcal{H}_9 \otimes \mathcal{H}_9$ spawns two active $\chi = 9$ child bonds whereas $\hat{I}_{\mathrm{skip}}: \mathcal{H}_{\mathrm{high}} \to \mathcal{H}_9 \otimes \mathbb{C}\lvert\varnothing\rangle$ forwards a single active $\chi = 9$ bond without spawning a second edge (here $\lvert\varnothing\rangle$ in $\bar{\mathcal{H}}_9 = \mathcal{H}_9 \oplus \mathbb{C}\lvert\varnothing\rangle$ is purely a graph-connectivity placeholder denoting an unspawned child edge rather than a 10th internal link state, so every active network bond strictly retains odd bond dimension $\chi = 9$), with cyclic half-lattice shifts along $\alpha(\tau) \in \{X,Y,Z\}$, the foliated MERA transfer amplitude is
+\begin{equation}
+  \mathcal{Z}_{\mathrm{MERA}} = \langle \Omega_{IR} \rvert \mathcal{T}_\tau \prod_{\tau} \left[ \left( \bigotimes_{\mathbf{x}'} u\left(\mathbf{x}' + \tfrac{1}{2}\hat{\mathbf{e}}_{\alpha(\tau)}, \tau\right) \right) \circ \left( \bigotimes_{\mathbf{x}} \mathcal{W}(\mathbf{x}) \right) \right] \lvert Q_0 \rangle.
+\end{equation}
+The three canonical dimensions $\dim\mathbb{C}^3_{\mathrm{gen}} = 3$, $\dim\mathcal{H}_{\mathrm{low}} = 4$, and $\dim\mathcal{H}_9 = 9$ govern the rational Koide invariants $Q_f = 1 - 1/D_f = (2/3, 3/4, 8/9)$ in Section~\ref{sec:flavor}.
+
+\subsection{Lorentz Symmetry Protection, UV Scale $\mu_*$, and Physical UV Regularization}\label{sec:lorentz}
+
+Emergent continuum theories on discrete networks face stringent bounds on Lorentz-invariance violation, most severely from 1-loop dimension-4 isotropic species-dependent speed-of-light differences $\Delta c_{ab}^{\mathrm{rad}} \sim \mathcal{O}(g^2/16\pi^2)$ induced by UV boost breaking even when spatial isotropy holds (Collins \textit{et al.}~\cite{Collins2004}; experimental bounds $\lesssim 10^{-15}\text{--}10^{-21}$). While the cubic network exhibits a $45^\circ$ diagonal twist angle $\vartheta_\ell = \pi/4$ and unit-step causal cone speed $c$, cubic point-group symmetry $O_h$ (and $A_4$) makes $\delta_{ij}$ the unique invariant rank-2 spatial tensor---ensuring isotropic spatial kinetic terms, forbidding dimension-3 and dimension-5 operators ($\propto E/M_P$) together with parity and gauge invariance, and suppressing dimension-6 spatial anisotropy to $\mathcal{O}((E/M_P)^2) \lesssim 10^{-30}$ at TeV--PeV---while topological Pachner retriangulation invariance enforces a universal bare causal-cone speed across all sectors at the UV boundary ($\Delta c_{\mathrm{bare}} = 0$). Proving whether Pachner retriangulation invariance continues to lock the renormalized dimension-4 effective metric onto a single common causal cone at multi-loop order ($\Delta c_{ab}^{\mathrm{rad}} = 0$) in the condensed phase is a central target of establishing the continuum limit in Problem~1 (Section~\ref{sec:open1}).
+
+By the holographic area-entropy relation and MERA-geometry correspondence (Ryu \& Takayanagi; Swingle~\cite{RyuTakayanagi2006,Swingle2012}), the maximal single-link entanglement entropy $\ln\chi = \ln 9$ corresponds to cross-sectional area $a_{\mathrm{bond}}^2 = 4G\hbar\ln 9$. Constancy of $\chi = 9$ implies time-invariant Newton's constant ($\dot{G}/G \equiv 0$) and fixes, in natural units ($\hbar = c = 1$, $M_P \equiv G^{-1/2} = 1.220890 \times 10^{19}\text{ GeV}$, $\bar{M}_P = M_P/\sqrt{8\pi} = 2.435 \times 10^{18}\text{ GeV}$, $\ell_P = M_P^{-1}$), the minimal bond spacing, Brillouin cutoff, and binary-MERA Nyquist holographic UV renormalization scale ($\mu_* = \gamma/a_{\mathrm{bond}} = 2/a_{\mathrm{bond}}$, corresponding to the inverse half-bond scale $\gamma = 2$ of binary coarse-graining):
+\begin{equation}
+  a_{\mathrm{bond}} = 2\sqrt{\ln 9}\,\ell_P \approx 2.9646\,\ell_P, \qquad \Lambda_{BZ} = \frac{\pi}{a_{\mathrm{bond}}} = 1.0597\,M_P, \qquad \mu_* = \frac{2}{a_{\mathrm{bond}}} = \frac{M_P}{\sqrt{\ln 9}} = 0.6746\,M_P.
+\end{equation}
+Because $a_{\mathrm{bond}} > 0$ acts as a physical UV cutoff, continuum $a_{\mathrm{bond}} \to 0$ divergences are regularized and $\mathcal{Z}_{\mathrm{MERA}}$ is well-defined on any finite region as a product of finite-dimensional unitary/isometric operators. Pentagon/hexagon retriangulation invariance and local $U(9)$ bond-basis invariance ensure independence from background triangulation (rigorous derivation of the continuum Einstein limit is formulated in Section~\ref{sec:open1}). In this regard, algebraic quantization of 4D Lorentzian gravity from intersecting null cones via finite-trace Type~I algebras parameterized by causal-diamond corner area $A/(4G\hbar)$ (Chandrasekaran~\cite{Chandrasekaran2026}) offers a natural bridge to our bond-area prescription, while $\mathcal{O}(1)$ scheme factors associated with referencing $\mu_*$ to $M_P = G^{-1/2}$---or replacing the maximal bond-rank entropy $\ln\chi = \ln 9 \approx 2.197$ in $a_{\mathrm{bond}}$ by the topological entanglement entropy $\ln\mathcal{D}(8) \approx 1.979$, which shifts $\mu_*$ by only $+5.4\%$ (a one-loop $\alpha_3^{-1}$ shift of $\approx 0.06$)---are systematically absorbed into the one-loop finite lattice threshold shifts $\Delta_a^{\mathrm{lat}}(\mu_*)$ in Section~\ref{sec:open1}.
+
+\section{Emergence of the SM Quotient Group, 16 Fermions, Single Higgs Doublet, and Chiral Structure from $\mathrm{End}(\mathcal{H}_9^{\mathrm{eff}})$}
+
+\subsection{Topological Four-Fold Classification of Excitations and Dark Matter}
+
+In string-net condensation~\cite{LevinWen2005}, primary low-energy excitations on the condensed network are classified by string endpoint boundary conditions into four types: (1) untwisted U-shaped open strings with both ends on the IR boundary (massless gauge excitations such as photons); (2) bulk-traversing open strings with one chiral end on the IR boundary and the opposite mirror end anchored to the holographic UV root sector terminating on $Q_0$ (three generations of Weyl matter fermions); (3) trivalent Y-junction intertwiner vertices (non-Abelian gluons and weak bosons); and (4) microscopic closed topological loops without open endpoints (localized particle-like cold dark matter defects, CDM). Because binary MERA coarse-graining exponentially reduces active spatial sites toward $\tau \to 0$, the $\mathcal{O}(N_{\mathrm{IR}})$ mirror endpoints of IR matter modes do not crowd onto a single root bond; rather, in the foliated slab / cMERA representation, each momentum shell's mirror partner freezes out at its corresponding UV cutoff layer (bundled into the isometric auxiliary kernel sector closed off by $\lvert Q_0\rangle$, Section~\ref{sec:chiral}).
+
+Crucially, spacetime $SL(2,\mathbb{C})$ Weyl spinor degrees of freedom (spin $1/2$) and Fermi--Dirac statistics arise as an \textbf{independent tensor-product factor} distinct from internal weak isospin, emerging from topological framing of spin-$1/2$ string endpoints in 3D string-net layers ($2\pi$ endpoint ribbon twist $-1$ and exchange statistics; Levin \& Wen 2006~\cite{LevinWen2006}). Meanwhile, microscopic closed-loop excitations lack endpoints and are strict SM gauge singlets $(\mathbf{1}_C, \mathbf{1}_L)_{Y=0}$. Unlike trivial vacuum-fluctuation loops absorbed into the condensate, localized closed-loop defects at the minimal plaquette scale $a_{\mathrm{bond}} \approx 2.96\,\ell_P$ carrying nontrivial gauged discrete flux or center-holonomy linking invariants of the condensed phase (rather than an ungauged global topological charge, ensuring compatibility with quantum-gravity exclusion of global symmetries~\cite{HarlowOoguri2021}) are protected against self-annihilation into the vacuum and naturally reside in the superheavy Planckian mass regime $M_{\mathrm{loop}} \sim \mathcal{O}(\mu_*\text{--}M_P)$. Once produced non-thermally via post-inflationary gravitational/reheating or Kibble--Zurek defect formation, their number is conserved under subsequent vacuum branching $w_{\mathrm{branch}}$ (which inserts only trivial $j=0$ labels), yielding pressureless matter dilution $\rho_{DM}(t) \propto a(t)^{-3}$ (deriving the exact closed-loop mass spectrum, discrete gauge protection, and non-thermal relic abundance without cosmic overclosure is formulated in Section~\ref{sec:open2}).
+
+\subsection{Discrete Noether Conservation and Absence of Exact Global Symmetries}
+
+Because $(w_{\mathrm{branch}}, u)$ are $U_q(\mathfrak{su}(2))$ invariant intertwiners, local gauge quantum numbers are strictly conserved at every vertex. Conversely, $B - L$ is conserved perturbatively at bulk trivalent vertices (suppressing dimension-6 proton decay) but explicitly violated by $\Delta L = 2$ ($\Delta(B-L) = -2$) via Majorana reflection of gauge-singlet right-handed neutrinos at the UV root $Q_0$, consistent with the absence of exact ungauged global symmetries in quantum gravity (Harlow \& Ooguri~\cite{HarlowOoguri2021}).
+
+\subsection{Derivation of $[SU(3)_C \times SU(2)_L \times U(1)_Y]/\mathbb{Z}_6$ from Special Unitary $\rho_9$}\label{sec:z6}
+
+Without postulating octonions, exceptional Jordan algebras~\cite{BaezHuerta2010,TodorovDV2018}, or a prior $1/6$ hypercharge unit, we derive the SM global quotient group directly from the coarse-grained internal bond space $\mathcal{H}_9^{\mathrm{eff}} = \mathcal{V}_C \otimes \mathcal{V}_{EW} \cong \mathbb{C}^3_C \otimes (\mathbb{C}^2_L \oplus \mathbb{C}^1_R)$ and its endomorphism algebra $\mathrm{End}(\mathcal{H}_9^{\mathrm{eff}})$ (a Layer~II multi-plaquette condensation representation ansatz whose microscopic derivation from $SU(2)_8$ fusion labels is posed in Problem~1). Here spatial rotational isotropy preserves unbroken $SU(3)_C$ on $\mathcal{V}_C$, whereas oriented slab-boundary chiral termination splits $\mathcal{V}_{EW}$ into $\mathbb{C}^2_L \oplus \mathbb{C}^1_R$. Let $(g_3, g_2, z) \in SU(3)_C \times SU(2)_L \times U(1)_Y$ ($z \in U(1)$) act via $\rho_9(g_3, g_2, z) = g_3 \otimes \mathrm{diag}(z^{q_L} g_2, z^{q_R})$ ($q_L, q_R \in \mathbb{Z}$).
+
+\begin{theorem}[Unique Selection of $Q_L \oplus d_R$ from $\det\rho_9 = 1$, Sixth-Root Phase Quantization, and $\mathbb{Z}_6$ Isomorphism; Lean 4: \texttt{su9\_traceless\_forces\_dR}, \texttt{rational\_phase\_forces\_z6\_quantization}, \texttt{rational\_phase\_exact\_multiples}, \texttt{z6\_cyclic\_group\_isomorphism}, \texttt{z6\_generator\_exact\_order\_six}, \texttt{z6\_kernel\_unique\_per\_phase}]\label{thm:z6}
+\leavevmode
+\begin{enumerate}
+  \item Requiring $\det\rho_9(g_3, g_2, z) \equiv 1$ ($\mathrm{Tr}_{\mathcal{H}_9^{\mathrm{eff}}}[Y] = 0$) for embedding into $SU(9)$ with primitive doublet charge $q_L = +1$ ($Y = +1/6$ under $z = e^{i\alpha/6}$) uniquely forces $q_R = -2$ ($Y = -1/3$). Hence $\mathcal{H}_9^{\mathrm{eff}}$ carries $Q_L(\mathbf{3}_C, \mathbf{2}_L)_{+1/6} \oplus d_R(\mathbf{3}_C, \mathbf{1}_L)_{-1/3}$, algebraically excluding $Q_L \oplus u_R$ ($q_R = +4 \implies \mathrm{Tr}_{\mathcal{H}_9^{\mathrm{eff}}}[6Y] = +18 \neq 0$).
+  \item In $\ker\rho_9 = \{(g_3, g_2, z) \mid \rho_9(g_3, g_2, z) = \hat{I}_9\}$, block-diagonal matrix equality over $\mathbb{C}$ directly forces central scalar elements $g_3 = z^2\hat{I}_3$ and $g_2 = z^{-3}\hat{I}_2$, and $\det g_3 = 1$ immediately quantizes $z$ into sixth roots of unity ($z^6 = 1$, $g_2 = \pm\hat{I}_2$) without assuming $1/6$ phase units or phase rationality a priori, forming a cyclic group isomorphic to $\mathbb{Z}_6$ generated by $(e^{2\pi i/3}\hat{I}_3, -\hat{I}_2, e^{2\pi i/6})$. Thus the effective gauge group is
+  \begin{equation}
+    G_{\mathrm{SM}} = \frac{SU(3)_C \times SU(2)_L \times U(1)_Y}{\mathbb{Z}_6}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Since $\det g_3 = \det g_2 = 1$, $\det\rho_9 = z^{3(2q_L + q_R)} \equiv 1 \iff 3(2q_L + q_R) = 0$, giving $q_R = -2$ for $q_L = 1$.
+(2) Over $\mathbb{C}$, the $(3,3)$ block of $\rho_9 = \hat{I}_9$ directly gives $z^{-2}g_3 = \hat{I}_3 \iff g_3 = z^2\hat{I}_3$, so $1 = \det g_3 = (z^2)^3 = z^6$ follows in one line, and substituting $g_3 = z^2\hat{I}_3$ into the upper-left block gives $z^3 g_2 = \hat{I}_2 \iff g_2 = z^{-3}\hat{I}_2 = \pm\hat{I}_2$. To formalize this sixth-root quantization in Lean 4 (Module 2) purely over integer rings without floating-point or complex exponentials, rational central phases $(P_3/q, P_2/q, P_1/q)$ (in units of $2\pi$, $q \in \mathbb{Z}_{\neq 0}$) satisfying $3P_3 = k_{\det 3}q$, $P_3 - 2P_1 = k_R q$, and $P_3 + P_2 + P_1 = k_L q$ ($k_{\det 3}, k_R, k_L \in \mathbb{Z}$) are shown to obey the exact divisibility identities $6P_1 = (k_{\det 3} - 3k_R)q \in q\mathbb{Z}$ and $2P_2 = (2k_L - k_{\det 3} + k_R)q \in q\mathbb{Z}$ (\texttt{rational\_phase\_forces\_z6\_quantization}, \texttt{rational\_phase\_exact\_multiples}), and the homomorphism $x \mapsto (x \bmod 3, x \bmod 2, x \bmod 6)$ with kernel $6\mathbb{Z}$ and period $6$ establishes $\ker\rho_9 \cong \mathbb{Z}_6$.
+\end{proof}
+
+\subsection{Bulk Connections vs.\ Open-String Endpoints: All 16 Weyl Fermions and All Six Anomalies}\label{sec:fermions16}
+
+The representation $\rho_9(g_3, g_2, z) = g_3 \otimes \mathrm{diag}(z g_2, z^{-2})$ factorizes identically as
+\begin{equation}
+  \rho_9(g_3, g_2, z) \equiv \underbrace{\big(z^4 g_3\big)}_{\mathcal{V}_C\,:\,(\mathbf{3}_C)_{+2/3}} \otimes \underbrace{\mathrm{diag}\big(z^{-3} g_2,\ z^{-6}\big)}_{\mathcal{V}_{EW}\,:\,(\mathbf{2}_L)_{-1/2} \oplus (\mathbf{1}_R)_{-1}} \qquad \left(z^4 \cdot z^{-3} = z^1,\ \ z^4 \cdot z^{-6} = z^{-2}\right).
+\end{equation}
+To understand why all 16 Weyl fermions propagate dynamically without inducing Pati--Salam $SU(4)_C$ leptoquarks, $SU(2)_R$ gauge bosons, or a second Higgs doublet, one must distinguish \textbf{bulk bond connections} from \textbf{open-string endpoint defect states}:
+\begin{itemize}
+  \item \textbf{Bulk link connections ($\mathrm{End}(\mathcal{H}_9^{\mathrm{eff}})$):} Gauge bosons and off-diagonal internal Higgs connections are link-parallel-transport fluctuations living strictly on active bulk network bonds $\mathcal{H}_9^{\mathrm{eff}} = \mathcal{V}_C \otimes \mathcal{V}_{EW}$, so dynamical connection generators are algebraically restricted to $i\mathfrak{su}(9) \subset \mathrm{End}(\mathcal{H}_9^{\mathrm{eff}})$.
+  \item \textbf{Open-string endpoint terminations ($\overline{\mathcal{H}}_{\mathrm{gen}}$):} Matter fermions are topological endpoint defects of bulk-traversing open strings. At a branching isometry $w_{\mathrm{branch}}$, an endpoint in either factor may terminate on an active link channel ($\mathcal{V}_C$ or $\mathcal{V}_{EW}$) or exit onto the gauge-trivial spin-$0$ vacuum branch ($\lvert 0_C \rangle \sim (\mathbf{1}_C)_0$ or $\lvert 0_{EW} \rangle \sim (\mathbf{1}_R)_0$). Because $\lvert 0_C\rangle$ and $\lvert 0_{EW}\rangle$ carry trivial bulk link flux ($j=0$), they host no bulk link gauge connections ($\mathcal{V}_C \leftrightarrow \lvert 0_C\rangle$ or $\mathbb{C}^1_R \leftrightarrow \lvert 0_{EW}\rangle$ gauge bosons are absent), while open strings terminating on them propagate across spatial vertices as dynamical leptons and $u_R$ quarks.
+\end{itemize}
+Taking all endpoint termination combinations constructs the 16-dimensional single-generation endpoint space
+\begin{equation}
+  \overline{\mathcal{H}}_{\mathrm{gen}} = \big(\mathbb{C}\lvert 0_C \rangle \oplus \mathcal{V}_C\big) \otimes \big(\mathbb{C}\lvert 0_{EW} \rangle \oplus \mathcal{V}_{EW}\big) \cong \mathbb{C}^4_C \otimes \mathbb{C}^4_{EW},
+\end{equation}
+equipped with the chiral grading operator $\Gamma_\chi = \hat{I}_{4,C} \otimes \mathrm{diag}(-1, +1, +1, -1)$ ($+1$ on left-handed doublets, $-1$ on right-handed singlets).
+
+\begin{theorem}[Complete 16-Fermion Generation, $Q_{EM}$ Consistency, $\mathbb{Z}_6$ Kernel Preservation, and Cancellation of All Six Anomalies; Lean 4: \texttt{generation\_16\_complete\_and\_charges}, \texttt{z6\_kernel\_iff\_all16}, \texttt{all\_six\_anomalies\_cancel}, \texttt{su3\_cartan\_cubic\_anomaly\_cancel}]\label{thm:fermions16}
+\leavevmode
+\begin{enumerate}
+  \item Direct-product expansion of $\overline{\mathcal{H}}_{\mathrm{gen}}$ reproduces without duplicates (\texttt{isNodup}) or exotics all six SM multiplets totaling 16 Weyl fermions ($8_L = Q_L \oplus L_L$ and $8_R = u_R \oplus d_R \oplus e_R \oplus \nu_R$) with exact hypercharges $Y$ and matching left/right Gell-Mann--Nishijima charges $Q_{EM} = T_3^L + Y$ ($\nu: 0, e: -1, u: +2/3, d: -1/3$; Table~\ref{tab:fermions16}).
+  \item The extended kernel satisfies $\ker\overline{\rho}_{16} = \ker\rho_9 \cong \mathbb{Z}_6$, so all 16 states form single-valued $G_{\mathrm{SM}}$ representations.
+  \item Under $\Gamma_\chi$ and explicit Cartan generators---including the scaled second $SU(3)_C$ Cartan generator $2\sqrt{3}T_8^C = \mathrm{diag}(+1, +1, -2)$ on $\mathbf{3}_C$ whose non-vanishing triplet cubic sum $(+1)^3+(+1)^3+(-2)^3 = -6 \neq 0$ genuinely distinguishes $\mathbf{3}_C$ from $\bar{\mathbf{3}}_C$ ($+6$)---all five perturbative chiral gauge/gravitational anomaly supertraces, the $U(1)_Y \times SU(2)_L$ kinetic-mixing trace, and $\mathrm{Tr}[\Gamma_\chi]$ vanish identically, while $SU(2)_L$ doublets appear strictly as 4 left-handed pairs (even) and 0 right-handed states, canceling Witten's global $SU(2)_L$ anomaly.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[htbp]
+\centering
+\caption{All 16 Weyl fermions of one SM generation emerging from $\overline{\mathcal{H}}_{\mathrm{gen}} = (\mathbb{C}\lvert 0_C \rangle \oplus \mathcal{V}_C) \otimes (\mathbb{C}\lvert 0_{EW} \rangle \oplus \mathcal{V}_{EW})$.}
+\label{tab:fermions16}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X c c c c c c}
+\toprule
+Endpoint Termination Slot & Multiplet & $(SU(3)_C, SU(2)_L)_Y$ & $6Y$ & $6Q_{EM}\ (Q_{EM})$ & Chirality $\Gamma_\chi$ & States \\
+\midrule
+$\lvert 0_C \rangle \otimes \lvert 0_{EW} \rangle$ & $\nu_R$ & $(\mathbf{1}_C, \mathbf{1}_L)_{0}$ & $0$ & $0\ (0)$ & $-1$ (R) & $1$ \\
+$\lvert 0_C \rangle \otimes \mathbb{C}^2_L$ & $L_L = (\nu_L, e_L)^T$ & $(\mathbf{1}_C, \mathbf{2}_L)_{-1/2}$ & $-3$ & $0, -6\ (0, -1)$ & $+1$ (L) & $2$ \\
+$\lvert 0_C \rangle \otimes \mathbb{C}^1_R$ & $e_R$ & $(\mathbf{1}_C, \mathbf{1}_L)_{-1}$ & $-6$ & $-6\ (-1)$ & $-1$ (R) & $1$ \\
+$\mathcal{V}_C \otimes \lvert 0_{EW} \rangle$ & $u_R$ & $(\mathbf{3}_C, \mathbf{1}_L)_{+2/3}$ & $+4$ & $+4\ (+2/3)$ & $-1$ (R) & $3$ \\
+$\mathcal{V}_C \otimes \mathbb{C}^2_L \subset \mathcal{H}_9^{\mathrm{eff}}$ & $Q_L = (u_L, d_L)^T$ & $(\mathbf{3}_C, \mathbf{2}_L)_{+1/6}$ & $+1$ & $+4, -2\ (+2/3, -1/3)$ & $+1$ (L) & $6$ \\
+$\mathcal{V}_C \otimes \mathbb{C}^1_R \subset \mathcal{H}_9^{\mathrm{eff}}$ & $d_R$ & $(\mathbf{3}_C, \mathbf{1}_L)_{-1/3}$ & $-2$ & $-2\ (-1/3)$ & $-1$ (R) & $3$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{proof}
+Additive hypercharges $6Y = 6Y_C + 6Y_{EW}$ from $(0, +4)_C$ and $(0, -3, -6)_{EW}$ with $6Q_{EM} = 3(2T_3^L) + 6Y$ ($2T_3^L \in \{0, +1, -1, 0\}$) yield Table~\ref{tab:fermions16} ($1+2+1+3+6+3 = 16$). Any $(z^2\hat{I}_3, z^3\hat{I}_2, z) \in \ker\rho_9$ ($z^6 = 1$) acts trivially on all factor slots ($z^4 g_3 = z^6\hat{I}_3 = \hat{I}_3$, $z^{-3}g_2 = \hat{I}_2$, $z^{-6} = 1$), proving $\ker\overline{\rho}_{16} = \ker\rho_9$. Chiral supertraces $\mathrm{Tr}_{\overline{\mathcal{H}}_{\mathrm{gen}}}[\Gamma_\chi \cdots] = \mathrm{Tr}_{8_L}[\cdots] - \mathrm{Tr}_{8_R}[\cdots]$ satisfy: $[\mathrm{Grav}]^2 U(1)_Y$: $[6(\tfrac{1}{6})+2(-\tfrac{1}{2})] - [3(\tfrac{2}{3})+3(-\tfrac{1}{3})-1] = 0$; $[U(1)_Y]^3$: $(-2/9) - (-2/9) = 0$; $[SU(3)_C]^2 U(1)_Y$ (for both $T_3^C$ and $T_8^C$): $0$; $[SU(2)_L]^2 U(1)_Y$: $\tfrac{1}{2}[3(\tfrac{1}{6}) - \tfrac{1}{2}] = 0$. Because every colored quark slot arises from the same fundamental factor $\mathcal{V}_C \sim \mathbf{3}_C$ (never $\bar{\mathbf{3}}_C$) paired equally with two left ($\mathbb{C}^2_L$) and two right ($\lvert 0_{EW}\rangle \oplus \mathbb{C}^1_R$) electroweak slots, $8_L$ and $8_R$ separately carry non-vanishing cubic anomaly $\mathrm{Tr}_{8_{L,R}}[(2\sqrt{3}T_8^C)^3] = 2(-6) = -12$, which cancels identically in $\mathrm{Tr}_{16}[\Gamma_\chi(2\sqrt{3}T_8^C)^3] = (-12) - (-12) = 0$ (\texttt{su3\_cartan\_cubic\_anomaly\_cancel}), alongside $\mathrm{Tr}[\Gamma_\chi T_3^L Y] = 0$, $\mathrm{Tr}[\Gamma_\chi] = 0$, and $N_{\mathrm{doublet}}^{(1)} = 4 \equiv 0 \pmod 2$ eliminating Witten's $\pi_4(SU(2)_L) = \mathbb{Z}_2$ anomaly~\cite{Witten1982}. (Verified in Lean 4, Module 3.)
+\end{proof}
+
+\subsection{$3 \times 3$ Matrix Involution, $\mathbb{Z}_2$-Graded Lie Brackets, Single Higgs Doublet, and Leptoquark Exclusion}
+
+By Section~\ref{sec:fermions16}, dynamical bulk link fluctuations lie in $i\mathfrak{su}(9) \subset \mathrm{End}(\mathcal{H}_9^{\mathrm{eff}})$ (real dimension $80$). Focusing on the color-singlet electroweak subalgebra $\hat{I}_3 \otimes i\mathfrak{su}(3)_{EW}$ (real dimension $8$):
+
+\begin{theorem}[$3 \times 3$ Matrix Involution, $\mathbb{Z}_2$-Graded Lie Bracket Closure, Absence of Extra $Z'$, and Single Higgs Doublet; Lean 4: \texttt{ew\_even\_and\_higgs\_odd}, \texttt{no\_extra\_zprime\_boson}, \texttt{su3\_ew\_matrix\_decomposition}, \texttt{su3\_ew\_decomposition\_unique}, \texttt{higgs\_adjoint\_commutator\_closure}, \texttt{higgs\_quantum\_numbers\_and\_yukawa\_invariance}]\label{thm:higgs}
+Under conjugation $X \mapsto \gamma_{EW} X \gamma_{EW}$ by $\gamma_{EW} \equiv \Gamma_\chi|_{\mathcal{V}_{EW}} = \mathrm{diag}(+1, +1, -1)$ ($\gamma_{EW}^2 = \hat{I}_3$), $\hat{I}_3 \otimes i\mathfrak{su}(3)_{EW}$ decomposes uniquely as a $\mathbb{Z}_2$-graded Hermitian Lie algebra into a 4D even gauge subalgebra and a 4D odd Higgs subspace:
+\begin{equation}
+  \hat{I}_3 \otimes i\mathfrak{su}(3)_{EW} = \underbrace{\left\{ \hat{I}_3 \otimes \begin{pmatrix} A_2 & 0 \\ 0 & -\mathrm{Tr}(A_2) \end{pmatrix} \;\middle|\; A_2^\dagger = A_2 \in M_2(\mathbb{C}) \right\}}_{\text{even }(\gamma_{EW} X \gamma_{EW} = +X)\,:\,i(\mathfrak{su}(2)_L \oplus \mathfrak{u}(1)_Y)\ (\text{4D real})} \oplus \underbrace{\left\{ \hat{I}_3 \otimes \begin{pmatrix} 0 & \Phi_H \\ \Phi_H^\dagger & 0 \end{pmatrix} \;\middle|\; \Phi_H \in \mathbb{C}^2 \right\}}_{\text{odd }(\gamma_{EW} X \gamma_{EW} = -X)\,:\,\text{Higgs connection}\ (\text{4D real})}.
+\end{equation}
+(1) Tracelessness forces any neutral generator supported solely on $\mathbb{C}^1_R$ ($A_2 = 0$) to vanish identically, excluding extra $Z'$ bosons (\texttt{no\_extra\_zprime\_boson}). (2) Under the Hermitian matrix Lie bracket $i[E, O]$, even and odd subspaces obey $[E, O] \subset \text{odd}$ and $i[O_1, O_2] \subset \text{even}$, where $[E, O]$ transforms $\Phi_H = (O_{13}, O_{23})^T \in \mathrm{Hom}(\mathbb{C}^1_R, \mathbb{C}^2_L)$ as $\Phi_H \mapsto A_2\Phi_H + \mathrm{Tr}(A_2)\Phi_H$ with exact matrix-commutator eigenvalues $6Y(\Phi_H) = +3$ ($Y = +1/2$) and $2T_3^L = (+1, -1)$, uniquely identifying a single Higgs doublet $(\mathbf{1}_C, \mathbf{2}_L)_{Y=+1/2}$.
+\end{theorem}
+
+\begin{proof}
+Any traceless Hermitian $X \in M_3(\mathbb{C})$ has unique real coordinates $(d_1, d_2, u_r, u_i, p_{1r}, p_{1i}, p_{2r}, p_{2i})$ with $x_{33} = -(d_1+d_2)$, $\gamma_{EW} X_{\mathrm{even}}\gamma_{EW} = +X_{\mathrm{even}}$, $\gamma_{EW} X_{\mathrm{odd}}\gamma_{EW} = -X_{\mathrm{odd}}$, and $A_2 = 0 \implies x_{33} = 0$. Evaluating explicit $3 \times 3$ matrix commutators on \texttt{Mat3EW} (\texttt{higgs\_adjoint\_commutator\_closure}), $i[E, O]$ closes into \texttt{embedHiggs}, $i[O_1, O_2]$ closes into \texttt{embedEWGauge}, and commuting $O$ with $\mathrm{diag}(-3,-3,-6) = -4\hat{I}_3 + \mathrm{diag}(1,1,-2)$ and $\mathrm{diag}(1,-1,0)$ yields eigenvalues $+3$ and $(+1,-1)$ on $(O_{13}, O_{23})$. Because these are integer polynomial identities over $\mathbb{Z}[i]$ with unimodular real coordinate map, they hold by universality over $\mathbb{R}$ and $\mathbb{C}$. (Verified in Lean 4, Module 4.)
+\end{proof}
+
+Because $\lvert 0_{EW}\rangle$ carries no bulk link connection, only this single dynamical Higgs doublet $\Phi_H$ exists (excluding 2HDMs). At trivalent open-string branching vertices, down-type and charged-lepton endpoints couple directly via $\Phi_H$ (while transitions into maximally twisted $\mathbb{C}^1_R$ with $6Y_{EW}=-6$ involve non-trivial twist unwinding and incur $1/\chi^2$ or $1/\mathcal{D}^2(8)$ amplitude suppression under our Layer~II vertex ansatz; Problem~3), whereas transitions $u_R(\lvert 0_{EW}\rangle) \to Q_L(\mathbb{C}^2_L)$ terminate on untwisted $\lvert 0_{EW}\rangle$ ($6Y_{EW}=0$) and fuse directly through the invariant $SU(2)_L$ antisymmetric tensor $\epsilon_{ab}$ with the conjugate doublet $\tilde{\Phi}_H \equiv i\sigma_2\Phi_H^* \sim (\mathbf{1}_C, \mathbf{2}_L)_{-1/2}$ ($-1 - 3 + 4 = 0$). Since elementary string-net MERA vertices are strictly trivalent Y-junctions without bare four-scalar contact vertices, the bare lattice UV boundary condition $\lambda_{H,\mathrm{lat}}(\mu_{UV}) = 0$ is imposed. Auditing all 80 traceless generators of $i\mathfrak{su}(9)$ and all 81 basis operators of $\mathrm{End}(\mathcal{H}_9^{\mathrm{eff}})$ sharply distinguishes this framework from $SU(5)$ GUTs:
+
+\begin{proposition}[Decomposition of 80D $i\mathfrak{su}(9)$, $24 + 8 + 32 = 64$ Mixed-Mode Split, $\Delta B = 0$, and Exclusion of $SU(5)$ Leptoquarks; Lean 4: \texttt{su9\_80d\_and\_no\_leptoquarks}]\label{prop:nolepto}
+\leavevmode
+\begin{enumerate}
+  \item $i\mathfrak{su}(9) = (i\mathfrak{su}(3)_C \otimes \hat{I}_3)_{\mathbf{8}} \oplus (\hat{I}_3 \otimes i\mathfrak{su}(3)_{EW})_{\mathbf{4}_{\mathrm{EW}} \oplus \mathbf{4}_{\mathrm{Higgs}}} \oplus (i\mathfrak{su}(3)_C \otimes i\mathfrak{su}(3)_{EW})_{\mathbf{64}}$ ($8 + 8 + 64 = 80$). Under $\hat{I}_3 \otimes \gamma_{EW}$, the 64 mixed modes decompose into three $G_{\mathrm{SM}}$ representations: $24$ real modes in $(\mathbf{8}_C, \mathbf{3}_L)_{Y=0}^{\mathrm{even}}$, $8$ real modes in $(\mathbf{8}_C, \mathbf{1}_L)_{Y=0}^{\mathrm{even}}$, and $32$ real chiral-odd color-octet doublet modes $\Phi_8 \oplus \Phi_8^\dagger \sim (\mathbf{8}_C, \mathbf{2}_L)_{Y=\pm 1/2}^{\mathrm{odd}}$ ($24 + 8 + 32 = 64$; across all 81 operators of $\mathrm{End}(\mathcal{H}_9^{\mathrm{eff}})$, $45$ are chiral-even with $\Delta Y = 0$ and $18 + 18 = 36$ are chiral-odd with $6\Delta Y = \pm 3$, while $u_R$ and leptons lie strictly outside $\mathcal{H}_9^{\mathrm{eff}}$). Under the factorized vertex intertwiner ansatz $w_{\mathrm{eff}} = w_C \otimes w_{EW}$, all 64 mixed generators fail to commute with $w_{\mathrm{eff}}$ and acquire UV mass gaps at $\mu_*$.
+  \item Across all $9 \times 9 = 81$ basis transition operators in $\mathrm{End}(\mathcal{H}_9^{\mathrm{eff}})$, baryon number change is identically $\Delta B = 0$ ($\Delta(3B) = 0$) and operator hypercharge takes only $6\Delta Y \in \{-3, 0, +3\}$ ($\Delta Y \in \{-1/2, 0, +1/2\}$), algebraically excluding $SU(5)$ proton-decay leptoquark gauge bosons $(X, Y)$ ($\Delta B \neq 0, 6\Delta Y = \pm 5$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+All 9 active states of $\mathcal{H}_9^{\mathrm{eff}} = \mathcal{V}_C \otimes (\mathbb{C}^2_L \oplus \mathbb{C}^1_R)$ carry $3B = +1$ and $6Y \in \{+1, -2\}$ (excluding $\lvert 0_C\rangle, \lvert 0_{EW}\rangle$). Tensoring the $4_{\mathrm{even}} \oplus 4_{\mathrm{odd}}$ split of Theorem~\ref{thm:higgs} with $\mathbf{8}_C$ yields $8 \times (3 + 1) = 24 + 8 = 32$ chiral-even ($\Delta Y = 0$) and $8 \times 4 = 32$ chiral-odd ($6\Delta Y = \pm 3$) mixed generators, and every $\lvert c_{\mathrm{out}}, w_{\mathrm{out}}\rangle\langle c_{\mathrm{in}}, w_{\mathrm{in}}\rvert \in \mathrm{End}(\mathcal{H}_9^{\mathrm{eff}})$ satisfies $\Delta(3B) = 0$ and $6\Delta Y \in \{-3, 0, +3\} \not\ni \pm 5$ (exhaustively verified in Lean 4, Module 4).
+\end{proof}
+
+\subsection{Domain-Wall Chiral Separation, Tensor Contraction vs.\ Sign Problem, and Tree-Level Strong CP}\label{sec:chiral}
+
+Nielsen--Ninomiya fermion doubling on periodic 4D lattices is evaded here via domain-wall separation and Callan--Harvey anomaly inflow along the internal renormalization slab coordinate $\tau$, localizing physical chiral endpoints on the IR boundary and freezing mirror partners into the holographic UV root sector closed off by $Q_0$.
+
+Comparing with recent breakthroughs in 4D chiral lattice gauge theory highlights an important structural distinction. While Craig~\cite{Craig2026} and Witten~\cite{Witten2026} formulated gauge-invariant lattice chiral fermion path-integral measures and topological Atiyah--Patodi--Singer $\eta$-invariant structures---further benchmarked via exact bosonized phases by Morikawa \& Onoda~\cite{MorikawaOnoda2026}---the intrinsic complex phase of Euclidean chiral fermion determinants induces a severe exponential \textbf{Monte Carlo sign problem} in stochastic importance sampling. By contrast, our symmetry-preserving disentangler/isometry MERA formulation (aligned with symmetry-disentangler constructions by Thorngren, Preskill \& Fidkowski~\cite{Thorngren2026}) formulates $\mathcal{Z}_{\mathrm{MERA}}$ via deterministic linear tensor contractions, avoiding stochastic Monte Carlo sampling sign problems in principle (trading stochastic sampling variance for the deterministic tensor-contraction complexity of high-dimensional MERA causal cones). Crucially, Theorem~\ref{thm:fermions16} cancels all perturbative and Witten anomalies, and because Majorana reflection at $Q_0$ explicitly breaks ungauged $U(1)_{B-L}$ ($\Delta(B-L) = -2$) while $G_{\mathrm{SM}}$ carries the true $/\mathbb{Z}_6$ quotient (with $16 \equiv 0 \pmod{16}$ Weyl states per generation including $\nu_R$), the five-dimensional spin cobordism group vanishes identically, $\Omega_5^{\mathrm{Spin}}(BG_{\mathrm{SM}}) = 0$ (Garc\'{i}a-Etxebarria \& Montero~\cite{GarciaEtxebarria2019}; Davighi, Gripaios \& Lohitsiri~\cite{Davighi2020}), eliminating all non-perturbative Dai--Freed global cobordism obstructions to gapping mirror modes via $G_{\mathrm{SM}}$-preserving Symmetric Mass Generation (SMG; explicit multi-fermion SMG Hamiltonian construction belongs to Section~\ref{sec:open1}).
+
+This two-boundary slab architecture also connects to domain-wall regularization approaches to the strong CP problem (Kaplan \& Sen~\cite{KaplanSen2026}). As proven without assumptions from quadratic chiral supertraces in Theorem~\ref{thm:parity}, $SU(3)_C$ couples purely vectorially ($\mathrm{Tr}_{16}[\Gamma_\chi(T_{3,8}^C)^2] = 0$), fixing bare $\theta_{QCD} = 0$. Moreover, $SU(2)_8$ $F$-symbols are strictly real while the braiding twist $\phi = 2\pi/5$ enters tree-level quark mixing as a special-unitary generation holonomy ($\det = +1 \in SU(3)_{\mathrm{gen}}$) without imparting an overall $U(1)$ determinant phase between $u_R(\lvert 0_{EW}\rangle)$ and $d_R(\mathbb{C}^1_R)$; together with the positive-definite Hermitian circulant mass-square-root operators $M_{u,d}^{1/2}$ ($\det M_{u,d} > 0$) of Section~\ref{sec:flavor}, this gives at tree level without a Peccei--Quinn axion:
+\begin{equation}
+  \bar{\theta}_{QCD}\big|_{\mathrm{tree}} = \theta_{QCD} + \arg\det(M_u M_d)\big|_{\mathrm{tree}} = 0.
+\end{equation}
+Within the low-energy SM effective theory below $\mu_*$, higher-loop electroweak radiative shifts to $\bar{\theta}_{QCD}$ remain suppressed well below $< 10^{-10}$ (Ellis--Gaillard suppression); proving that 1-loop finite lattice threshold matching of $u = F^\dagger R F$ and the 64 gapped $(\mathbf{8}_C, \mathbf{8}_{EW})$ modes at $\mu_*$ generates no $\arg\det(M_u M_d)$ phase is explicitly isolated in Problems 1 and 3 (Sections~\ref{sec:open1} and~\ref{sec:open3}). Emergent Lorentz invariance and locality for $E \ll M_P$ protect effective CPT symmetry ($m_{\bar{f}} = m_f$), while cosmic baryon asymmetry arises via topological leptogenesis driven by Majorana boundary lepton CP violation ($J_{CP}^\nu = -0.0341$) and electroweak sphalerons.
+
+\section{Quantum-Dimension Gauge Unification, $\mathbb{Z}_9$ Magnetic Bion Hierarchy, and Two-Loop Pole-Mass Matching}\label{sec:gauge_higgs}
+
+\subsection{UV Quantum-Dimension Unification Postulate and Parity-Enforced Torsion Shifts $(0, -3, +3)$}
+
+Rather than embedding $G_{\mathrm{SM}}$ into $SU(5)$ or $SO(10)$, $G_{\mathrm{SM}} = [SU(3)_C \times SU(2)_L \times U(1)_Y]/\mathbb{Z}_6$ persists up to the Planck UV boundary, and gauge unification arises from \textbf{shared string-net minimal plaquette stiffness}. Adopting canonical SM hypercharge normalization without external $3/5$ GUT factors,
+\begin{equation}
+  Q_{EM} = T_3^L + Y, \qquad \alpha_a \equiv \frac{g_a^2}{4\pi}\ \ (a \in \{Y, 2, 3\}), \qquad \alpha_{EM}^{-1}(\mu) = \alpha_2^{-1}(\mu) + \alpha_Y^{-1}(\mu)
+\end{equation}
+(with $g_1 \equiv \sqrt{5/3}\,g_Y$ used purely as an algebraic change of variables inside two-loop RGE routines), the Levin--Wen minimal plaquette operator $\widetilde{W}_p = \sum_{2s=0}^8 d_s \hat{B}_p^s$ acts on the regular bulk representation $\mathcal{R}_{\mathrm{reg}} = \bigoplus_{2j=0}^8 V_j \otimes V_j^*$ with zero-flux eigenvalue $\mathrm{Tr}_q(\hat{I}_{\mathcal{R}_{\mathrm{reg}}}) = \mathcal{D}^2(8)$:
+
+\begin{postulate}[UV Minimal Plaquette Stiffness Identification]\label{post:uv}
+In the Planck UV boundary regime $\mu_{UV} \in [\mu_*, M_P]$, the bare inverse gauge coupling prior to chiral torsion shifts equals the total squared quantum dimension of $SU(2)_8$ with unit normalization:
+\begin{equation}
+  \alpha_{\mathrm{bare}}^{-1}(\mu_{UV}) = \mathrm{Tr}_q\big(\hat{I}_{\mathcal{R}_{\mathrm{reg}}}\big) = \mathcal{D}^2(8) = 10(3+\sqrt{5}) \approx 52.3606798.
+\end{equation}
+\end{postulate}
+
+Note an essential contrast with ordinary linear matrix-representation traces: evaluating a naive fundamental Wilson trace $\mathrm{Tr}_{\mathbf{9}}(F_{\mu\nu}^2)$ on $\mathcal{H}_9^{\mathrm{eff}} \cong Q_L \oplus d_R$ would yield quadratic Dynkin indices $(\tfrac{3}{2}, \tfrac{3}{2}, \tfrac{1}{2})$, i.e., bare inverse-coupling ratios $1 : 1 : 1/3$ ($\sin^2\theta_W = 3/4$), whereas tracing over the 16-state endpoint space $\overline{\mathcal{H}}_{\mathrm{gen}}$ would give $(2, 2, \tfrac{10}{3})$, i.e., the canonical $SU(5)$ GUT ratio $1 : 1 : 5/3$ ($\sin^2\theta_W = 3/8$). The categorical grounding of Postulate~\ref{post:uv} follows directly from Proposition~\ref{prop:invariants} (\texttt{su2\_8\_exact\_quantum\_dimensions}): because the microscopic Levin--Wen plaquette projector $\hat{P}_p^{(0)} = \frac{1}{\mathcal{D}^2(8)}\widetilde{W}_p$ obeys exact modular-$S$ orthogonality $\sum_{2s=0}^8 d_s \tilde{S}_{2s,2j} = \mathcal{D}^2(8)\delta_{j,0}$, every nontrivial flux excitation ($1 \le 2j \le 8$) incurs the identical bare projector penalty $\mathcal{D}^2(8)$ rather than a fiber-representation quadratic trace $\mathrm{Tr}_{\mathbf{9}}(Q_a^2)$, while inside $\mathcal{V}_{EW} = \mathbb{C}^2_L \oplus \mathbb{C}^1_R$ unbroken electromagnetic flux quantization of $Q_{EM} = T_3^L + Y$ (in integer units of $e$) locks the abelian scale of $Y$ one-to-one to the non-Abelian Cartan generator $T_3^L$ (eliminating continuous $Y \to \lambda Y$ rescaling ambiguity). Proving microscopically that continuum Yang--Mills curvature expansion under $\mathcal{U}_{\mathrm{cond}}$ preserves this $1 : 1 : 1$ projector stiffness without a $1/3$ linear-trace factor belongs to Problem~1(a) (Section~\ref{sec:open1}).
+
+The relative initial splitting among $(SU(3)_C, SU(2)_L, U(1)_Y)$ combines an assumption-free representation-theoretic supertrace theorem over $\overline{\mathcal{H}}_{\mathrm{gen}}$ with a Layer~II chiral ribbon-framing boundary response ansatz:
+
+\begin{theorem}[Vector Parity Supertraces and Unit-Framing Torsion Shifts $(0, -3, +3)$; Lean 4: \texttt{derived\_parity\_and\_torsion\_shifts}, \texttt{parity\_enforced\_torsion\_shifts}]\label{thm:parity}
+Evaluating $I_a^{(1)} \equiv \mathrm{Tr}_{\overline{\mathcal{H}}_{\mathrm{gen}}}[\Gamma_\chi (6Q_a)^2] = 36\,\mathrm{Tr}_{\overline{\mathcal{H}}_{\mathrm{gen}}}[\Gamma_\chi Q_a^2]$ over the 16 states of Table~\ref{tab:fermions16} yields purely algebraically without external assumptions: (1) exact vector parity $I_{SU(3)}^{(1)} = 0$ (for both $T_3^C$ and $T_8^C$) and $I_{EM}^{(1)} = 0$ (so $\Delta_3 = 0$ and $\Delta_2 + \Delta_Y = 0$ for any linear framing response); and (2) equal and opposite chiral asymmetries $\mathrm{Tr}_{16}[\Gamma_\chi (T_3^L)^2] = +2$ ($I_{SU(2)}^{(1)} = +72$) and $\mathrm{Tr}_{16}[\Gamma_\chi Y^2] = -2$ ($I_{U(1)_Y}^{(1)} = -72$). Paired with the Layer~II UV boundary ribbon-framing response ansatz of $-\tfrac{1}{2}$ per generation ($\Delta_a = -\tfrac{N_{\mathrm{gen}}}{2}\mathrm{Tr}_{16}[\Gamma_\chi Q_a^2] = -\tfrac{3}{72}I_a^{(1)}$ across $N_{\mathrm{gen}} = 3$, projecting chiral boundary ribbon-twist polarization onto the real plaquette stiffness $\alpha_a^{-1} = \mathrm{Im}\,\tau_a$ of the complexified holonomy coupling $\tau_a = \frac{\theta_a}{2\pi} + i\alpha_a^{-1}$ as a quantized integer shift without a $1/(2\pi)$ loop suppression factor; microscopic derivation in Problem~1(a)), exact remainder-zero integer division uniquely fixes
+\begin{equation}
+  (\Delta_3,\, \Delta_2,\, \Delta_Y) = (0,\, -3,\, +3) \in \mathbb{Z}^3 \qquad (\Delta_{EM} = \Delta_2 + \Delta_Y = 0).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+From Table~\ref{tab:fermions16}, color triplets appear in two left and two right pairs, giving $I_{SU(3)}^{(1)} = 2(18)-2(18)=0$ (and $0$ for $T_8^C$). Only the 4 left doublets carry nonzero $6T_3^L \in \{\pm 3\}$, giving $I_{SU(2)}^{(1)} = 4(9+9) = +72$, while $I_{U(1)_Y}^{(1)} = [6(1)^2 + 2(-3)^2] - [3(4)^2 + 3(-2)^2 + (-6)^2 + 0] = 24 - 96 = -72$, and $\mathrm{Tr}_{16}[\Gamma_\chi T_3^L Y] = 0 \implies I_{EM}^{(1)} = 72 - 72 = 0$. Applying $-\tfrac{3}{72}$ yields $(-216)/72 = -3$ and $(+216)/72 = +3$ with zero remainder (\texttt{\% 72 = 0}). (Verified in Lean 4, Module 5.)
+\end{proof}
+
+Combining Postulate~\ref{post:uv} and Theorem~\ref{thm:parity} fixes the UV inverse couplings and initial Weinberg angle:
+\begin{equation}
+  \alpha_3^{-1}(\mu_{UV}) = \mathcal{D}^2(8) = 52.3607, \quad \alpha_2^{-1}(\mu_{UV}) = \mathcal{D}^2(8) - 3 = 49.3607, \quad \alpha_Y^{-1}(\mu_{UV}) = \mathcal{D}^2(8) + 3 = 55.3607,
+\end{equation}
+\begin{equation}
+  \sin^2\theta_W(\mu_{UV}) = \frac{\mathcal{D}^2(8) - 3}{2\mathcal{D}^2(8)} = \frac{1}{2} - \frac{3}{20(3+\sqrt{5})} \approx 0.4714.
+\end{equation}
+As an analytic one-loop reference baseline from $M_P$ to $M_Z = 91.1880\text{ GeV}$ ($\ln(M_P/M_Z) = 39.4369$; threshold-uncorrected scaling prior to two-loop gauge/Yukawa deceleration and UV threshold matching) with SM coefficients $(b_3, b_2, b_Y) = (-7, -19/6, +41/6)$, one obtains $\alpha_2^{-1}(M_Z) + \alpha_Y^{-1}(M_Z) = 127.7348$. Running $M_Z \to q^2 = 0$ without empirical fitting constants by combining 1+2-loop QED lepton vacuum polarization (using Koide theoretical lepton ratios and $m_e$), $W^\pm$ threshold decoupling, and 5-flavor light-quark $\mathrm{OS}\to\overline{\mathrm{MS}}$ perturbative conversion ($\Delta_{\mathrm{pert}} = +5.2934$) with dispersive $\Delta\alpha_{\mathrm{had}}^{(5)}(M_Z^2) = 0.02768$ via $\alpha_{EM}^{-1}(0) = [\hat{\alpha}_{EM}^{-1}(M_Z) + \Delta_{\mathrm{pert}}]/[1 - \Delta\alpha_{\mathrm{had}}^{(5)}(M_Z^2)]$~\cite{Sirlin1980,Fanchiotti1993} already reproduces experiment ($137.036, 0.1180, 0.23122$) within $0.16\%\text{--}0.6\%$:
+\begin{equation}
+  \alpha_{EM}^{-1}(0)\big|_{\mathrm{1L}} = 136.82, \qquad \alpha_s(M_Z)\big|_{\mathrm{1L}} = 0.1187, \qquad \sin^2\theta_W(M_Z)\big|_{\mathrm{1L}} = 0.2308.
+\end{equation}
+
+\subsection{Compact Lattice $\mathbb{Z}_9$ Magnetic Bion Pair Ansatz and the Electroweak Hierarchy}\label{sec:bion}
+
+To address the 17-order-of-magnitude electroweak hierarchy $\Lambda_{EW}/M_P \sim 10^{-17}$ without supersymmetry or technicolor, recall that although non-compact continuum $U(1)$ on $\mathbb{R}^4$ has $\pi_3(U(1)) = 0$, our system is a \textbf{discrete compact lattice gauge theory} ($a_{\mathrm{bond}} = 2\sqrt{\ln 9}\,\ell_P > 0$) on the quotient bundle $G_{\mathrm{SM}} = [SU(3)_C \times SU(2)_L \times U(1)_Y]/\mathbb{Z}_6$, supporting non-perturbative lattice monopoles and fractional bion saddles across compactified or twisted slab intervals (Polyakov; \"{U}nsal; Misumi, Nitta \& Sakai~\cite{Polyakov1977,Unsal2009,Misumi2014}). At the UV boundary $\mu_*$, where all 9 internal fiber components of the parent $SU(9)$ bundle on $\mathcal{H}_9^{\mathrm{eff}}$ are active while carrying the framing-shifted $U(1)_Y$ plaquette stiffness $\alpha_Y^{-1}(\mu_{UV}) = \mathcal{D}^2(8) + 3$, twisted boundary conditions across the compact internal renormalization slab ($\tau = 0 \leftrightarrow \mathrm{IR}$) quantize elementary center-holonomy saddles in units of the parent $\mathbb{Z}_9$ center $1/\chi = 1/9$ (whereas a naive low-energy $1/6$ division would over-suppress the scale to $\sim \text{keV}$). Furthermore, although pure $SU(2)_L$ carries smaller bare inverse coupling ($\alpha_2^{-1} = \mathcal{D}^2(8) - 3 = 49.36$), an off-diagonal Higgs connection $\Phi_H \in \mathrm{Hom}(\mathbb{C}^1_R, \mathbb{C}^2_L)$ links $\mathbb{C}^1_R$---which is an \textbf{$SU(2)_L$ singlet ($T^a_L = 0$) carrying maximal hypercharge twist ($6Y_{EW} = -6$)}---to $\mathbb{C}^2_L$; under our Layer~II channel-selection ansatz, pure $SU(2)_L$ holonomies do not act on $\mathbb{C}^1_R$ to induce direct off-diagonal Higgs condensation, projecting the dominant fractional constituent action onto the $\chi = 9$ hypercharge stiffness (microscopic co-center projection belongs to Problems 1 and 2):
+\begin{equation}
+  S_{\mathrm{frac}}^{(Y)} = \frac{2\pi}{\chi}\alpha_Y^{-1}(\mu_{UV}) = \frac{2\pi}{9}\big[\mathcal{D}^2(8) + 3\big] \approx 38.6490.
+\end{equation}
+While isolated fractional instantons carry unlifted chiral zero modes (and same-root neutral bions typically generate center-stabilizing positive holonomy potentials~\cite{Unsal2009,Misumi2014}), topological-charge-zero ($Q_{\mathrm{top}} = 0$) magnetic/correlated bion pairs $[\mathcal{M}\overline{\mathcal{M}}]$ of total action $2S_{\mathrm{frac}}^{(Y)}$ across the twisted internal slab lift fermion zero modes pairwise and, under attractive relative center-phase alignment along the off-diagonal $\Phi_H$ direction, destabilize $\Phi_H = 0$ via a tachyonic mass-squared parameter $-\mu_H^2 \equiv \lvert\mu_H^2\rvert = K_{\mathrm{bion}}^2 \mu_{UV}^2 e^{-2S_{\mathrm{frac}}^{(Y)}} > 0$. Importantly, whereas a local scale-invariant MERA fixed-point condition cancels local short-distance perturbative counterterms ($\delta\mu_{H,\mathrm{pert}}^2 \propto \mu_*^2$), global slab-spanning holonomy-winding bion amplitudes are non-analytic in local couplings and are not subtracted by local UV counterterms. Disclosing UV prefactor dependence transparently across $\mu_{UV} \in [\mu_*, M_P]$ at $K_{\mathrm{bion}} = 1$, the intrinsic electroweak condensation scale is
+\begin{equation}
+  \Lambda_{EW}(\mu_{UV}) \equiv \mu_{UV} \exp\left(-\frac{2\pi}{9}\big[\mathcal{D}^2(8) + 3\big]\right) = \begin{cases} \mathbf{200.3\text{ GeV}}\ \ (200.27\text{ GeV}) & (\mu_{UV} = M_P), \\ \mathbf{135.1\text{ GeV}}\ \ (135.11\text{ GeV}) & (\mu_{UV} = \mu_*), \end{cases}
+\end{equation}
+generating the 17-order-of-magnitude suppression $\exp(-38.6490) = 1.640 \times 10^{-17}$ directly into the $\mathcal{O}(10^2\text{ GeV})$ electroweak regime without intermediate scales (proving the tachyonic relative-phase sign and evaluating the $\mathcal{O}(1)$ 1-loop functional determinant $K_{\mathrm{bion}}$ belong to Problem~2 in Section~\ref{sec:open2}; notably, as verified in \texttt{su2\_8\_mera\_sm.py}, our outer two-loop matching fixed point $\mu_{\mathrm{match}} = M_t^{\mathrm{pole}}$ is completely invariant to whether iteration is seeded at $200.27\text{ GeV}$ or $135.11\text{ GeV}$, with $\lvert\Delta M_{t,H}^{\mathrm{pole}}\rvert < 10^{-12}\text{ GeV}$). Together with QCD dimensional transmutation $\Lambda_{QCD} \sim \mathcal{O}(10^2\text{ MeV})$ ($b_3 = -7 < 0$), this accounts for $(m_p/M_P)^2 \sim 10^{-38}$ at $\dot{G} = 0$.
+
+\subsection{Electroweak Channel Selection, 8-Variable Two-Loop RGEs, and Self-Consistent Pole-Mass Matching}\label{sec:rge}
+
+Following Shaposhnikov \& Wetterich, Degrassi \textit{et al.}, and Buttazzo \textit{et al.}~\cite{ShaposhnikovWetterich2010,Degrassi2012,Buttazzo2013}, trivalent MERA vertices motivate bare lattice $\lambda_{H,\mathrm{lat}}(\mu_{UV}) = 0$, and stationary criticality at the UV transition imposes $\beta_{\lambda_H}(\mu_{UV}) = 0$. Unlike continuum gauge-Higgs unification on a compact circle $S^1$, the endpoint coupling of $u_R(\lvert 0_{EW}\rangle)$ to $\mathbb{C}^2_L$ explicitly breaks full $SU(3)_{EW}$ shift invariance; thus local cancellation of perturbative $\mathcal{O}(\mu_*^2)$ threshold shifts to $\mu_H^2$ when the 64 mixed $(\mathbf{8}_C, \mathbf{8}_{EW})$ modes gap relies on the discrete MERA criticality fixed point (preserving the global non-perturbative slab bion scale $\Lambda_{EW}^2$ as noted in Section~\ref{sec:bion}), and is posed explicitly in Problem~1 (Section~\ref{sec:open1}).
+
+\begin{proposition}[Electroweak Endpoint Channel Asymmetry and Rank-1 Minor Identity; Lean 4: \texttt{higgs\_quantum\_numbers\_and\_yukawa\_invariance}, \texttt{rank1\_det2\_zero}]\label{prop:channel}
+Among $8_R = u_R \oplus d_R \oplus e_R \oplus \nu_R$ in Table~\ref{tab:fermions16}, only $u_R = \mathcal{V}_C \otimes \lvert 0_{EW}\rangle$ and $\nu_R = \lvert 0_C\rangle \otimes \lvert 0_{EW}\rangle$ terminate on the untwisted vacuum branch $\lvert 0_{EW}\rangle$ ($6Y_{EW} = 0$). Since $\nu_R(\mathbf{1}_C, \mathbf{1}_L)_0$ acquires a heavy Majorana reflection mass $\Lambda_{\mathrm{Maj}}$ at $Q_0$ (seesaw decoupling), \textbf{$u_R$ alone} propagates to low energy with an unsuppressed trivalent vertex Yukawa transition $u_R(\lvert 0_{EW}\rangle) \to Q_L(\mathbb{C}^2_L)$ mediated by the conjugate doublet $\tilde{\Phi}_H \equiv i\sigma_2\Phi_H^*$ (with vanishing rank-1 outer-product $2 \times 2$ minor $(u_1 v_1)(u_2 v_2) - (u_1 v_2)(u_2 v_1) \equiv 0$), whereas structural asymmetry between $\lvert 0_{EW}\rangle$ and $\mathbb{C}^1_R$ excludes $SU(2)_R$ and forbids $SO(10)$-like $y_t = y_b$ unification.
+\end{proposition}
+
+Conversely, $d_R$ and $e_R$ reside in maximally twisted $\mathbb{C}^1_R$ ($z^{-6}$), incurring two-bond tunneling $1/\chi^2 = 1/81 = 0.0123$ or plaquette projection $1/\mathcal{D}^2(8) = 0.0191$ suppression. Using representative order-of-magnitude ratios $y_c = y_t/277.8$, $y_b = y_t/\chi^2$, and $y_\tau = y_t/\mathcal{D}^2(8)$ without experimental Yukawa inputs, \texttt{su2\_8\_mera\_sm.py} solves the full 8-variable two-loop flat criticality condition $\beta_{\lambda_H}^{(1+2)}(\mu_{UV}) = 0$ (including all seven pure-gauge two-loop $\mathcal{O}(\lambda_H g^4, g^6)$ terms~\cite{MachacekVaughn1983,MachacekVaughn1984,MachacekVaughn1985,LuoXiao2003}) by secant iteration, yielding $y_t(\mu_{UV}) = 0.3874$, suppressed band $[0.00478, 0.00740]$, and non-top quartic fraction $(3y_c^4 + 3y_b^4 + y_\tau^4)/(3y_t^4) = 6.77 \times 10^{-8} < 10^{-6}$ (\textbf{$99.999993\%$ top saturation}). Setting $y_c = y_b = y_\tau = 0$ (pure-top limit) shifts $(M_t^{\mathrm{pole}}, M_H^{\mathrm{pole}})$ by only $(+0.0053, +0.0113)\text{ GeV}$ ($< 0.02\text{ GeV}$), while a $15\%$ running shift in $m_t/m_c$ between $M_Z$ and $\mu_*$ changes $M_t^{\mathrm{pole}}$ by $+0.00016\text{ GeV}$. Because $g_3$ drives $\beta_{y_t}(\mu_{UV}) < 0$, $d^2\lambda_H/d(\ln\mu)^2|_{\mu_{UV}} > 0$, ensuring strict non-negativity of the running quartic coupling across all scales on the zero-threshold (\texttt{[0-th]}) baseline trajectory:
+\begin{equation}
+  \min_{\mu} \lambda_H(\mu)\big|_{\texttt{[0-th]}} = 0.0 \ge 0.
+\end{equation}
+
+To eliminate any circular reliance on experimental top/Higgs masses or empirical conversion constants, \texttt{su2\_8\_mera\_sm.py} implements a four-stage self-consistent two-loop analytic solver:
+\begin{enumerate}
+  \item \textbf{Seed-independent outer fixed-point loop:} Initialized at $\Lambda_{EW}$ ($200.27$ or $135.11\text{ GeV}$), RGE integration and pole-mass solvers iterate $\mu_{\mathrm{match}}^{(k+1)} = M_t^{\mathrm{pole},(k+1)}$ until $\lvert\Delta\mu\rvert < 10^{-9}\text{ GeV}$ (converging in 5 iterations to the identical fixed point).
+  \item \textbf{Analytic top pole solver:} With $V(\Phi_H) = \mu_H^2\lvert\Phi_H\rvert^2 + \lambda_H\lvert\Phi_H\rvert^4$ and $v_\mu = 246.21964\text{ GeV}$ ($\overline{m}_t = y_t v_\mu/\sqrt{2}$), combines 6-flavor 1+2-loop QCD conversion ($c_2^{(6)}(0) = \frac{2821}{288} + \frac{1}{3}\zeta(2) + \frac{2}{3}\zeta(2)\ln 2 - \frac{1}{6}\zeta(3) = 10.903228368$~\cite{Gray1990}) with full 1-loop EW+QED Passarino--Veltman self-energies plus $\tfrac{1}{2}\Delta r_0^{\mathrm{1PI}}$ (reproducing $\sim 90\%$ Hempfling--Kniehl Yukawa-boson cancellation~\cite{Sirlin1980,HempflingKniehl1995}).
+  \item \textbf{On-shell two-loop Higgs pole solver:} Solves $s = 2\lambda_H(\mu)v_\mu^2 + \Delta M_H^{2,(1)}(\mu,s) + \Delta M_H^{2,(2,\mathrm{QCD})}(\mu,s) + \Delta M_H^{2,(2,\mathrm{gl})}(\mu)$ incorporating full 1-loop EW/Yukawa/scalar terms~\cite{SirlinZucchini1986}, pure-$\overline{\mathrm{MS}}$ 2-loop $\mathcal{O}(\alpha_s y_t^4)$ QCD ($s^{0,1,2}$ expansion), and complete $N_c^{2,1,0}$ 2-loop gaugeless Yukawa/scalar analytics (Davydychev--Tausk Clausen/dilogarithms and 4D Duffy--Gauss--Legendre quadrature of the equal-mass scalar kite integral $\hat{M}_{hhhhh}(1) = 0.923631827$~\cite{FordJackJones1992,DavydychevTausk1993,Martin2003,Degrassi2012}, verified for 2-loop RGE invariance without double-counting).
+  \item \textbf{Decoupling $M_t^{\mathrm{pole}} \to M_Z \to 0$:} Performs 2-loop $6 \to 5$ QCD decoupling~\cite{Chetyrkin1997} and 5-flavor 2-loop running to $\alpha_s^{(5)}(M_Z)$, Fanchiotti--Kniehl--Sirlin PDG $\overline{\mathrm{MS}}$ top decoupling~\cite{Fanchiotti1993} for $\sin^2\hat{\theta}_W(M_Z)$ and $\hat{\alpha}_{EM}^{-1}(M_Z)$, and perturbative+dispersive Thomson matching to $\alpha_{EM}^{-1}(0)$.
+\end{enumerate}
+
+At zero finite lattice thresholds (\texttt{[0-th]}: $\Delta_a^{\mathrm{lat}} = 0, \Delta\lambda_H^{\mathrm{lat}} = 0$), naive Planck matching ($\mu_{UV} = M_P$) overshoots to $\alpha_{EM}^{-1}(0) = 137.37$, $\alpha_s^{(5)}(M_Z) = 0.1276$, $\sin^2\hat{\theta}_W(M_Z) = 0.2318$, $M_t^{\mathrm{pole}} = 178.30\text{ GeV}$, and $M_H^{\mathrm{pole}} = 135.07\text{ GeV}$. By contrast, matching at the holographic area-law scale $\mu_* = 2/a_{\mathrm{bond}} = 0.6746\,M_P$ yields simultaneous convergence:
+\begin{itemize}
+  \item $\mathbf{\alpha_{EM}^{-1}(0) = 137.12}$ ($\hat{\alpha}_{EM}^{-1}(M_Z) = 128.0374, \Delta_{\mathrm{pert}} = +5.2912$; $+0.06\%$ vs.\ $137.036$),
+  \item $\mathbf{\alpha_s^{(5)}(M_Z) = 0.1205}$ ($\alpha_3^{-1}(M_Z) = 8.2954$; vs.\ $0.1180 \pm 0.0009$),
+  \item $\mathbf{\sin^2\hat{\theta}_W(M_Z) = 0.2338}$ (vs.\ $0.23122 \pm 0.00004$),
+  \item $\mathbf{M_t^{\mathrm{pole}} = 173.89\text{ GeV}}$ ($173.892\text{ GeV}$; $\overline{m}_t(M_t) = 164.242\text{ GeV}, \Delta_t^{\mathrm{QCD}} = +0.05985, \Delta_t^{\mathrm{EW}} = -0.00109$; $+0.77\%$ vs.\ $172.57 \pm 0.29\text{ GeV}$),
+  \item $\mathbf{M_H^{\mathrm{pole}} = 131.47\text{ GeV}}$ ($131.473\text{ GeV}$; $H_0 = 16906.4\text{ GeV}^2\ [130.02\text{ GeV}], \Delta M_H^{2,(1)} = +318.0, \Delta M_H^{2,(2,\mathrm{QCD})} = +3.3, \Delta M_H^{2,(2,\mathrm{gl})} = +57.5\text{ GeV}^2$; $+5.0\%$ vs.\ $125.20 \pm 0.11\text{ GeV}$).
+\end{itemize}
+Invertibly diagnosing finite 1-loop lattice-to-$\overline{\mathrm{MS}}$ thresholds in \texttt{su2\_8\_mera\_sm.py} clarifies these \texttt{[0-th]} offsets precisely. First, in the gauge sector, while the IR inverse-coupling difference at $M_Z$ is $\Delta\alpha_3^{-1}(M_Z) = +0.1792$, two-loop RGE inversion shows that a true UV threshold shift at $\mu_*$ of just $\Delta_3^{\{lat\}}(\mu_*) = +0.1728$ (\textbf{$0.33\%$} of $\mathcal{D}^2(8) = 52.3607$) suffices to align $\alpha_s^{(5)}(M_Z) = 0.1180$; paired with sub-percent electroweak lattice thresholds $\Delta_{(3,2,Y)}^{\mathrm{lat}}(\mu_*) = (+0.1726, -0.3440, +0.2600)$ (whose mixed signs are consistent with the linearly independent real-basis quadratic index ratios $(9,16,0), (3,0,0), (12,8,8)$ of the $24 \oplus 8 \oplus 32$ modes in Proposition~\ref{prop:nolepto}, where $(\mathbf{8}_C, \mathbf{3}_L)_0$ weights $SU(2)_L$ selectively), strict $\overline{\mathrm{MS}}$ flat criticality $\lambda_H(\mu_*) = \beta_{\lambda_H}(\mu_*) = 0$ yields $(M_t^{\mathrm{pole}}, M_H^{\mathrm{pole}}) = (172.74, 130.82)\text{ GeV}$. Crucially, $130.82\text{ GeV}$ reflects the true pure-SM flat-criticality value when $\lambda_H = \beta_{\lambda_H} = 0$ are imposed simultaneously at the fixed scale $\mu_* = 8.24 \times 10^{18}\text{ GeV}$ for $\alpha_s^{(5)}(M_Z) = 0.1180$ (consistent with the NNLO boundary $M_H^{\mathrm{pole}} \approx 129\text{--}130\text{ GeV}$ at $M_t^{\mathrm{pole}} \approx 173\text{ GeV}$~\cite{Degrassi2012,Buttazzo2013}). On the discrete MERA lattice where bare $\lambda_{H,\mathrm{lat}}(\mu_*) = 0$, matching onto continuum $\overline{\mathrm{MS}}$ across the alternating $\mathcal{O}(F^4)$ compact-plaquette expansion and the 64 gapped $(\mathbf{8}_C, \mathbf{8}_{EW})$ modes (including $\Phi_8$) induces a finite threshold $\lambda_{H,\overline{\mathrm{MS}}}(\mu_*) = \Delta\lambda_H^{\mathrm{lat}}(\mu_*)$ of parametric scale $\mathcal{O}(10^{-2})$: two-loop inversion shows that $\Delta\lambda_H^{\mathrm{lat}}(\mu_*) = -0.01762$ alone ($\Delta y_t^{\mathrm{lat}} = 0$) yields $(172.71, 125.20)\text{ GeV}$ ($\lambda_H(M_t^{\mathrm{pole}}) = 0.1263$), while pairing a $-0.18\%$ top-Yukawa shift $\Delta y_t^{\mathrm{lat}}(\mu_*) = -0.00070$ (smaller in magnitude than omitted 3--4-loop IR QCD top pole-conversion effects of $\sim +0.7\text{ GeV}$) with $\Delta\lambda_H^{\mathrm{lat}}(\mu_*) = -0.01672$ reproduces $(172.57, 125.20)\text{ GeV}$ (with $\min_\mu\lambda_H \approx -0.017$ globally stabilized at the physical Planck cutoff $a_{\mathrm{bond}}$ by higher-dimension plaquette operators, avoiding decay instability; deriving both the negative sign and magnitude of $\Delta\lambda_H^{\mathrm{lat}}(\mu_*)$ microscopically is posed in Problem~1, Section~\ref{sec:open1}).
+
+\subsection{cMERA Continuum Transition and Cutoff-Finite Wilsonian Effective Action $S_{eff}$}\label{sec:cmera}
+
+Mapping discrete depth $\tau$ to $s = \tau\ln 2$ connects $\mathcal{W}\circ u$ to continuous MERA evolution $\mathcal{U}(s_{IR}, s_{UV}) = \mathcal{T}_s \exp[-i\int_{s_{UV}}^{s_{IR}} ds\,(\hat{K}(s) + \hat{L})]$~\cite{Vidal2007,Haegeman2013}. Coarse-graining short-distance modes for $L \gg a_{\mathrm{bond}}$ in east-coast Lorentzian signature $g_{\mu\nu} \sim (-,+,+,+)$ (ghost-free scalar kinetic sign; loop integrals in Section~\ref{sec:rge} use standard Denner/PV $s = p^2 \ge 0$ mapped signature-independently to mass-squared shifts) yields
+\begin{equation}
+  S_{eff} = \int d^4x \sqrt{-g} \left[ \frac{R - 2\Lambda_{\mathrm{eff}}}{16\pi G} - \sum_{a \in \{Y,2,3\}} \frac{1}{4g_a^2(\mu)} F_{\mu\nu}^{(a)} F^{(a)\mu\nu} + i\bar{\psi}\gamma^\mu D_\mu \psi - g^{\mu\nu}(D_\mu \Phi_H)^\dagger (D_\nu \Phi_H) - V(\Phi_H) + \mathcal{L}_{\mathrm{Yuk+Maj}} + \mathcal{L}_{DM} \right],
+\end{equation}
+\begin{equation}
+  -\mathcal{L}_{\mathrm{Yuk+Maj}} = \bar{Q}_L Y_u \tilde{\Phi}_H u_R + \bar{Q}_L Y_d \Phi_H d_R + \bar{L}_L Y_\ell \Phi_H e_R + \frac{1}{2\Lambda_{\mathrm{Maj}}}\big(\overline{L_L^c}\tilde{\Phi}_H^*\big) Y_\nu \big(\tilde{\Phi}_H^\dagger L_L\big) + \mathrm{h.c.},
+\end{equation}
+whose exact $G_{\mathrm{SM}}$ gauge invariance is verified in Lean 4 (\texttt{higgs\_quantum\_numbers\_and\_yukawa\_invariance}; cosmological $\Lambda_{\mathrm{eff}}$ dynamics lies outside the scope of this particle-physics manuscript).
+
+\section{Three-Generation Flavor Geometry, Rational Koide Subspace Formula, Mixing Matrices, and All 19 Observables}\label{sec:flavor}
+
+\subsection{Geometric Three-Generation Bound and $+2\pi/3$-Aligned $\mathbb{Z}_3$ Circulant Mass Roots}
+
+Within the emergent $D_{\mathrm{space}} = 3$ network, multi-link open-string fermion defects admit three orthogonal spatial-axis-oriented folding modes $\{\lvert X\rangle, \lvert Y\rangle, \lvert Z\rangle\}$ transforming as the three-dimensional irreducible representation $\mathbf{3}$ of the cubic rotational subgroup $A_4 \subset SO(3)$, fixing $\dim\mathbb{C}^3_{\mathrm{gen}} = N_{\mathrm{gen}} = 3$ and excluding chiral fourth-generation fermions. Cyclic permutation of the spatial axes $X \to Y \to Z \to X$ ($\mathbb{Z}_3 \subset A_4$) acts via the cyclic shift matrix $C = \lvert X\rangle\langle Y\rvert + \lvert Y\rangle\langle Z\rvert + \lvert Z\rangle\langle X\rvert$ ($C^3 = \hat{I}_3$). Incorporating one elementary $\mathbb{Z}_3$ central-flux phase unit $+2\pi/3$ along nearest-axis hopping, $\mathbb{Z}_3$-invariant Hermitian mass-square-root operators take the explicit spatial circulant form
+\begin{equation}
+  M_f^{1/2} = \mu_0^{(f)}\left[\hat{I}_3 + \frac{\kappa_f}{2}e^{i(\delta_f + 2\pi/3)}C + \frac{\kappa_f}{2}e^{-i(\delta_f + 2\pi/3)}C^\dagger\right] \qquad (\kappa_f = \sqrt{2}\tan\vartheta_f),
+\end{equation}
+which is diagonalized directly---without any auxiliary row or column permutation matrices---by the discrete Fourier matrix $(F_3)_{jk} = \frac{1}{\sqrt{3}}e^{2\pi i jk/3}$ ($F_3^\dagger M_f^{1/2} F_3 = \mu_0^{(f)}\mathrm{diag}(r_0^{(f)}, r_1^{(f)}, r_2^{(f)})$, verified to $4.5 \times 10^{-16}$ in \texttt{su2\_8\_mera\_sm.py}) with Fourier-mode eigenvalues ($k \in \{0, 1, 2\}$ labeling $A_4$ characters $\mathbf{1}, \mathbf{1}', \mathbf{1}''$)~\cite{Koide1983PRD,Foot1994,Brannen2006,Zenczykowski2012}:
+\begin{equation}
+  \sqrt{m_k^{(f)}} = \mu_0^{(f)} r_k^{(f)} = \mu_0^{(f)}\left[1 + \kappa_f \cos\left(\frac{2\pi(k+1)}{3} + \delta_f\right)\right] \qquad (k \in \{0, 1, 2\}).
+\end{equation}
+For $0 < \delta_f < \pi/3$, the $+2\pi/3$ central-flux offset automatically aligns columns $k = 0, 1, 2$ of $F_3$ in strictly ascending mass order $\lvert r_0^{(f)}\rvert < r_1^{(f)} < r_2^{(f)}$ with generations $(1, 2, 3)$ across every fermion sector. Whenever $r_k^{(f)} > 0$ (satisfied across all three charged sectors $f \in \{\ell, d, u\}$), orthogonality yields the phase-independent generalized Koide invariant
+\begin{equation}
+  Q_f \equiv \frac{m_0^{(f)} + m_1^{(f)} + m_2^{(f)}}{\big(\sqrt{m_0^{(f)}} + \sqrt{m_1^{(f)}} + \sqrt{m_2^{(f)}}\big)^2} = \frac{2 + \kappa_f^2}{6} = \frac{1}{3\cos^2\vartheta_f}.
+\end{equation}
+
+\subsection{Rational Koide Subspace Formula $Q_f = 1 - 1/D_f$, All-Integer $N = 3$ Uniqueness, and Radiative/Sensitivity Diagnostics}
+
+\textbf{1.\ Charged leptons $(e, \mu, \tau)$ and the QED radiative shift [Tier 1]:} Colorless lepton strings experience no color Casimir shift, adopting $\vartheta_\ell = \pi/4 = 45^\circ$ ($\kappa_\ell^2 = 2 \implies Q_\ell = 2/3$) and the branching-to-bond torsion angle $\delta_\ell = \gamma/\chi = 2/9\text{ rad}$ (Proposition~\ref{prop:invariants}), algebraically deriving Brannen's empirical phase~\cite{Brannen2006} and giving circulant ratios
+\begin{equation}\label{eq:lep_ratios}
+  \frac{m_\mu}{m_e}\bigg|_{\mathrm{circ}} = 206.770, \qquad \frac{m_\tau}{m_e}\bigg|_{\mathrm{circ}} = 3477.47,
+\end{equation}
+matching experimental pole-mass ratios ($m_\mu^{\mathrm{pole}}/m_e^{\mathrm{pole}} = 206.7682830$, $m_\tau^{\mathrm{pole}}/m_e^{\mathrm{pole}} = 3477.23 \pm 0.23$) to $8.3 \times 10^{-6}$ ($0.0008\%$). Crucially, if Eq.~\eqref{eq:lep_ratios} were interpreted as a high-energy $\overline{\mathrm{MS}}$ running Yukawa ratio $y_\mu(\mu)/y_e(\mu)$, standard 1-loop QED conversion to pole masses would induce not a zero-centered $\pm\mathcal{O}(\alpha_{EM}/\pi)$ uncertainty, but a deterministic logarithmic shift $-\frac{3\alpha_{EM}}{2\pi}\ln(m_\mu/m_e) = -1.86\%$ ($206.770 \to 202.93$; the well-known Koide QED radiative puzzle analyzed by Sumino~\cite{Sumino2009}). Accordingly, within our framework, circulant eigenvalues of unconfined, non-asymptotically-free colorless open-string endpoints correspond directly to \textbf{IR on-shell pole observables} at the physical boundary of the cMERA flow, whereas explaining the microscopic cMERA cancellation of QED running logs is explicitly formulated in Problem~3 (Section~\ref{sec:open3}).
+
+\textbf{2.\ Up/down quarks ($\overline{\mathrm{MS}}$ at $\mu = M_Z$), canonical subspace deficit, and near-zero $m_c/m_u$ sensitivity [Tier 2]:} Because fermion masses materialize in the cMERA flow at the IR electroweak Higgs-condensation boundary ($\mu \sim M_Z\text{--}\Lambda_{EW}$) while colored quarks become non-perturbatively confined below $\Lambda_{QCD}$, the quark circulant spectrum is evaluated at the canonical perturbative electroweak symmetry-breaking reference scale $\mu = M_Z$ rather than at $\mu_*$~\cite{Kartavtsev2011,Kleppe2025}. Color-triplet up quarks add the quadratic Casimir $C_2(\mathbf{3}_C) = \frac{3^2-1}{2\cdot 3} = \frac{4}{3}$ so $\kappa_u^2 = 2 + \frac{4}{3} = \frac{10}{3} \implies Q_u = \frac{8}{9}$, while twisted-slot down quarks take electroweak-screened $\kappa_d^2 = \frac{5}{2} \implies Q_d = \frac{3}{4}$. Expressed as \textbf{rank deficits} $1 - Q_f$ from a rank-1 matrix ($Q=1$), all three sectors obey a single formula governed by the canonical dimensions $D_\ell = \dim\mathbb{C}^3_{\mathrm{gen}} = 3$, $D_d = \dim\mathcal{H}_{\mathrm{low}} = 4$, and $D_u = \dim\mathcal{H}_9 = 9$ (with colorless leptons projecting onto the 3-mode generation space $\mathbb{C}^3_{\mathrm{gen}}$ while colored quarks incorporate internal bond subspaces $\mathcal{H}_{\mathrm{low}}$ or $\mathcal{H}_9$ as a Tier~2 structural ansatz; Problem~3(i)):
+\begin{equation}
+  Q_f = 1 - \frac{1}{D_f} \quad \Longrightarrow \quad \big(Q_\ell,\, Q_d,\, Q_u\big) = \left(1 - \frac{1}{3},\; 1 - \frac{1}{4},\; 1 - \frac{1}{9}\right) = \left(\frac{2}{3},\; \frac{3}{4},\; \frac{8}{9}\right).
+\end{equation}
+
+\begin{theorem}[Rational Koide Subspace Identities and All-Integer Uniqueness of $N = 3, \chi = 9$; Lean 4: \texttt{subspace\_koide\_identities}, \texttt{koide\_n3\_forward}, \texttt{koide\_n3\_unique}]\label{thm:koide_n3}
+(1) Over $\mathbb{Q}$, $1 - 1/D_f$ for $D_f \in \{3, 4, 9\}$ identically equals $(2+\kappa_f^2)/6$ for $\kappa_f^2 \in \{2, 5/2, 2+4/3\}$. (2) For general $SU(N)$ ($N \ge 2$, $C_2(\mathbf{N}) = (N^2-1)/(2N)$, bond dimension $\chi = N^2$), equality between the Casimir-shifted formula $Q_u^{\mathrm{Cas}}(N) = \frac{2+(2+C_2(\mathbf{N}))}{6} = \frac{N^2+8N-1}{12N}$ and the full-bond rank-deficit formula $Q_u^{\mathrm{sub}}(N) = 1 - \frac{1}{N^2}$ holds \textbf{if and only if $N = 3$ ($\chi = 9$)}.
+\end{theorem}
+
+\begin{proof}
+Clearing $12N^2 > 0$ for $N \ge 2$ yields $N(N^2+8N-1) = 12(N^2-1) \iff N^3 + 8N^2 + 12 = 12N^2 + N \iff (N-3)(N^2-N-4) = 0$. Since $N(N-1) = 2 < 4$ at $N=2$ and $N(N-1) \ge 6 > 4$ strictly increases for $N \ge 3$, $N^2-N-4=0$ has no integer roots, leaving $N = 3$ unique. (Verified over all $N \ge 2$ in Lean 4, Module 6.)
+\end{proof}
+
+With subspace-screened phase ans\"{a}tze $\delta_d = \frac{4}{9}\delta_\ell = \frac{8}{81}\text{ rad}$ and $\delta_u = \delta_\ell\sin^2\theta_W(M_Z)$, down-quark $\overline{\mathrm{MS}}$ ratios at $M_Z$ are $m_s/m_d = 19.81$ and $m_b/m_s = 54.59$, while the heavy up-quark ratio is $m_t/m_c = 277.8$ (insensitive to small $\sin^2\theta_W$ shifts: $277.8 / 277.3 / 274.3$). By contrast, for $m_c/m_u$, at $\kappa_u = \sqrt{10/3}$ the smallest circulant root $r_0^{(u)} = 1 + \sqrt{10/3}\cos(2\pi/3 + \delta_u) \approx 0.00726 \ll 1$ lies extremely close to a zero crossing, making $m_c/m_u \propto (r_0^{(u)})^{-2}$ an acutely sensitive probe of $\sin^2\theta_W(M_Z)$: using threshold-drift-free 1-loop $\sin^2\theta_W^{\mathrm{1L}} = 0.23083$ gives $m_c/m_u = 544.6$ and PDG $\sin^2\hat{\theta}_W(M_Z) = 0.23122$ gives $565.9$ (both consistent within $2\sigma$ of PDG $500 \pm 35$), whereas plugging in the unshifted 2-loop \texttt{[0-th]} value $0.23376$ ($+1.1\%$ above experiment) amplifies $m_c/m_u$ to $740.8$, independently reinforcing the role of the electroweak lattice threshold shifts $\Delta_{2,Y}^{\mathrm{lat}}(\mu_*)$ diagnosed in Section~\ref{sec:rge}. Until derived directly from quantum-$6j$ contractions coupled to Yukawa RGEs in Section~\ref{sec:open3}, these six quark items are strictly classified as \textbf{Tier 2 structural ans\"{a}tze}.
+
+\subsection{Cubic Group $A_4$, Bi-Unitary Yukawa Structure, Exact Unitary CKM/PMNS Matrices, and Second-Order Truncation Bounds}
+
+The cubic rotational group $A_4 \cong (\mathbb{Z}_2 \times \mathbb{Z}_2) \rtimes \mathbb{Z}_3$ acting on the triplet generation modes $\{\lvert X\rangle, \lvert Y\rangle, \lvert Z\rangle\}$ unifies small quark mixing and large lepton mixing from boundary conditions alone:
+
+\textbf{Quarks (exact unitary $V_{CKM}$):} Both up and down Dirac bulk strings share the $\mathbb{Z}_3$ Fourier basis $F_3$ ($F_3^\dagger F_3 = \hat{I}_3$), leaving perturbative torsion powers $s_{12}^q = \sin(2/9) = 0.2204$ ($\theta_C = 12.73^\circ$, Tier~1), spatial projection ans\"{a}tze $s_{23}^q = \frac{\sqrt{3}}{2}\sin^2(2/9) = 0.0421$ and $s_{13}^q = \frac{1}{3}\sin^3(2/9) = 0.00357$ (Tier~2), and $j=1$ ribbon twist phase $\delta_{CKM} = \phi = 2\pi/5 = 72^\circ$. Exact unitary PDG parameterization ($\lVert V_{CKM}^\dagger V_{CKM} - \hat{I}_3\rVert_{\max} < 10^{-14}$) gives Jarlskog invariant $J_{CKM} = \mathbf{3.07 \times 10^{-5}}$ (experiment: $(3.08 \pm 0.15) \times 10^{-5}$).
+
+\textbf{Leptons (bi-unitary $Y_\ell$, $U_{PMNS}^{(1)}$, and 2nd-order truncation bound):} Because the $+2\pi/3$ $\mathbb{Z}_3$ central-flux offset orders $D_\ell = \mathrm{diag}(m_e, m_\mu, m_\tau)$ directly along columns $k = 0, 1, 2$ of $F_3$ ($m_e \ll m_\mu \ll m_\tau$) without permutation matrices, and because the dominant $k = 2$ ($m_\tau$) eigenvalue pins the heavy third-generation axis at leading order, a single-step left-handed boundary torsion holonomy of order $\mathcal{O}(\sin\delta_\ell)$ ($\delta_\ell = 2/9$) acts predominantly in the orthogonal light $(1,2)$ plane via $U_{12}(2/9, 2\pi/5)$ (mirroring the leading $(1,2)$ Cabibbo hierarchy $s_{12}^q = \sin\delta_\ell$ in quarks, while $(2,3)$ and $(1,3)$ holonomies enter at second order $\mathcal{O}(\sin^2\delta_\ell)$). Forming the bi-unitary Yukawa matrix $Y_\ell = (F_3 U_{12}) D_\ell F_3^\dagger$ preserves $Y_\ell^\dagger Y_\ell = F_3 D_\ell^2 F_3^\dagger$ to machine precision ($5.5 \times 10^{-17}$ in \texttt{su2\_8\_mera\_sm.py})---leaving the circulant Koide mass spectrum strictly invariant---while Majorana reflection at $Q_0$ preserves the Klein four-group $K_4 = \mathbb{Z}_2 \times \mathbb{Z}_2 \triangleleft A_4$, bridged to $F_3$ by the Clebsch--Gordan Tri-bimaximal matrix $U_{TBM}$ ($V_{L,\nu} = F_3 U_{TBM}$) to realize parameter-free Tri-bimaximal-Cabibbo mixing~\cite{King2012}:
+\begin{equation}
+  U_{PMNS}^{(1)} = V_{L,\ell}^\dagger V_{L,\nu} = U_{12}^\dagger\left(\frac{2}{9},\, \frac{2\pi}{5}\right) U_{TBM}, \qquad U_{12}(\theta, \phi) = \begin{pmatrix} \cos\theta & \sin\theta\,e^{-i\phi} & 0 \\ -\sin\theta\,e^{i\phi} & \cos\theta & 0 \\ 0 & 0 & 1 \end{pmatrix},
+\end{equation}
+yielding Tier~1 leading theoretical angles ($\sin\theta_{13}^\nu = \lvert U_{e3}\rvert = \frac{1}{\sqrt{2}}\sin\frac{2}{9}$):
+\begin{equation}
+  \theta_{12}^\nu = 32.98^\circ\ \ (\sin^2\theta_{12}^\nu = 0.2962), \qquad \theta_{23}^\nu = 44.29^\circ, \qquad \theta_{13}^\nu = 8.97^\circ,
+\end{equation}
+and quark-lepton complementarity $\theta_{12}^\nu + \theta_C = 45.71^\circ \approx 45^\circ$. Omitting $\mathcal{O}(\sin^2\delta_\ell)$ $(2,3)/(1,3)$ rotations induces a natural \textbf{second-order truncation uncertainty} $\Delta\theta^{(2)} = \frac{1}{\sqrt{3}}\sin^2(2/9) = 0.0281\text{ rad} = \mathbf{\pm 1.61^\circ}$. Compared against the JUNO first reactor neutrino oscillation measurement $\sin^2\theta_{12}^\nu = 0.3092 \pm 0.0087$ ($\theta_{12}^\nu = 33.78^\circ \pm 0.54^\circ$)~\cite{JUNO2026} and T2K+NOvA / NuFIT 6.0 angles $(\theta_{23}^\nu \approx 45.8^\circ, \theta_{13}^\nu = 8.54^\circ)$~\cite{T2KNOvA2025}, the deviations $(-0.80^\circ, -1.51^\circ, +0.43^\circ)$ all lie inside $\pm 1.61^\circ$.
+
+\subsection{Lepton CP Phase $\delta_{CP}^\nu$ and Doubled-Torsion Majorana-Koide Neutrino Spectrum}
+
+From $U_{PMNS}^{(1)}$, the rephasing-invariant lepton Jarlskog parameter is
+\begin{equation}
+  J_{CP}^\nu = \mathrm{Im}\big(U_{e2} U_{\mu 3} U_{e3}^* U_{\mu 2}^*\big) = -\frac{1}{12}\sin\left(\frac{4}{9}\right)\sin\left(\frac{2\pi}{5}\right) = -0.03408.
+\end{equation}
+Left action of $U_{12}^\dagger$ inverts the sign of the positive braid phase $\phi = +2\pi/5$, determining
+\begin{equation}
+  \delta_{CP}^\nu = \mathbf{259.08^\circ}\ \ (\equiv -100.92^\circ, \quad \text{2nd-order band }\pm 5.0^\circ),
+\end{equation}
+consistent with the negative-$\sin\delta_{CP}^\nu$ favored region of the T2K+NOvA joint analysis~\cite{T2KNOvA2025}.
+
+In the dimension-5 Weinberg operator $\frac{1}{2\Lambda_{\mathrm{Maj}}}(\overline{L_L^c}\tilde{\Phi}_H^*)Y_\nu(\tilde{\Phi}_H^\dagger L_L)$, fusion of two left-handed lepton branches across $Q_0$ sets the leading-order topological phase to $\delta_\nu^{(0)} = 2\delta_\ell = 4/9 \approx 0.4444\text{ rad}$ ($\kappa_\nu = \sqrt{2}$), crossing the $\pi/12 \approx 0.2618\text{ rad}$ positivity boundary to flip the $k = 0$ square-root eigenvalue negative while preserving ascending mass order $0 < \lvert r_0^{(\nu)}\rvert < r_1^{(\nu)} < r_2^{(\nu)}$:
+\begin{equation}
+  r_0^{(\nu)}\big|_{\delta_\nu^{(0)} = 4/9} = 1 + \sqrt{2}\cos\left(\frac{2\pi}{3} + \frac{4}{9}\right) \approx -0.1650 < 0 \quad \Longrightarrow \quad \frac{m_1 + m_2 + m_3}{\big(-\sqrt{m_1} + \sqrt{m_2} + \sqrt{m_3}\big)^2} = \frac{2}{3},
+\end{equation}
+algebraically deriving Brannen's signed Majorana-Koide relation~\cite{Brannen2006}. Already at leading order $\delta_\nu^{(0)} = 4/9$ with zero oscillation inputs, the circulant spectrum predicts $\Delta m_{21}^2/\Delta m_{31}^2 = 0.02313$ (within $\sim 22\%$ of the experimental ratio $7.41\times 10^{-5}/2.507\times 10^{-3} = 0.02956$). Solving $Q_\nu^{(-,+,+)} = 2/3$ with the two external squared-mass splittings $(\Delta m_{21}^2, \Delta m_{31}^2)$ selects \textbf{Normal Ordering ($m_1 < m_2 < m_3$)} and fixes
+\begin{equation}
+  m_1 = 0.36\text{ meV}, \quad m_2 = 8.62\text{ meV}, \quad m_3 = 50.07\text{ meV}, \quad \sum_{i=1}^3 m_i = 0.0590\text{ eV}, \quad m_{\beta\beta} = 1.10\text{ meV}
+\end{equation}
+(corresponding to an effective Majorana phase $\delta_\nu^{\mathrm{eff}} = 0.4781\text{ rad}$, whose shift $\Delta\delta_\nu = +0.03365\text{ rad}$ lies strictly inside the second-order torsion scale $\sin^2(2/9) = 0.04858\text{ rad}$; canonical sign $\eta = (-1,+1,+1)$, with general Majorana phase envelope $m_{\beta\beta} \in [1.03, 3.95]\text{ meV}$, avoiding destructive $m_{\beta\beta} = 0$ cancellation).
+
+\subsection{Summary Table of 19 Representative Standard Model and Electroweak Observables}
+
+Table~\ref{tab:obs19} summarizes all 19 representative observables evaluated in \texttt{su2\_8\_mera\_sm.py}, distinguishing \textbf{Tier 1 (13 items)} from \textbf{Tier 2 (6 items)} involving quark structural ans\"{a}tze (recall Section~1.1: items 1--3 are algebraic Koide invariants of the mass ratios 4--9, while items 13, 16, and 19 extend beyond the 19-parameter canonical SM).
+
+\begin{table}[htbp]
+\centering
+\caption{19 representative SM and electroweak observables in the $SU(2)_8$ MERA framework (quark ratios in $\overline{\mathrm{MS}}$ at $M_Z$; two-loop pairs denote \texttt{2L: (mu\_*, M\_P)} at zero lattice thresholds \texttt{[0-th]}).}
+\label{tab:obs19}
+\scriptsize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.0cm} c >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.8cm} >{\raggedright\arraybackslash}p{2.8cm}}
+\toprule
+Observable & Tier & $SU(2)_8$ MERA Formula ($k=8,\chi=9,\gamma=2$) & Theoretical Value & Experiment (PDG / NuFIT / JUNO) \\
+\midrule
+1. Lepton Koide $Q_\ell$ & \textbf{T1} & $1 - 1/\dim\mathbb{C}^3_{\mathrm{gen}}$ ($\vartheta_\ell = 45^\circ$) & $\mathbf{2/3}\ (0.666667)$ & $0.666661 \pm 0.000007$ \\
+2. Down-quark Koide $Q_d(M_Z)$ & T2 & $1 - 1/\dim\mathcal{H}_{\mathrm{low}}$ ($\kappa_d^2 = 5/2$) & $\mathbf{3/4}\ (0.7500)$ & $0.7469 \pm 0.0030$ \\
+3. Up-quark Koide $Q_u(M_Z)$ & T2 & $1 - 1/\dim\mathcal{H}_9$ ($\kappa_u^2 = 10/3$) & $\mathbf{8/9}\ (0.8889)$ & $0.8878 \pm 0.0020$ \\
+4. Lepton ratio $m_\mu / m_e$ & \textbf{T1} & Circulant roots ($\delta_\ell = 2/9$, IR on-shell) & $\mathbf{206.770}$ (tree / IR OS) & $206.76828$ \\
+5. Lepton ratio $m_\tau / m_e$ & \textbf{T1} & Circulant roots ($\delta_\ell = 2/9$, IR on-shell) & $\mathbf{3477.47}$ (tree / IR OS) & $3477.23 \pm 0.23$ \\
+6. Ratio $m_s / m_d(M_Z)$ & T2 & $\kappa_d^2 = 5/2,\ \delta_d = 8/81$ & $\mathbf{19.81}$ & $19.89 \pm 0.25$ \\
+7. Ratio $m_b / m_s(M_Z)$ & T2 & $\kappa_d^2 = 5/2,\ \delta_d = 8/81$ & $\mathbf{54.59}$ & $53.3 \pm 1.5$ \\
+8. Ratio $m_t / m_c(M_Z)$ & T2 & $\kappa_u^2 = 10/3,\ \delta_u = \tfrac{2}{9}\sin^2\theta_W^{\mathrm{1L}}$ & $\mathbf{277.8}$ & $277 \pm 8$ \\
+9. Ratio $m_c / m_u(M_Z)$ & T2 & $\kappa_u^2 = 10/3,\ \delta_u = \tfrac{2}{9}\sin^2\theta_W(M_Z)$ & $\mathbf{544.6}$ (1L) / $565.9$ (PDG $s_W^2$) & $500 \pm 35$ \\
+10. $\alpha_{EM}^{-1}(0)$ & \textbf{T1} & $[\hat{\alpha}_{EM}^{-1}(M_Z)+\Delta_{\mathrm{pert}}]/[1-\Delta\alpha_{\mathrm{had}}^{(5)}]$ & 1L: $136.82$ / \textbf{2L: (137.12, 137.37)} & $137.035999$ \\
+11. $\alpha_s(M_Z)$ & \textbf{T1} & $[\mathcal{D}^2(8) + \Delta_3]^{-1}$ \texttt{[0-th]} & \textbf{1L: 0.1187} / 2L: (0.1205, 0.1276) & $0.1180 \pm 0.0009$ \\
+12. $\sin^2\theta_W(M_Z)$ & \textbf{T1} & $\hat{\alpha}_2^{-1}/(\hat{\alpha}_2^{-1}+\hat{\alpha}_Y^{-1})$ \texttt{[0-th]} & \textbf{1L: 0.2308} / 2L: (0.2338, 0.2318) & $0.23122 \pm 0.00004$ \\
+13. Bion EW scale $\Lambda_{EW}$ & \textbf{T1} & $\mu_{UV}\exp(-\tfrac{2\pi}{9}[\mathcal{D}^2+3])$ & $\mathbf{200.3}$ ($M_P$) / $\mathbf{135.1}$ ($\mu_*$) GeV & $\mathcal{O}(10^2)\text{ GeV}$ ($174\text{--}246$) \\
+14. Higgs pole $M_H^{\mathrm{pole}}$ (2L) & \textbf{T1} & $\lambda_H = \beta_{\lambda_H} = 0$ \texttt{[0-th]} & $\mathbf{\mu_*: 131.47\text{ GeV}}$ ($M_P: 135.07$) & $125.20 \pm 0.11\text{ GeV}$ \\
+15. Top pole $M_t^{\mathrm{pole}}$ (2L) & \textbf{T1} & $\lambda_H = \beta_{\lambda_H} = 0$ \texttt{[0-th]} & $\mathbf{\mu_*: 173.89\text{ GeV}}$ ($M_P: 178.30$) & $172.57 \pm 0.29\text{ GeV}$ \\
+16. PMNS $(\theta_{12}^\nu,\theta_{23}^\nu,\theta_{13}^\nu)$ & \textbf{T1} & $U_{12}^\dagger(\tfrac{2}{9},\tfrac{2\pi}{5})U_{TBM}$ ($\pm 1.61^\circ$) & $\mathbf{32.98^\circ,\ 44.29^\circ,\ 8.97^\circ}$ & $33.78^\circ,\ 45.8^\circ,\ 8.54^\circ$ \\
+17. CKM $s_{12}$ / $(s_{23}, s_{13})$ & \textbf{T1}/T2 & $\sin\delta_\ell$ / $(\tfrac{\sqrt{3}}{2}\sin^2\delta_\ell, \tfrac{1}{3}\sin^3\delta_\ell)$ & $\mathbf{0.2204}$ / $0.0421,\ 0.00357$ & $0.2250, 0.0418, 0.00369$ \\
+18. Quark CP $J_{CKM}$ & \textbf{T1}+T2 & $c_{12}s_{12}c_{23}s_{23}c_{13}^2s_{13}\sin(2\pi/5)$ & $\mathbf{3.07 \times 10^{-5}}$ & $(3.08 \pm 0.15) \times 10^{-5}$ \\
+19. Strong CP $\bar{\theta}_{QCD}$ & \textbf{T1} & Vector $SU(3)_C$ \& Hermitian circulant & $\mathbf{0}$ (tree; UV 1L $\to$ Sec.~6) & $< 10^{-10}$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Quantitative Blind Predictions and Falsification Criteria}
+
+\subsection{Blind Predictions in Neutrino Oscillations, Cosmology, and $0\nu\beta\beta$ Null/Multi-Ton Tests}
+
+With $\delta_\ell = 2/9$ and $\phi = 2\pi/5$ fixed by $k = 8, \gamma = 2$, inputting $(\Delta m_{21}^2, \Delta m_{31}^2)$ yields strict blind predictions: (1) Dirac CP phase $\delta_{CP}^\nu = 259.08^\circ \pm 5.0^\circ$ ($J_{CP}^\nu = -0.0341 \pm 0.0020$) and atmospheric mixing $\theta_{23}^\nu = 44.29^\circ \pm 1.61^\circ$, testable at \textbf{Hyper-Kamiokande} and \textbf{DUNE}; (2) \textbf{Normal Mass Ordering ($m_1 < m_2 < m_3$)}, meaning statistical confirmation of Inverted Ordering at \textbf{JUNO}, \textbf{Hyper-K}, or \textbf{DUNE} falsifies the Majorana-Koide mechanism without free parameters; and (3) individual masses $(0.36, 8.62, 50.07)\text{ meV}$, cosmological sum $\sum m_\nu = 0.0590 \pm 0.0004\text{ eV}$ (compatible with DESI+Planck bounds $\lesssim 0.07\text{ eV}$ and testable by \textbf{Euclid}, \textbf{DESI}, and \textbf{CMB-S4}), and neutrinoless double-beta decay effective mass $m_{\beta\beta} = 1.10\text{ meV}$ (general Majorana phase band $[1.03, 3.95]\text{ meV}$). Because upcoming ton-scale experiments \textbf{LEGEND-1000} and \textbf{nEXO} probe the inverted-ordering floor down to $m_{\beta\beta} \sim 9\text{--}21\text{ meV}$ (one order of magnitude above $[1.03, 3.95]\text{ meV}$), our framework predicts a \textbf{strict null signal at LEGEND-1000 and nEXO}---any positive $0\nu\beta\beta$ detection at $m_{\beta\beta} > 9\text{ meV}$ immediately falsifies this theory, while direct detection of $1.10\text{ meV}$ defines a sharp target for beyond-ton-scale next-generation detectors.
+
+\subsection{Five ``Absence'' Falsifiers (Popperian Falsifiability)}
+
+Discrete rigidity at $\chi = 9$ enforces strict exclusions; \textbf{a $5\sigma$ discovery of any one of the following five phenomena falsifies the $SU(2)_8$ MERA framework}:
+\begin{enumerate}
+  \item \textbf{Absence of $SU(5)$ gauge-mediated proton decay $p \to e^+\pi^0$:} Unification shares $\mathcal{D}^2(8)$ without simple-group enlargement, and Proposition~\ref{prop:nolepto} (\texttt{su9\_80d\_and\_no\_leptoquarks}) proves $\Delta B = 0$ and $\Delta Y \neq \pm 5/6$ across all 81 dynamical link operators in $\mathrm{End}(\mathcal{H}_9^{\mathrm{eff}})$ (while trivial-flux endpoint slots $\lvert 0_C\rangle, \lvert 0_{EW}\rangle$ carry no bulk link gauge bosons). Thus $p \to e^+\pi^0$ is absent in the $10^{34}\text{--}10^{35}\text{ yr}$ window; simultaneous measurement of $\delta_{CP}^\nu \approx 259^\circ$ and non-observation of $p \to e^+\pi^0$ at \textbf{Hyper-Kamiokande} provides a decisive cross-check.
+  \item \textbf{Absence of TeV supersymmetry (SUSY):} Compact $\mathbb{Z}_9$ slab bions ($\Lambda_{EW} \in [135.1, 200.3]\text{ GeV}$) and UV trivalent criticality ($\min_\mu\lambda_H = 0.0$ at \texttt{[0-th]}, or Planck-cutoff-stabilized at $a_{\mathrm{bond}}$ with $\Delta\lambda_H^{\mathrm{lat}} \approx -0.017$) address the electroweak hierarchy and avoid vacuum decay instability without superpartners at \textbf{HL-LHC}.
+  \item \textbf{Absence of QCD axions:} Vector $SU(3)_C$ parity ($\theta_{QCD} = 0$, Theorem~\ref{thm:parity}) and positive-definite Hermitian circulant quark masses ($\arg\det(M_u M_d)|_{\mathrm{tree}} = 0$) yield tree-level $\bar{\theta}_{QCD} = 0$ without Peccei--Quinn axions at \textbf{ADMX}, \textbf{IAXO}, or \textbf{DMRadio}.
+  \item \textbf{Absence of WIMP nuclear recoil:} Closed-loop CDM is a strict $G_{\mathrm{SM}}$ singlet $(\mathbf{1}_C, \mathbf{1}_L)_0$ stabilized by ribbon self-framing/Hopf linking and protected by gauged discrete flux/center holonomy without tree gauge or Higgs-portal couplings (and further flux-suppressed in its natural Planckian mass regime $M_{\mathrm{loop}} \sim \mathcal{O}(\mu_*\text{--}M_P)$), predicting zero WIMP recoil signals at \textbf{LZ}, \textbf{XENONnT}, \textbf{PandaX}, or \textbf{XLZD}.
+  \item \textbf{Absence of chiral 4th generation, extra $Z'$, or 2HDM:} Excluded by the $\dim\mathbf{3}(A_4) = D_{\mathrm{space}} = 3$ spatial-axis folding bound and Theorem~\ref{thm:higgs} (\texttt{no\_extra\_zprime\_boson}, \texttt{su3\_ew\_matrix\_decomposition}).
+\end{enumerate}
+
+\begin{table}[htbp]
+\centering
+\caption{Quantitative blind predictions and falsification criteria for upcoming experiments.}
+\label{tab:blind}
+\footnotesize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.6cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{4.3cm}}
+\toprule
+Blind Prediction / Falsifier & $SU(2)_8$ MERA Prediction \& Falsification Condition & Target Experiments \\
+\midrule
+Lepton Dirac CP phase $\delta_{CP}^\nu$ & $\mathbf{259.08^\circ \pm 5.0^\circ}\ (-100.92^\circ)$ & Hyper-Kamiokande / DUNE \\
+Lepton Jarlskog invariant $J_{CP}^\nu$ & $\mathbf{-0.0341 \pm 0.0020}$ & Hyper-Kamiokande / DUNE \\
+Atmospheric mixing $\theta_{23}^\nu$ & $\mathbf{44.29^\circ \pm 1.61^\circ}$ (near-maximal) & Hyper-K / DUNE / IceCube \\
+Neutrino mass ordering & \textbf{Normal Ordering $m_1 < m_2 < m_3$} (IO falsifies) & JUNO / Hyper-K / DUNE \\
+Individual masses $(m_1, m_2, m_3)$ & $\mathbf{0.36,\ 8.62,\ 50.07\text{ meV}}$ & Oscillation + Cosmology \\
+Cosmological mass sum $\sum m_\nu$ & $\mathbf{0.0590 \pm 0.0004\text{ eV}}$ & Euclid / DESI / CMB-S4 \\
+$0\nu\beta\beta$ effective mass $m_{\beta\beta}$ & $\mathbf{1.10\text{ meV}}$ [$1.03\text{--}3.95$]; \textbf{signal $> 9\text{ meV}$ falsifies} & LEGEND-1000 / nEXO (null test) \\
+$SU(5)$ proton decay $p \to e^+\pi^0$ & \textbf{Absent} in $10^{34}\text{--}10^{35}\text{ yr}$ (detection falsifies) & Hyper-Kamiokande / DUNE \\
+TeV SUSY / QCD axion / WIMP / 4th gen & \textbf{All absent} (any $5\sigma$ discovery falsifies) & HL-LHC / ADMX / XLZD \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Open Mathematical Problems Toward First-Principles Tensor Contraction}\label{sec:open}
+
+To elevate Layer II completely to first-principles continuum tensor contraction without structural ans\"{a}tze or external dimensionful reference ratios, three mathematical physics problems must be solved:
+
+\subsection{Problem 1: Multi-Plaquette Condensation $\mathcal{U}_{\mathrm{cond}}$, Projector \& Framing Normalization, and 1-Loop UV Lattice Thresholds $(\Delta_a^{\mathrm{lat}}, \Delta\lambda_H^{\mathrm{lat}})$}\label{sec:open1}
+
+Construct explicitly from $SU(2)_8$ $F,R$-tensors the multi-plaquette dressed defect cell condensation map $\mathcal{U}_{\mathrm{cond}}: \mathcal{H}_9 \to \mathcal{H}_9^{\mathrm{eff}} \cong \mathcal{V}_C \otimes \mathcal{V}_{EW}$ (bridging the single-link $5+4$ fusion-parity split onto the blocked $6 \oplus 3$ fiber and generating emergent local $G_{\mathrm{SM}}$ Gauss-law projectors without gauge-variant relevant operators), factorized effective intertwiner $w_{\mathrm{eff}} = w_C \otimes w_{EW}$, and D-theory-like continuum slab limit~\cite{Brower1999} of $\mathcal{Z}_{\mathrm{MERA}}$ to prove microscopically that: (a) continuum Yang--Mills curvature expansion preserves the $1:1:1$ Levin--Wen modular-$S$ zero-flux projector stiffness $\alpha_{\mathrm{bare}}^{-1}(\mu_{UV}) = \mathcal{D}^2(8)$ (Proposition~\ref{prop:invariants}, Postulate~\ref{post:uv}) together with the $-\tfrac{1}{2}$ per-generation chiral ribbon-framing projection onto $\alpha_a^{-1} = \mathrm{Im}\,\tau_a$ (Theorem~\ref{thm:parity}); and (b) the $SU(9)/\mathbb{Z}_9$ co-center projection across the twisted slab yields $S_{\mathrm{frac}}^{(Y)} = \frac{2\pi}{9}[\mathcal{D}^2(8)+3]$. Coupled to this is computing the 1-loop finite lattice-to-$\overline{\mathrm{MS}}$ threshold shifts at $\mu_*$ from lattice perturbation theory of $u = F^\dagger R F$, the alternating $\mathcal{O}(F^4)$ compact-plaquette expansion, and the $24 \oplus 8 \oplus 32$ gapped $(\mathbf{8}_C, \mathbf{8}_{EW})$ modes (Proposition~\ref{prop:nolepto}), testing whether they reproduce the \textbf{$0.33\%$} QCD UV shift $\Delta_3^{\mathrm{lat}}(\mu_*) = +0.1728$ (IR $\Delta\alpha_3^{-1}(M_Z) = +0.1792$), the mixed-sign electroweak gauge shifts $\Delta_{(3,2,Y)}^{\mathrm{lat}}(\mu_*) = (+0.1726, -0.3440, +0.2600)$, and both the negative sign and magnitude of the quartic threshold $\Delta\lambda_H^{\mathrm{lat}}(\mu_*) = -0.01762$ (or $(\Delta y_t^{\mathrm{lat}}, \Delta\lambda_H^{\mathrm{lat}}) = (-0.00070\,[-0.18\%], -0.01672)$, shifting $M_H^{\mathrm{pole}}$ from pure-SM $\mu_*$ flat criticality at $130.82\text{ GeV}$ to $125.20\text{ GeV}$; Section~\ref{sec:rge}). This problem also encompasses proving local MERA criticality cancellation of $\delta\mu_{H,\mathrm{pert}}^2$ (despite explicit breaking of $SU(3)_{EW}$ shift invariance by $u_R(\lvert 0_{EW}\rangle)$), 1-loop strong-CP threshold stability ($\delta\bar{\theta}_{QCD} = 0$) at $\mu_*$, quantum locking of dimension-4 isotropic speed-of-light differences ($\Delta c_{ab}^{\mathrm{rad}} = 0$) via Pachner retriangulation invariance, constructing an explicit $G_{\mathrm{SM}}$-preserving multi-fermion SMG Hamiltonian on the UV root sector $Q_0$ (guaranteed obstruction-free by $\Omega_5^{\mathrm{Spin}}(BG_{\mathrm{SM}}) = 0$), and connecting the Lorentzian gravity limit to null-cone corner-area algebras~\cite{Chandrasekaran2026}.
+
+\subsection{Problem 2: Compact $\mathbb{Z}_9$ Bion Functional Determinants and Post-Inflationary Closed-Loop Dark Matter}\label{sec:open2}
+
+Evaluate 1-loop bosonic and domain-wall fermionic functional determinants around compact $Q_{\mathrm{top}} = 0$ $[\mathcal{M}\overline{\mathcal{M}}]$ bion pairs across the $\mathbb{Z}_9$-twisted internal slab to prove the tachyonic relative center-phase sign ($-\mu_H^2 > 0$), derive $K_{\mathrm{bion}} = \mathcal{O}(1)$ (linking $\Lambda_{EW} \in [135.1, 200.3]\text{ GeV}$ directly to $v_\mu = 246.22\text{ GeV}$), and formalize pairwise chiral zero-mode lifting across non-Abelian center twists. In cosmology, weighting squared quantum dimensions by conformal weights $h_j = j(j+1)/10$ between $\mathcal{H}_{\mathrm{high}}$ ($2j \in \{4,\dots,8\}$) and $\mathcal{H}_{\mathrm{low}}$ ($2j \in \{0,\dots,3\}$) yields a suggestive parameter-free UV algebraic energy-weight ratio
+\begin{equation}
+  \frac{\sum_{2j=4}^{8} h_j d_j^2}{\sum_{2j=0}^{3} h_j d_j^2} = \frac{30.495}{5.194} = 5.87
+\end{equation}
+(comparable in magnitude to the observed $\Omega_{DM}/\Omega_b \approx 5.32$); however, because physical $\Omega_b \propto \eta_B \Lambda_{QCD}$ depends on IR QCD confinement and leptogenesis asymmetry $\eta_B$, determining whether this UV weight ratio dynamically governs $\Omega_{DM}/\Omega_b$ requires deriving the gauged discrete-flux stability, superheavy closed-loop defect mass spectrum $M_{\mathrm{loop}} \sim \mathcal{O}(\mu_*\text{--}M_P)$, post-inflationary reheating/Kibble--Zurek non-thermal production, and non-equilibrium cogenesis coupled to topological leptogenesis without cosmic overclosure.
+
+\subsection{Problem 3: Direct Quantum-$6j$ Contraction of Tier 2 Ans\"{a}tze, QED Log Cancellation, and Mass Scales}\label{sec:open3}
+
+Using the verified $2,241$-block $SU(2)_8$ quantum-$6j$ ($F$) and braiding ($R$) tensors in \texttt{su2\_8\_mera\_sm.py}, perform 3D defect-knot contractions to derive: (i) $Q_f = 1 - 1/D_f$ ($D_f \in \{3,4,9\}$) at the IR electroweak symmetry-breaking scale alongside the $+2\pi/3$ $\mathbb{Z}_3$ central-flux hopping phase and the cMERA mechanism protecting IR on-shell charged-lepton Koide ratios against the $-1.86\%$ 1-loop QED running shift~\cite{Sumino2009} and UV 1-loop $\arg\det(M_u M_d)$ threshold shifts; (ii) quark screening factors $\delta_d = \frac{4}{9}\delta_\ell$, $\delta_u = \delta_\ell\sin^2\theta_W(M_Z)$, CKM factors $(\frac{\sqrt{3}}{2}, \frac{1}{3})$, and 2nd-order PMNS torsion coefficients in the $(2,3)/(1,3)$ sectors (including the $\Delta\delta_\nu = +0.03365\text{ rad}$ effective shift from $\delta_\nu^{(0)} = 4/9$); (iii) absolute inter-sector Yukawa scales $y_b/y_t$ and $y_\tau/y_t$ (where two-loop RGE inversion requires UV ratios $(y_t/y_b, y_t/y_\tau)|_{\mu_*} \approx (76, 41)$, lying adjacent to the order-of-magnitude suppression band $[\mathcal{D}^2(8), \chi^2] = [52.4, 81]$) together with $m_e/v_\mu$; and (iv) the UV root Majorana reflection scale $\Lambda_{\mathrm{Maj}} \sim 10^{14}\text{--}10^{15}\text{ GeV}$ governing $(\Delta m_{21}^2, \Delta m_{31}^2)$.
+
+\section{Conclusion}
+
+We have established and multi-tier verified a unified framework for Standard Model gauge, Higgs, and flavor structure from $SU(2)_8$ entanglement renormalization ($\chi = 9 = 3 \times 3$): (1) oddness (strict single-bond rank asymmetry $4 < 5$) and compositeness alone uniquely select $k = 8, \chi = 9 = 3 \times 3$ (automatically FLW-universal), fixing $(3+1)$D physical spacetime (with internal slab $\tau$), 3 spatial-axis $A_4$-triplet generations $\{\lvert X\rangle, \lvert Y\rangle, \lvert Z\rangle\}$, verified commutative ring laws, unique positive unitary Galois branch ($d_{1/2} > 0, d_2 = 1+\sqrt{5} > 0$), exact modular-$S$ involution $\tilde{S}^2 = \mathcal{D}^2(8)\hat{I}_9$ and Levin--Wen zero-flux projector $\mathcal{D}^2(8) = 10(3+\sqrt{5})$, $255,629$ pentagon and $6,105 \times 2$ hexagon quantum-$6j$ identities, $\delta_\ell = 2/9$, $\phi = 2\pi/5$, and $\mu_* = 2/a_{\mathrm{bond}} = 0.6746\,M_P$; (2) distinguishing bulk link connections $\mathrm{End}(\mathcal{H}_9^{\mathrm{eff}})$ from trivial-flux endpoint branches $\lvert 0_C\rangle, \lvert 0_{EW}\rangle$ under $\det\rho_9 = 1$ algebraically generates $G_{\mathrm{SM}}$ ($\ker\rho_9 = \ker\overline{\rho}_{16} \cong \mathbb{Z}_6$), all 16 Weyl fermions with all perturbative, Witten, and Dai--Freed cobordism anomalies canceled ($\Omega_5^{\mathrm{Spin}}(BG_{\mathrm{SM}}) = 0$), a single Higgs doublet $\Phi_H$ from $\mathbb{Z}_2$-graded Lie-bracket closure of $i\mathfrak{su}(3)_{EW}$ (no $Z'$ or 2HDM), and $\Delta B = 0$, no $SU(5)$ leptoquarks, and the $24 + 8 + 32 = 64$ mixed-mode decomposition across all 81 link endomorphisms, while avoiding stochastic Monte Carlo sign problems and tree-level strong CP ($\bar{\theta}_{QCD}|_{\mathrm{tree}} = 0$); (3) 16-state quadratic chiral supertraces prove exact $SU(3)_C$ and $U(1)_{EM}$ vector parity and fix integer framing shifts $(0,-3,+3)$, projected $\mathbb{Z}_9$ slab bions yield $\Lambda_{EW} \in [135.1, 200.3]\text{ GeV}$, and seed-independent self-consistent 8-variable 2-loop RGE and 2-loop pole matching at $\mu_*$ (\texttt{[0-th]}) give $\alpha_{EM}^{-1}(0) = 137.12$, $\alpha_s^{(5)}(M_Z) = 0.1205$, $\sin^2\hat{\theta}_W(M_Z) = 0.2338$, $M_t^{\mathrm{pole}} = 173.89\text{ GeV}$, and $M_H^{\mathrm{pole}} = 131.47\text{ GeV}$ (pinpointing the $0.33\%$ UV QCD threshold $\Delta_3^{\mathrm{lat}}(\mu_*) = +0.1728$ and the $\Delta\lambda_H^{\mathrm{lat}}(\mu_*) \approx -0.017$ quartic threshold bridging pure-SM $\mu_*$ flat criticality at $130.82\text{ GeV}$ to $125.20\text{ GeV}$); and (4) $+2\pi/3$-aligned Koide, rational subspace deficit ($N=3$ unique), bi-unitary $Y_\ell$, and PMNS structures unify into sharp blind predictions ($\delta_{CP}^\nu = 259.08^\circ \pm 5.0^\circ$, Normal Ordering, $\sum m_\nu = 0.0590\text{ eV}$, $m_{\beta\beta} = 1.10\text{ meV}$ with LEGEND-1000/nEXO null-signal falsifiability) and five experimental absence falsifiers.
+
+\section*{Code and Data Availability}
+
+The dependency-free Lean 4 formal proof script (\texttt{su2\_8\_mera\_sm.lean}, 30 theorems, \texttt{0 sorry}, accompanied by \texttt{lean-toolchain} [\texttt{v4.36.0}], \texttt{lakefile.toml}, and \texttt{verify\_axioms.lean}) and the standalone Python 3 verification and two-loop pole-matching suite (\texttt{su2\_8\_mera\_sm.py}, standard library only) are openly available at \href{https://github.com/nerosbay/su2-8-mera-sm}{\texttt{https://github.com/nerosbay/su2-8-mera-sm}} (initial public release \texttt{v1.0.0}).
+
+\section*{Disclosure of AI-Assisted Tools}
+
+During the preparation of this work, the author utilized Google Gemini (3.1 Pro) as a computational and editorial assistant for implementing Lean 4 formal proof scripts, developing multi-loop Python numerical verification routines, and refining English prose. All mathematical proofs (\texttt{su2\_8\_mera\_sm.lean}), numerical calculations (\texttt{su2\_8\_mera\_sm.py}), bibliographic verifications, and scientific conclusions were independently validated by the author, who assumes full and sole responsibility for the content of this manuscript.
+
+\appendix
+
+\section{Correspondence Between Theorems, Lean 4 Proofs, and Python Solvers}
+
+Table~\ref{tab:code_map} maps every theorem and numerical diagnostic in this manuscript to its exact identifier in \texttt{su2\_8\_mera\_sm.lean} (all 30 formal theorems, standard Lean 4 \texttt{Init} kernel only, \texttt{0 sorry}) and \texttt{su2\_8\_mera\_sm.py}.
+
+\begin{table}[htbp]
+\centering
+\caption{One-to-one mapping between manuscript results, all 30 Lean 4 theorems, and Python verification functions.}
+\label{tab:code_map}
+\scriptsize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.9cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+Manuscript Section \& Result & Lean 4 Identifiers (\texttt{su2\_8\_mera\_sm.lean}) & Python Functions (\texttt{su2\_8\_mera\_sm.py}) \\
+\midrule
+Sec.~1 (Cond.~\ref{cond:admissible}, Thm.~\ref{thm:unique}, Prop.~\ref{prop:invariants}, Sec.~\ref{sec:foliated}): $k=8$ uniqueness, gap to $14$, \texttt{ZCyclo10} ring laws, $d_2 = 1+\sqrt{5}$, $\mathcal{D}^2(8)$, modular-$S$ projector $\tilde{S}^2 = \mathcal{D}^2(8)\hat{I}_9$, $(4,5)$ ranks, $6j$ pentagon/hexagon & \texttt{odd\_composite\_min\_without\_flw}, \texttt{k8\_chi9\_admissible}, \texttt{admissible\_min\_unique}, \texttt{admissible\_gap\_9\_to\_15}, \texttt{canonical\_subspace\_ranks}, \texttt{zcyclo10\_comm\_ring\_laws}, \texttt{su2\_8\_exact\_quantum\_dimensions} & \texttt{verify\_section1\_hardware()}, \texttt{verify\_su2\_8\_quantum\_6j\_and\_braiding()} \\
+\addlinespace[2pt]
+Sec.~2 (Thm.~\ref{thm:z6}, Thm.~\ref{thm:fermions16}(2)): $\det\rho_9=1 \implies Q_L \oplus d_R$, 6th-root quantization, $\ker\rho_9 = \ker\overline{\rho}_{16} \cong \mathbb{Z}_6$ & \texttt{su9\_traceless\_forces\_dR}, \texttt{rational\_phase\_forces\_z6\_quantization}, \texttt{rational\_phase\_exact\_multiples}, \texttt{z6\_kernel\_iff\_all16}, \texttt{z6\_cyclic\_group\_isomorphism}, \texttt{z6\_generator\_exact\_order\_six}, \texttt{z6\_kernel\_unique\_per\_phase} & \texttt{verify\_section2\_and\_parity\_algebra()} \\
+\addlinespace[2pt]
+Sec.~2 (Thm.~\ref{thm:fermions16}(1,3)): 16 Weyl fermions, $Q_{EM}$ match, all 6 anomalies (incl.\ cubic $2\sqrt{3}T_8^C$) & \texttt{generation\_16\_complete\_and\_charges}, \texttt{all\_six\_anomalies\_cancel}, \texttt{su3\_cartan\_cubic\_anomaly\_cancel} & \texttt{verify\_section2\_and\_parity\_algebra()} \\
+\addlinespace[2pt]
+Sec.~2--3 (Thm.~\ref{thm:higgs}, Prop.~\ref{prop:nolepto}, Prop.~\ref{prop:channel}): $3 \times 3$ involution (no $Z'$), $\mathbb{Z}_2$-graded Lie brackets, single $\Phi_H$, $24+8+32=64$ mixed split, 81 ops $\Delta B=0$ \& no leptoquarks & \texttt{ew\_even\_and\_higgs\_odd}, \texttt{no\_extra\_zprime\_boson}, \texttt{su3\_ew\_matrix\_decomposition}, \texttt{su3\_ew\_decomposition\_unique}, \texttt{higgs\_adjoint\_commutator\_closure}, \texttt{higgs\_quantum\_numbers\_and\_yukawa\_invariance}, \texttt{rank1\_det2\_zero}, \texttt{su9\_80d\_and\_no\_leptoquarks} & \texttt{verify\_section2\_and\_parity\_algebra()} \\
+\addlinespace[2pt]
+Sec.~3 \& \ref{sec:open1} (Thm.~\ref{thm:parity}, Sec.~\ref{sec:bion}--\ref{sec:rge}): Parity supertraces \& $(0,-3,+3)$, $\mathbb{Z}_9$ bion seeds, 8-var 2L RGE, 2L pole masses \& UV $(\Delta_a^{\mathrm{lat}}, \Delta\lambda_H^{\mathrm{lat}})$ inversion & \texttt{derived\_parity\_and\_torsion\_shifts}, \texttt{parity\_enforced\_torsion\_shifts} & \texttt{verify\_special\_functions()}, \texttt{verify\_pv\_library()}, \texttt{sm\_2loop\_rhs\_full()}, \texttt{solve\_uv\_flat\_criticality()}, \texttt{solve\_top\_pole\_mass()}, \texttt{solve\_higgs\_pole\_mass()}, \texttt{run\_self\_consistent\_uv\_to\_ir()}, \texttt{solve\_uv\_lattice\_threshold\_diagnostics()}, \texttt{verify\_decoupling\_and\_fixed\_point()} \\
+\addlinespace[2pt]
+Sec.~4--6 (Thm.~\ref{thm:koide_n3}, Tables~\ref{tab:obs19}--\ref{tab:blind}): $+2\pi/3$-aligned circulant $F_3^\dagger M_f^{1/2} F_3$, rational Koide subspace identities, $N=3$ uniqueness, QED/$m_c/m_u$ diagnostics, bi-unitary $Y_\ell$ \& Majorana phase audits, CKM/PMNS & \texttt{subspace\_koide\_identities}, \texttt{koide\_n3\_forward}, \texttt{koide\_n3\_unique} & \texttt{circulant\_koide\_sector()}, \texttt{verify\_koide\_subspace\_and\_n3\_uniqueness()}, \texttt{compute\_flavor\_radiative\_and\_sensitivity\_diagnostics()}, \texttt{compute\_flavor\_mixing\_and\_neutrinos()} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Comparison with Prior Literature}
+
+Table~\ref{tab:prior} delineates inherited prior insights from the unifying principles and derivations introduced in this work.
+
+\begin{table}[htbp]
+\centering
+\caption{Comparison between prior individual results and novel unifying contributions of the $SU(2)_8$ MERA framework.}
+\label{tab:prior}
+\scriptsize
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X}
+\toprule
+Component & Prior Disconnected Insights & Novel Unifying Principle in $SU(2)_8$ MERA \\
+\midrule
+Discrete quantum foundation, spacetime \& generations & MERA \& holography~\cite{Vidal2007,Haegeman2013,RyuTakayanagi2006,Swingle2012}, string-net condensation \& MERA~\cite{LevinWen2003,LevinWen2005,KRV2009}, FLW universality~\cite{FLW2002}, quantum-link / D-theory slab reduction~\cite{Brower1999}, 4D Walker--Wang \& Lorentz bounds~\cite{WalkerWang2012,Collins2004}, null-cone gravity algebra~\cite{Chandrasekaran2026}, Lean 4 physics digitization~\cite{ToobySmith2025,MoellerKrishnamachari2026} & Minimal odd composite selection $\mathbf{\chi=9=3\times 3\ (k=8)}$, verified \texttt{ZCyclo10} ring laws, modular-$S$ projector $\tilde{S}^2=\mathcal{D}^2(8)\hat{I}_9$, full pentagon/hexagon $6j$ verification, $(3+1)$D spacetime (with internal slab $\tau$), $A_4$-triplet 3 generations $\{\lvert X\rangle,\lvert Y\rangle,\lvert Z\rangle\}$, $\phi=2\pi/5$, and $\mu_*$ \\
+\addlinespace[2pt]
+Quotient group, 16 fermions, Higgs \& leptoquark exclusion & Matrix-algebra $/\mathbb{Z}_6$ \& superconnection Higgs~\cite{BaezHuerta2010,TodorovDV2018}, cobordism \& symmetry bounds~\cite{McNamaraVafa2019,HarlowOoguri2021}, global $SU(2)$ \& Dai--Freed cobordism anomalies~\cite{Witten1982,GarciaEtxebarria2019,Davighi2020}, endpoint Fermi statistics~\cite{LevinWen2006}, 2026 chiral lattice \& strong CP~\cite{Craig2026,Witten2026,MorikawaOnoda2026,Thorngren2026,KaplanSen2026} & Separating bulk connections $\mathrm{End}(\mathcal{H}_9^{\mathrm{eff}})$ from trivial-flux endpoint branches yields \textbf{all 16 fermions, all local + $\Omega_5^{\mathrm{Spin}}(BG_{\mathrm{SM}})=0$ anomalies, Lie-bracket single $\Phi_H$ (no $Z'$), $24+8+32=64$ split \& 81-op $\Delta B=0$ (no $SU(5)$ leptoquarks)}, and sign-problem avoidance \\
+\addlinespace[2pt]
+Gauge unification, EW hierarchy \& self-consistent 2L pole masses & Compact lattice monopoles \& $\mathbb{Z}_N$ bions~\cite{Polyakov1977,Unsal2009,Misumi2014}, flat UV criticality~\cite{ShaposhnikovWetterich2010,Degrassi2012,Buttazzo2013}, 2L SM RGEs \& multi-loop pole matching~\cite{MachacekVaughn1983,MachacekVaughn1984,MachacekVaughn1985,LuoXiao2003,Gray1990,Chetyrkin1997,Sirlin1980,SirlinZucchini1986,Fanchiotti1993,HempflingKniehl1995,FordJackJones1992,DavydychevTausk1993,Martin2003} & \textbf{Modular-$S$ projector $\mathcal{D}^2(8)=10(3+\sqrt{5})$ + integer framing shifts $(0,-3,+3)$} simultaneously yield 3 couplings, $\mathbb{Z}_9$ slab bion $\Lambda_{EW}\in[135,200]\text{ GeV}$, $99.999993\%$ top saturation, seed-invariant 2L pole masses, and $0.33\%$ UV QCD / quartic thresholds $(\Delta_3^{\mathrm{lat}}, \Delta\lambda_H^{\mathrm{lat}})$ \\
+\addlinespace[2pt]
+Koide hierarchies \& CKM/PMNS mixing & Koide $45^\circ$ angle, $2/9$ phase, $-\sqrt{m_1}$ \& QED shift~\cite{Koide1982,Koide1983PLB,Koide1983PRD,Foot1994,Brannen2006,Zenczykowski2012,Sumino2009}, quark rational Koide~\cite{Kartavtsev2011,Kleppe2025}, $A_4$ TBM-Cabibbo \& 2025--2026 oscillation data~\cite{King2012,T2KNOvA2025,JUNO2026} & $+2\pi/3$-aligned spatial circulant $\delta_\ell = \gamma/\chi = 2/9$ (IR on-shell leptons), canonical subspace deficit $\mathbf{Q_f = 1 - 1/D_f}$ (\textbf{all-integer $N=3$ uniqueness}), doubled-torsion $k=0$ root flip, and LEGEND-1000/nEXO null-test falsifiability \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{thebibliography}{99}
+\footnotesize
+
+\bibitem{Koide1982}
+Y.~Koide, ``Fermion-Boson Two-Body Model of Quarks and Leptons and Cabibbo Mixing,'' \textit{Lett.\ Nuovo Cim.}\ \textbf{34}, 201--205 (1982).
+
+\bibitem{Koide1983PLB}
+Y.~Koide, ``A fermion-boson composite model of quarks and leptons,'' \textit{Phys.\ Lett.\ B} \textbf{120}, 161--165 (1983).
+
+\bibitem{Koide1983PRD}
+Y.~Koide, ``New view of quark and lepton mass hierarchy,'' \textit{Phys.\ Rev.\ D} \textbf{28}, 252--254 (1983) [Erratum: \textit{Phys.\ Rev.\ D} \textbf{29}, 1544 (1984)].
+
+\bibitem{Foot1994}
+R.~Foot, ``A note on Koide's lepton mass relation,'' \texttt{arXiv:hep-ph/9402242} (1994).
+
+\bibitem{Brannen2006}
+C.~A.~Brannen, ``The Lepton Masses,'' unpublished preprint (2006).
+
+\bibitem{Zenczykowski2012}
+P.~\.{Z}enczykowski, ``Remark on Koide's Z3-symmetric parametrization of quark masses,'' \textit{Phys.\ Rev.\ D} \textbf{86}, 117303 (2012) [\texttt{arXiv:1210.4125}].
+
+\bibitem{Sumino2009}
+Y.~Sumino, ``Family Gauge Symmetry and Koide's Mass Formula,'' \textit{Phys.\ Lett.\ B} \textbf{671}, 477--480 (2009) [\texttt{arXiv:0812.2090}].
+
+\bibitem{Kartavtsev2011}
+A.~Kartavtsev, ``A remark on the Koide relation for quarks,'' \texttt{arXiv:1111.0480} [hep-ph] (2011).
+
+\bibitem{Kleppe2025}
+A.~C.~Kleppe, ``Quark mass matrices inspired by a numerical relation,'' \texttt{arXiv:2504.02104} [hep-ph] (2025).
+
+\bibitem{BaezHuerta2010}
+J.~C.~Baez and J.~Huerta, ``The Algebra of Grand Unified Theories,'' \textit{Bull.\ Amer.\ Math.\ Soc.}\ \textbf{47}, 483--552 (2010) [\texttt{arXiv:0904.1556}].
+
+\bibitem{TodorovDV2018}
+I.~Todorov and M.~Dubois-Violette, ``Deducing the symmetry of the standard model from the automorphism and structure groups of the exceptional Jordan algebra,'' \textit{Int.\ J.\ Mod.\ Phys.\ A} \textbf{33}, 1850118 (2018) [\texttt{arXiv:1806.09450}].
+
+\bibitem{ShaposhnikovWetterich2010}
+M.~Shaposhnikov and C.~Wetterich, ``Asymptotic safety of gravity and the Higgs boson mass,'' \textit{Phys.\ Lett.\ B} \textbf{683}, 196--200 (2010) [\texttt{arXiv:0912.0208}].
+
+\bibitem{Degrassi2012}
+G.~Degrassi, S.~Di~Vita, J.~Elias-Mir\'{o}, J.~R.~Espinosa, G.~F.~Giudice, G.~Isidori, and A.~Strumia, ``Higgs mass and vacuum stability in the Standard Model at NNLO,'' \textit{JHEP} \textbf{08}, 098 (2012) [\texttt{arXiv:1205.6497}].
+
+\bibitem{Buttazzo2013}
+D.~Buttazzo, G.~Degrassi, P.~P.~Giardino, G.~F.~Giudice, F.~Sala, A.~Salvio, and A.~Strumia, ``Investigating the near-criticality of the Higgs boson,'' \textit{JHEP} \textbf{12}, 089 (2013) [\texttt{arXiv:1307.3536}].
+
+\bibitem{King2012}
+S.~F.~King, ``Tri-bimaximal-Cabibbo Mixing,'' \textit{Phys.\ Lett.\ B} \textbf{718}, 136--142 (2012) [\texttt{arXiv:1205.0506}].
+
+\bibitem{ToobySmith2025}
+J.~Tooby-Smith, ``HepLean: Digitalising high energy physics,'' \textit{Comput.\ Phys.\ Commun.}\ \textbf{308}, 109457 (2025) [\texttt{arXiv:2405.08863}] (expanded as \textit{PhysLean} / \textit{Physlib}).
+
+\bibitem{MoellerKrishnamachari2026}
+S.~Moeller and B.~Krishnamachari, ``Lean Adoption in Engineering Research: A Longitudinal Empirical Study of arXiv Preprints and Formal Proof Artifacts,'' \texttt{arXiv:2612.09157} [cs.SE] (2026).
+
+\bibitem{Vidal2007}
+G.~Vidal, ``Entanglement Renormalization,'' \textit{Phys.\ Rev.\ Lett.}\ \textbf{99}, 220405 (2007) [\texttt{arXiv:cond-mat/0512165}].
+
+\bibitem{McNamaraVafa2019}
+J.~McNamara and C.~Vafa, ``Cobordism Classes and the Swampland,'' \texttt{arXiv:1909.10355} [hep-th] (2019).
+
+\bibitem{LevinWen2003}
+M.~A.~Levin and X.-G.~Wen, ``Fermions, strings, and gauge fields in lattice spin models,'' \textit{Phys.\ Rev.\ B} \textbf{67}, 245316 (2003) [\texttt{arXiv:cond-mat/0302460}].
+
+\bibitem{LevinWen2005}
+M.~A.~Levin and X.-G.~Wen, ``String-net condensation: A physical mechanism for topological phases,'' \textit{Phys.\ Rev.\ B} \textbf{71}, 045110 (2005) [\texttt{arXiv:cond-mat/0404617}].
+
+\bibitem{KRV2009}
+R.~K\"{o}nig, B.~W.~Reichardt, and G.~Vidal, ``Exact entanglement renormalization for string-net models,'' \textit{Phys.\ Rev.\ B} \textbf{79}, 195123 (2009) [\texttt{arXiv:0806.4583}].
+
+\bibitem{FLW2002}
+M.~H.~Freedman, M.~Larsen, and Z.~Wang, ``A Modular Functor Which is Universal for Quantum Computation,'' \textit{Commun.\ Math.\ Phys.}\ \textbf{227}, 605--622 (2002) [\texttt{arXiv:quant-ph/0001108}].
+
+\bibitem{Brower1999}
+R.~Brower, S.~Chandrasekharan, and U.-J.~Wiese, ``QCD as a quantum link model,'' \textit{Phys.\ Rev.\ D} \textbf{60}, 094502 (1999) [\texttt{arXiv:hep-th/9704106}].
+
+\bibitem{WalkerWang2012}
+K.~Walker and Z.~Wang, ``(3+1)-TQFTs and topological insulators,'' \textit{Front.\ Phys.}\ \textbf{7}, 150--159 (2012) [\texttt{arXiv:1104.2632}].
+
+\bibitem{Collins2004}
+J.~Collins, A.~Perez, D.~Sudarsky, L.~Urrutia, and H.~Vucetich, ``Lorentz invariance and quantum gravity: an additional fine-tuning problem?'' \textit{Phys.\ Rev.\ Lett.}\ \textbf{93}, 191301 (2004) [\texttt{arXiv:gr-qc/0403053}].
+
+\bibitem{RyuTakayanagi2006}
+S.~Ryu and T.~Takayanagi, ``Holographic Derivation of Entanglement Entropy from the anti--de Sitter Space/Conformal Field Theory Correspondence,'' \textit{Phys.\ Rev.\ Lett.}\ \textbf{96}, 181602 (2006) [\texttt{arXiv:hep-th/0603001}].
+
+\bibitem{Swingle2012}
+B.~Swingle, ``Entanglement Renormalization and Holography,'' \textit{Phys.\ Rev.\ D} \textbf{86}, 065007 (2012) [\texttt{arXiv:0905.1317}].
+
+\bibitem{Chandrasekaran2026}
+V.~Chandrasekaran, ``An algebraic quantization of gravity from the null cone,'' \texttt{arXiv:2611.34924} [hep-th] (2026).
+
+\bibitem{LevinWen2006}
+M.~A.~Levin and X.-G.~Wen, ``Quantum ether: Photons and electrons from a rotor model,'' \textit{Phys.\ Rev.\ B} \textbf{73}, 035122 (2006) [\texttt{arXiv:hep-th/0507118}].
+
+\bibitem{HarlowOoguri2021}
+D.~Harlow and H.~Ooguri, ``Symmetries in quantum field theory and quantum gravity,'' \textit{Commun.\ Math.\ Phys.}\ \textbf{383}, 1669--1804 (2021) [\texttt{arXiv:1810.05338}].
+
+\bibitem{Witten1982}
+E.~Witten, ``An SU(2) anomaly,'' \textit{Phys.\ Lett.\ B} \textbf{117}, 324--328 (1982).
+
+\bibitem{Craig2026}
+N.~Craig, ``A gauge-invariant measure for lattice chiral fermions,'' \texttt{arXiv:2610.09093} [hep-lat] (2026).
+
+\bibitem{Witten2026}
+E.~Witten, ``A Note On Lattice Definition of Gauge Theories With Chiral Fermions,'' \texttt{arXiv:2611.05051} [hep-lat] (2026).
+
+\bibitem{MorikawaOnoda2026}
+O.~Morikawa and S.~Onoda, ``Exact bosonized phases as a benchmark for the lattice $\eta$ invariant in two dimensions,'' \texttt{arXiv:2612.03852} [hep-lat] (2026).
+
+\bibitem{Thorngren2026}
+R.~Thorngren, J.~Preskill, and L.~Fidkowski, ``Chiral Lattice Gauge Theories from Symmetry Disentanglers,'' \textit{JHEP} \textbf{07}, 271 (2026) [\texttt{arXiv:2601.04304}].
+
+\bibitem{GarciaEtxebarria2019}
+I.~Garc\'{i}a-Etxebarria and M.~Montero, ``Dai-Freed anomalies in particle physics,'' \textit{JHEP} \textbf{08}, 003 (2019) [\texttt{arXiv:1808.00009}].
+
+\bibitem{Davighi2020}
+J.~Davighi, B.~Gripaios, and N.~Lohitsiri, ``Global anomalies in the Standard Model(s) and Beyond,'' \textit{JHEP} \textbf{07}, 232 (2020) [\texttt{arXiv:1910.11277}].
+
+\bibitem{KaplanSen2026}
+D.~B.~Kaplan and S.~Sen, ``Regulated chiral gauge theory and the strong CP problem,'' \textit{Phys.\ Rev.\ D} \textbf{114}, 014508 (2026) [\texttt{arXiv:2412.02024}].
+
+\bibitem{Sirlin1980}
+A.~Sirlin, ``Radiative corrections in the $SU(2)_L \times U(1)$ theory: A simple renormalization framework,'' \textit{Phys.\ Rev.\ D} \textbf{22}, 971--981 (1980).
+
+\bibitem{Fanchiotti1993}
+S.~Fanchiotti, B.~Kniehl, and A.~Sirlin, ``Incorporation of QCD effects in basic corrections of the electroweak theory,'' \textit{Phys.\ Rev.\ D} \textbf{48}, 307--331 (1993) [\texttt{arXiv:hep-ph/9212285}].
+
+\bibitem{Polyakov1977}
+A.~M.~Polyakov, ``Quark confinement and topology of gauge groups,'' \textit{Nucl.\ Phys.\ B} \textbf{120}, 429--458 (1977).
+
+\bibitem{Unsal2009}
+M.~\"{U}nsal, ``Magnetic bion condensation: A new mechanism of confinement and mass gap in four dimensions,'' \textit{Phys.\ Rev.\ D} \textbf{80}, 065001 (2009) [\texttt{arXiv:0709.3269}].
+
+\bibitem{Misumi2014}
+T.~Misumi, M.~Nitta, and N.~Sakai, ``Neutral bions in the $\mathbb{C}P^{N-1}$ model,'' \textit{JHEP} \textbf{06}, 164 (2014) [\texttt{arXiv:1404.7225}].
+
+\bibitem{MachacekVaughn1983}
+M.~E.~Machacek and M.~T.~Vaughn, ``Two-loop renormalization group equations in a general quantum field theory (I).\ Wave function renormalization,'' \textit{Nucl.\ Phys.\ B} \textbf{222}, 83--103 (1983).
+
+\bibitem{MachacekVaughn1984}
+M.~E.~Machacek and M.~T.~Vaughn, ``Two-loop renormalization group equations in a general quantum field theory (II).\ Yukawa couplings,'' \textit{Nucl.\ Phys.\ B} \textbf{236}, 221--232 (1984).
+
+\bibitem{MachacekVaughn1985}
+M.~E.~Machacek and M.~T.~Vaughn, ``Two-loop renormalization group equations in a general quantum field theory (III).\ Scalar quartic couplings,'' \textit{Nucl.\ Phys.\ B} \textbf{249}, 70--92 (1985).
+
+\bibitem{LuoXiao2003}
+M.-x.~Luo and Y.~Xiao, ``Two-loop renormalization group equations in the standard model,'' \textit{Phys.\ Rev.\ Lett.}\ \textbf{90}, 011601 (2003) [\texttt{arXiv:hep-ph/0207271}].
+
+\bibitem{Gray1990}
+N.~Gray, D.~J.~Broadhurst, W.~Grafe, and K.~Schilcher, ``Three-loop relation of quark (modified) MS and pole masses,'' \textit{Z.\ Phys.\ C} \textbf{48}, 673--680 (1990).
+
+\bibitem{HempflingKniehl1995}
+R.~Hempfling and B.~A.~Kniehl, ``On the relation between the fermion pole mass and $\overline{\mathrm{MS}}$ Yukawa coupling in the standard model,'' \textit{Phys.\ Rev.\ D} \textbf{51}, 1386--1394 (1995) [\texttt{arXiv:hep-ph/9408313}].
+
+\bibitem{SirlinZucchini1986}
+A.~Sirlin and R.~Zucchini, ``Dependence of the Higgs coupling $h_{\overline{\mathrm{MS}}}(M)$ on $m_H$ and the possible onset of new physics,'' \textit{Nucl.\ Phys.\ B} \textbf{266}, 389--409 (1986).
+
+\bibitem{FordJackJones1992}
+C.~Ford, I.~Jack, and D.~R.~T.~Jones, ``The standard model effective potential at two loops,'' \textit{Nucl.\ Phys.\ B} \textbf{387}, 373--390 (1992) [Erratum: \textit{Nucl.\ Phys.\ B} \textbf{504}, 551--552 (1997)] [\texttt{arXiv:hep-ph/0111190}].
+
+\bibitem{DavydychevTausk1993}
+A.~I.~Davydychev and J.~B.~Tausk, ``Two-loop self-energy diagrams with different masses and the momentum expansion,'' \textit{Nucl.\ Phys.\ B} \textbf{397}, 123--142 (1993).
+
+\bibitem{Martin2003}
+S.~P.~Martin, ``Evaluation of two-loop self-energy basis integrals using differential equations,'' \textit{Phys.\ Rev.\ D} \textbf{68}, 075002 (2003) [\texttt{arXiv:hep-ph/0307101}].
+
+\bibitem{Chetyrkin1997}
+K.~G.~Chetyrkin, B.~A.~Kniehl, and M.~Steinhauser, ``Strong-coupling constant with flavor thresholds at four loops in the modified minimal-subtraction scheme,'' \textit{Phys.\ Rev.\ Lett.}\ \textbf{79}, 2184--2187 (1997) [\texttt{arXiv:hep-ph/9706430}].
+
+\bibitem{Haegeman2013}
+J.~Haegeman, T.~J.~Osborne, H.~Verschelde, and F.~Verstraete, ``Entanglement Renormalization for Quantum Fields in Real Space,'' \textit{Phys.\ Rev.\ Lett.}\ \textbf{110}, 100402 (2013) [\texttt{arXiv:1102.5524}].
+
+\bibitem{JUNO2026}
+A.~Abusleme \textit{et al.}\ (JUNO Collaboration), ``Measurement of reactor neutrino oscillation with the first JUNO data,'' \textit{Nature} \textbf{654}, 343--348 (2026) [\texttt{arXiv:2511.14593}].
+
+\bibitem{T2KNOvA2025}
+S.~Abubakar \textit{et al.}\ (T2K and NOvA Collaborations), ``Joint neutrino oscillation analysis from the T2K and NOvA experiments,'' \textit{Nature} \textbf{646}, 818--824 (2025) [\texttt{arXiv:2510.19888}].
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,6 @@
+name = "su2-8-mera-sm"
+version = "1.0.0"
+defaultTargets = ["su2_8_mera_sm"]
+
+[[lean_lib]]
+name = "su2_8_mera_sm"
