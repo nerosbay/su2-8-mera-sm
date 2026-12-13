@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "If you use this theoretical framework, formal Lean 4 proofs, or Python verification suite, please cite it as below."
 title: "Standard Model Structure from SU(2)_8 Entanglement Renormalization"
 version: "1.0.0"
+doi: "10.5281/zenodo.25146657"
 date-released: "2026-12-13"
 url: "https://github.com/nerosbay/su2-8-mera-sm"
 repository-code: "https://github.com/nerosbay/su2-8-mera-sm"
