@@ -1,5 +1,7 @@
 # Standard Model Structure from $SU(2)_8$ Entanglement Renormalization (`v1.0.0`)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25146657.svg)](https://doi.org/10.5281/zenodo.25146657)
+
 **Author:** Kent Abe (Independent Researcher, Japan)  
 **ORCID:** [0009-0007-3800-2342](https://orcid.org/0009-0007-3800-2342) | **Contact:** `nerosbay@gmail.com`  
 **Repository:** `https://github.com/nerosbay/su2-8-mera-sm`
