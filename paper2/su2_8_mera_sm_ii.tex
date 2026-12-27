@@ -1,0 +1,620 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\IfFileExists{lmodern.sty}{\usepackage{lmodern}}{}
+\usepackage[hmargin=2.2cm,vmargin=1.98cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow,graphicx}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,citecolor=NavyBlue,urlcolor=NavyBlue]{hyperref}
+\IfFileExists{microtype.sty}{\usepackage{microtype}}{}
+\tolerance=1200
+\hbadness=1200
+\emergencystretch=3.5em
+
+% Official Author and Series Metadata
+\newcommand{\PaperIIAuthor}{Kent Abe}
+\newcommand{\PaperIIAffiliation}{Independent Researcher, Japan}
+\newcommand{\PaperIIORCID}{0009-0007-3800-2342}
+\newcommand{\PaperIIEmail}{nerosbay@gmail.com}
+\newcommand{\PaperIDOI}{10.5281/zenodo.25146657}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem*{postulateprime}{Refined Postulate~3.1'}
+\newtheorem{remark}{Remark}[section]
+
+\title{\textbf{Standard Model Structure from \(SU(2)_8\) Entanglement Renormalization. II.\\[4pt]
+\large One-Loop UV Lattice Thresholds, Higgs Quartic Matching,\\ and Strong-CP Parity Protection}}
+\author{\textbf{\PaperIIAuthor}\\[3pt]
+\normalsize\textit{\PaperIIAffiliation}\\[2pt]
+\small ORCID:~\href{https://orcid.org/\PaperIIORCID}{\texttt{\PaperIIORCID}} \quad\(\cdot\)\quad
+\href{mailto:\PaperIIEmail}{\texttt{\PaperIIEmail}}}
+\date{December 27, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent We analyze the ultraviolet (UV) one-loop lattice threshold matching and one-loop Strong-CP protection problem (Open Problem~1) of the \(SU(2)_8\) topological string-net / Multi-scale Entanglement Renormalization Ansatz (MERA / cMERA) Standard Model framework of Paper~I (\texttt{v1.0.0}, DOI:~\texttt{10.5281/\allowbreak{}zenodo.\allowbreak{}25146657}), without altering any Paper~I equation or introducing additional adjustable continuous dimensionless parameters. 
+First, we formulate \emph{Refined Postulate~3.1'} as a sector-wise parity-even renormalization-group (RG) fixed-point boundary condition on the finite-stiffness Levin--Wen plaquette action \(\mathcal{D}^2(8)\big(1-\hat{P}_p^{(0)}\big)\) with \(\mathcal{D}^2(8) = 5/\sin^2(\pi/10) = 40/(3-\sqrt{5}) = 10(3+\sqrt{5}) \approx 52.36068\), specifying the implicit vanishing of finite lattice-to-\(\overline{\mathrm{MS}}\) scheme constants while empirically excluding double-subtracted controls (\texttt{C5}, \texttt{C6}, \texttt{S2}). 
+Second, exact diagonalization of the 165-state single-link K\"onig--Reichardt--Vidal (KRV) superoperator establishes a single-link No-Go result (only 4 conserved modes), resolved on the 16-dimensional multi-plaquette condensed fiber \(\overline{\mathcal{H}}_{16}\) with an explicit \(\mathbb{Z}_2\) chiral superconnection grading (\(44\) even 1-form vectors \(\oplus\, 36\) odd 0-form scalars \(= 80_{\mathfrak{su}(9)}\) at Dynkin index~3). 
+Third, while isotropic Sugawara braiding fails to separate the signs of \(\Delta_3^{\mathrm{lat}}\) and \(\Delta_2^{\mathrm{lat}}\), the discrete active-bulk odd-coset braid ansatz \texttt{K3} at \(\phi = 2\pi/5\) inverts the coset hierarchy to \(M_8^2 > M_{32}^2 > M_{24}^2 > \mu_*^2\) and achieves twofold bulk gauge matching (\(\Delta_{(3,2,Y)}^{\mathrm{heavy}} = (+0.07166, -0.07095, -0.01447)\), \(\Delta_{\mathrm{EM}}^{\mathrm{heavy}} = -0.08542\)) across a \(\pm 18\%\text{--}20\%\) cutoff-dispersion window, whereas the Landau-gauge 4D box + overlap chiral-top Higgs quartic shift \(\Delta\lambda_H^{\mathrm{lat}}(\mu_*) = -0.017475\) (prescription \texttt{V4}, disclosed alongside \texttt{V1}--\texttt{V5}) is a braid-insensitive 64-mode trace prediction (\(0.27\%\) shift vs.\ \texttt{Base\_M2}). 
+Combined with anomaly-free vector-like 5D bulk/Pauli--Villars regulator thresholds around \(a_{\mathrm{bond}} = \sqrt{a_L a_R}\) (shown for \texttt{S8}; Table~\ref{tab:master_synthesis} also lists \texttt{S7}), next-to-leading-log (NLL, 2-loop RGE) and partial 3-loop RGE benchmarks yield leading-order mirror-SMG-invariant bulk predictions \(\alpha_s^{(5)}(M_Z) = 0.11948\) (\(0.11947\)), \(\alpha_{\mathrm{EM}}^{-1}(0) = 137.0368\) (\(137.0573\), within the \(\pm(0.02\text{--}0.07)\) two-loop matching uncertainty), \(M_t^{\mathrm{pole}} = 173.54\) (\(173.53\))~GeV, and \(M_H^{\mathrm{pole}} = 125.90\) (\(125.89\))~GeV on a two-harmonic quartic-flattened critical \(SU(9)\) coset (\(\tau/T_U \sim 10^{425.8}\)). Conditionally on near-symmetric mirror-SMG gapping (\(M_{\mathrm{SMG}} \approx \mu_*\)), chiral benchmarks span pure \(\rho = 2\) offset \texttt{S6} (\(\sin^2\hat{\theta}_W(M_Z) = 0.23163\), \(M_H^{\mathrm{pole}} = 125.85\,\mathrm{GeV}\), \(64.5\%\) PDG \(m_c/m_u\) gap reduction) to \texttt{S8} with exploratory \(M_0\) split (\(\sin^2\hat{\theta}_W(M_Z) = 0.23131 / 0.23138\), reducing the \texttt{S0} common-scale \(m_c(2\,\mathrm{GeV})/\allowbreak m_u(2\,\mathrm{GeV})\) gap by \(70.8\%\text{--}72.5\%\) vs.\ PDG~2024 and \(68.5\%\text{--}70.2\%\) vs.\ FLAG~2024). 
+Fourth, at \(J_{\mathrm{CKM}} = 3.07\times 10^{-5}\), flavor-scalar boundary factors and Hermitian vector-parity Yukawa holonomy enforce \(|\Delta\bar{\theta}_{\mathrm{UV}}^{(1)}| < 4\times 10^{-60}\text{ rad}\) at one loop and show that two-loop UV protection requires spontaneous microscopic parity breaking beyond variational subspace truncation. 
+Fifth, absorbing the entire \(0.19\%\) QCD offset via a uniform UV scale shift (\(\xi = 1.0944\)) is disfavored by boundary-independent \(\Delta_{\mathrm{EM}}\) tension unless compensated by a positive two-loop UV threshold, while \(\xi_{\mathrm{topo}} = 1.0537\) remains open. Following Paper~I's two-layer verification architecture (\textbf{Layer~I}: ten finite-dimensional algebraic kernel theorems mechanically certified in Lean~4 / Mathlib4 with \texttt{0 sorry}, \texttt{0 Classical.choice}, \texttt{0 warnings}; \textbf{Layer~II}: explicit UV renormalization postulates, 4D lattice/regulator surrogates, and 2--3-loop continuum RGEs), every modeling boundary is audited transparently (Appendix~\ref{app:verification_map}).
+\end{abstract}
+
+\tableofcontents
+\bigskip
+
+% ==========================================================================
+\section{Introduction and Refined Postulate 3.1'}
+\label{sec:intro}
+% ==========================================================================
+
+In Paper~I~\cite{PaperI_v1}, the Standard Model (SM) gauge group \(G_{\mathrm{SM}} = [SU(3)_C \times SU(2)_L \times U(1)_Y]/\mathbb{Z}_6\), three chiral fermion generations (48 Weyl states including \(\nu_R\)), tree-level bare gauge stiffnesses, and circulant Koide flavor structures were embedded into a continuum-limit Multi-scale Entanglement Renormalization Ansatz (MERA) built on the \(k=8\) \(SU(2)_8\) modular tensor category (bond dimension \(\chi = k+1 = 9\)) at the holographic UV matching scale
+\begin{equation}
+\mu_* = \frac{M_P}{\sqrt{\ln 9}} = \frac{2}{a_{\mathrm{bond}}} \approx 0.6746\,M_P \approx 8.2345 \times 10^{18}\,\mathrm{GeV} \qquad \big(a_{\mathrm{bond}} = 2\sqrt{\ln 9}\,l_P\big).
+\label{eq:mustar_def}
+\end{equation}
+Propagating the uncorrected zeroth-order (\texttt{[0-th]}) tree-level boundary values \(\alpha_{a}^{-1}(\mu_*) = (\mathcal{D}^2(8),\, \mathcal{D}^2(8)-3,\, \mathcal{D}^2(8)+3)\) and critical quartic coupling \(\lambda_H(\mu_*) = 0\) down to the electroweak scale via coupled two-loop SM renormalization group equations (RGEs) produced encouraging agreement across all couplings, yet left quantitative residuals relative to experiment: \(\alpha_s^{(5)}(M_Z) = 0.12055\) (vs.\ \(0.11800 \pm 0.00090\)), \(\sin^2\hat{\theta}_W(M_Z) = 0.23376\) (vs.\ \(0.23122 \pm 0.00004\)), \(\alpha_{\mathrm{EM}}^{-1}(0) = 137.1243\) (vs.\ \(137.0360\)), and a Higgs pole mass \(M_H^{\mathrm{pole}} = 131.47\,\mathrm{GeV}\) (or \(130.8\,\mathrm{GeV}\) on PDG gauge couplings, vs.\ \(125.20 \pm 0.11\,\mathrm{GeV}\))~\cite{PaperI_v1,PDG2024}. Paper~I Section~6.1 posed \emph{Open Problem~1}: evaluate the one-loop UV lattice-to-\(\overline{\mathrm{MS}}\) matching shifts \(\Delta_{(3,2,Y)}^{\mathrm{lat}}(\mu_*)\) and \(\Delta\lambda_H^{\mathrm{lat}}(\mu_*)\) together with one-loop UV Strong-CP protection with \emph{zero additional adjustable continuous dimensionless parameters} beyond the fixed external dimensional and experimental reference inputs used solely for RG scale setting and IR conversion (\(M_P, M_Z, v_\mu, m_e, m_\mu/m_e, m_\tau/m_e\), and \(\Delta\alpha_{\mathrm{had}}^{(5)}(M_Z^2)\); substituting Paper~I's \(\delta_l = 2/9\) circulant ratios shifts \(\alpha_{\mathrm{EM}}^{-1}(0)\) by \(< 2\times 10^{-5}\)). Throughout, we maintain Paper~I's strict two-layer separation between \textbf{Layer~I} (finite-dimensional cyclotomic, Dynkin-index, and matrix-trace identities mechanically certified in Lean~4) and \textbf{Layer~II} (Refined Postulate~3.1', discrete structural ans\"atze, 4D overlap/Pauli--Villars lattice perturbation theory, and 2--3-loop continuum RGEs), refining Paper~I's remaining UV, chiral, and flavor tasks into Open Problems~2a--2b and~3a--3b while retaining Paper~I's non-perturbative \(\mathbb{Z}_9\) bion and dark-matter program as Open Problem~4 (Section~\ref{sec:lean}). Section~\ref{sec:condensed_fiber} establishes the single-link No-Go and \(\overline{\mathcal{H}}_{16}\), Sections~\ref{sec:gauge_thresholds}--\ref{sec:higgs} evaluate the one-loop gauge and Higgs thresholds, Section~\ref{sec:strong_cp} audits Strong-CP protection, Section~\ref{sec:three_loop} performs three-loop and \(m_c/m_u\) cross-checks, and Section~\ref{sec:lean} with Appendix~\ref{app:verification_map} documents Lean~4 verification and the roadmap.
+
+\subsection{Exact Cyclotomic Quantum Dimensions of \texorpdfstring{\(SU(2)_8\)}{SU(2)8}}
+At level \(k=8\), the nine simple anyon objects carry spins \(j \in \{0, \tfrac{1}{2}, 1, \dots, 4\}\) (integer index \(n = 2j \in \{0,\dots,8\}\)) with quantum dimensions \(d_n = \sin\big(\tfrac{(n+1)\pi}{10}\big)/\sin\big(\tfrac{\pi}{10}\big)\) generated algebraically in the cyclotomic ring \(\mathbb{Z}[c]/(c^4 - 5c^2 + 5)\), where \(c = 2\cos(\pi/10) = \sqrt{(5+\sqrt{5})/2}\) and \(\sin(\pi/10) = (\sqrt{5}-1)/4\). Using \(\sin^2(\pi/10) = (3-\sqrt{5})/8\), the total quantum dimension squared is
+\begin{equation}
+\begin{aligned}
+\mathcal{D}^2(8) &= \sum_{n=0}^{8} d_n^2 = \frac{k+2}{2\sin^2\!\big(\frac{\pi}{k+2}\big)}\Bigg|_{k=8} = \frac{5}{\sin^2(\pi/10)} \\
+&= \frac{40}{3 - \sqrt{5}} = 10(3 + \sqrt{5}) = 30 + 10\sqrt{5} \approx 52.360679775.
+\end{aligned}
+\label{eq:D2_exact}
+\end{equation}
+As certified mechanically in Lean~4 (Theorem~1, Section~\ref{sec:lean}), the integer-spin and half-integer-spin fusion grading satisfies exact equipartition,
+\begin{equation}
+\mathcal{D}_{\mathrm{int}}^2 = \sum_{m=0}^{4} d_{2m}^2 = 15 + 5\sqrt{5}, \quad \mathcal{D}_{\mathrm{half}}^2 = \sum_{m=0}^{3} d_{2m+1}^2 = 15 + 5\sqrt{5}, \quad \mathcal{D}^2(8) = \mathcal{D}_{\mathrm{int}}^2 + \mathcal{D}_{\mathrm{half}}^2 = 30 + 10\sqrt{5},
+\label{eq:D2_equipartition}
+\end{equation}
+while the low-spin (\(n \in \{0,1,2,3\}\)) vs.\ high-spin (\(n \in \{4,5,6,7,8\}\)) subspace weights divide \(\mathcal{D}^2(8)\) in the exact ratio \(\mathcal{D}_{\mathrm{low}}^2 : \mathcal{D}_{\mathrm{high}}^2 = (12+4\sqrt{5}) : (18+6\sqrt{5}) = 2 : 3\).
+
+\subsection{Finite-Stiffness Plaquette Action and Sector-Wise Fixed-Point Postulate 3.1'}
+Passing from tree level to one-loop matching exposes two sharp field-theoretic questions. First, in the strict topological limit of the Levin--Wen string-net Hamiltonian~\cite{LevinWen2005}, imposing \(\hat{P}_p^{(0)} = \mathcal{D}^{-1}\sum_{n=0}^{8} d_n \hat{B}_p^{(n)} = 1\) as a hard constraint forbids all magnetic flux excitations (\(g \to 0\), zero correlation length). Allowing dynamical continuum Yang--Mills fluctuations \(U_\mu = \exp(i a g A_\mu)\) via a finite-stiffness plaquette action \(\sum_p \beta_{\mathrm{LW}}\big(1 - \hat{P}_p^{(0)}\big)\) moves the system away from the zero-coupling topological limit, so classical projector idempotence \(\big(\hat{P}_p^{(0)}\big)^2 = \hat{P}_p^{(0)}\) does \emph{not} automatically eliminate compact Haar-measure curvature or L\"uscher--Weisz link-tadpole loops~\cite{LuscherWeisz1995} inside the quantum effective action \(\Gamma[A]\). Second, while the modular-\(S\) stiffness \(\mathcal{D}^2(8)(1,1,1)\) is isotropic across \((SU(3)_C, SU(2)_L, U(1)_Y)\), the three-generation 48-Weyl bulk vector-fermion loop index is anisotropic, \(T_V = T_L + T_R = (6, 6, 10)\) (\(3:3:5\)), which cannot be absorbed by a single scalar shift \(\delta\mathcal{D}_0^2\,(1,1,1)\).
+
+Within string-net entanglement renormalization, we therefore interpret \(\mathcal{D}^2(8)\) not as an unrenormalized bare coupling prior to integrating out UV lattice modes, but as the \emph{renormalized fixed-point normalization} of each unbroken gauge sector's zero-flux projector on the parity-even condensate boundary at \(\mu_*\):
+\begin{equation}
+\Gamma_{\mathrm{UV,even}}^{\mathrm{plaq}}[A;\,\mu_*] = \sum_{a \in \{3,2,Y\}} \sum_{p} \beta_{a,\mathrm{ren}}(\mu_*)\,\Big(1 - \hat{P}_{p,a}^{(0,\mathrm{ren})}\Big), \qquad \alpha_{a,\mathrm{even}}^{-1}(\mu_*) = \mathcal{D}^2(8) + \Delta_a^{\mathrm{frame}},
+\label{eq:finite_stiffness_action}
+\end{equation}
+with ribbon-framing shift \(\Delta_{(3,2,Y)}^{\mathrm{frame}} = (0, -3, +3)\). Rather than presenting this identification as a derived theorem before constructing the \((3+1)\mathrm{D}\) microscopic Hamiltonian (Open Problem~2b), we state it together with its implicit scheme assumption as an explicit postulate:
+
+\begin{postulateprime}[Sector-Wise Parity-Even Fixed-Point Stiffness and Scheme Normalization]
+At the causal-cone matching scale \(\mu_* = M_P/\sqrt{\ln 9} = 2/a_{\mathrm{bond}}\), topological modular-\(S\) normalization fixes the \emph{renormalized parity-even bulk background-field stiffness} of each gauge factor \(G_a \in \{SU(3)_C, SU(2)_L, U(1)_Y\}\) to \(\alpha_{a,\mathrm{even}}^{-1}(\mu_*) = \mathcal{D}^2(8) + \Delta_a^{\mathrm{frame}}\) in the continuum \(\overline{\mathrm{MS}}\) scheme. Specifically:
+\begin{enumerate}
+\item \textbf{Sector-wise bulk loop absorption and vanishing finite scheme offset}: Imposing this RG fixed-point normalization sector by sector in \(a \in \{3,2,Y\}\) absorbs both sector-\(a\) compact link-tadpole renormalizations and parity-even closed bulk vector-fermion loops proportional to \(T_V(a) = (6, 6, 10)\) (requiring bare counterterms \(\beta_{a,0}\) to carry the compensating anisotropy), absorbs scalar interlayer link-holonomy tadpoles (\texttt{V3}, \texttt{V5}) on the same fixed-point footing, and implicitly posits at \emph{one-loop} matching order that the remaining \(\mathcal{O}(1)\) finite scheme conversion constants between the parity-even projector fixed point and dimensional-regularization \(\overline{\mathrm{MS}}\) vanish at \(\mu_*\) (while allowing standard \(\mathcal{O}(4\pi d_2 g_{\mathrm{UV}}^2) \sim 0.04\text{--}0.10\) two-loop L\"uscher--Weisz offsets at NNLL order).
+\item \textbf{Symmetry- and parity-breaking UV thresholds}: Under this postulate, finite one-loop UV matching shifts \(\Delta_a^{\mathrm{lat}}(\mu_*) \equiv \alpha_{a,\overline{\mathrm{MS}}}^{-1}(\mu_*) - \alpha_{a,\mathrm{even}}^{-1}(\mu_*)\) arise solely from (i) heavy coset decoupling \(\Delta_a^{\mathrm{heavy}}(\mu_*)\) of the 64 broken \(\mathfrak{su}(9)/\mathfrak{g}_{\mathrm{SM}}\) modes (\(R_{24} \oplus R_8 \oplus R_{32}\)) and (ii) parity-odd chiral domain-wall boundary thresholds \(\Delta_a^{\mathrm{DW}}(\mu_*) + \Delta_a^{\mathrm{SMG}}(\mu_*)\) proportional to \(T_\chi = T_L - T_R = (0, +6, -6)\).
+\end{enumerate}
+\end{postulateprime}
+
+Conceptually, allowing non-universal short-distance bare couplings \(\beta_{a,0}\) to compensate \(T_V = (6,6,10)\) is not circular: any UV lattice trajectory flowing into the condensed boundary of the single parent category \(SU(2)_8\) projects onto zero-flux plaquette projectors whose topological state-sum norm is fixed by the modular invariant \(S_{00}^{-2} = \mathcal{D}^2(8)\); proving dynamically that the \((3+1)\mathrm{D}\) microscopic action reaches this fixed point without residual \(\mathcal{O}(1)\) L\"uscher--Weisz finite \(\overline{\mathrm{MS}}\) offsets belongs to Open Problem~2b. Empirically, Sections~\ref{sec:gauge_thresholds} and~\ref{sec:higgs} show that subtracting unabsorbed 3D spatial link tadpoles (\texttt{C5}: \(\alpha_{\mathrm{EM}}^{-1}(0) \to 137.1977\)), 4D Wilson L\"uscher--Weisz tadpoles (\texttt{C6}: \(\alpha_s^{(5)}(M_Z) \to 0.26844\)), bulk \(T_V\) fermion loops (\texttt{S2}: \(\alpha_s^{(5)}(M_Z) \to 0.14718\), \(\alpha_{\mathrm{EM}}^{-1}(0) \to 132.9175\), \(M_H^{\mathrm{pole}} \to 140.53\,\mathrm{GeV}\)), or scalar link-holonomy tadpoles (\texttt{V5}: \(M_H^{\mathrm{pole}} \to 121.96\text{--}122.76\,\mathrm{GeV}\)) strongly degrades low-energy consistency, excluding double-subtracted alternatives though not replacing a microscopic derivation.
+
+% ==========================================================================
+\section{Single-Link Bare KRV No-Go and the 16D Condensed Fiber \texorpdfstring{\(\overline{\mathcal{H}}_{16}\)}{H16}}
+\label{sec:condensed_fiber}
+% ==========================================================================
+
+\subsection{Exact Spectrum of the 165-State Bare Anyon MERA Superoperator}
+On a single bare \(SU(2)_8\) string-net edge carrying label \(n \in \{0,\dots,8\}\), the 81-dimensional operator algebra \(\mathrm{End}(\mathcal{H}_9)\) decomposes under integer (\(5\)) vs.\ half-integer (\(4\)) fusion parity into \(9 \oplus 20 \oplus 12 \oplus 40 = 81\) states (9 diagonal populations, 20 integer-even coherences, 12 half-integer coherences, and 40 parity-odd coherences). Constructing the K\"onig--Reichardt--Vidal (KRV)~\cite{KRV2009} anyonic MERA ascending superoperator \(\mathcal{E}_{\mathrm{KRV}}\) across all 2,241 admissible quantum-\(6j\) (\(F\)) blocks and 205 braiding (\(R\)) blocks on the 165-dimensional two-anyon fusion space \(\bigoplus_{c} V_{ab}^c\) yields a strict single-link obstruction:
+
+\begin{theorem}[Bare Single-Link KRV No-Go]
+\label{thm:krv_nogo}
+\leavevmode
+\begin{enumerate}
+\item[\emph{(a)}] \textbf{\emph{[Lean-certified algebraic kernel; Lean Theorem~3]}}: The single-link operator space satisfies the exact grading split \(81 = 9 + 20 + 12 + 40\), and on the reduced low/high diagonal subspace of \(\mathrm{End}(\mathcal{H}_9)\) the KRV transfer block obeys the exact characteristic polynomial \((10\lambda - 10)(10\lambda + 1) = 0\), giving unit identity root \(\lambda_0 = 1\) and gapped internal root \(\lambda_{\mathrm{int}} = -1/10\) (matching single-link decay eigenvalue \(\nu_{\mathrm{int}} = -1/10\)).
+\item[\emph{(b)}] \textbf{\emph{[Full 165-state numerical tensor diagonalization; \texttt{step1\_2a}]}}: Evaluating \(\nu_{\mathrm{int}} = -1/10\) gives \(M_{\mathrm{int}}/\mu_* = -\log_2|\nu_{\mathrm{int}}| = \log_2 10 \approx 3.3219\), and exact numerical diagonalization of the full 165-state bare ascending superoperator \(\mathcal{E}_{\mathrm{KRV}}\) (constructed from local unitary disentangler \(u = F^\dagger R F\) across all 2,241 quantum-\(6j\) blocks) yields only 4 marginal modes satisfying \(|2\nu| = 1\), strictly fewer than \(\dim\mathfrak{g}_{\mathrm{SM}} = 12\).
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:krv_nogo} confirms Paper~I Section~1.3: continuous \(G_{\mathrm{SM}}\) gauge symmetry cannot reside on an uncondensed single link, requiring a multi-plaquette condensed endpoint fiber.
+
+\subsection{16-Dimensional Condensed Fiber, \texorpdfstring{\(\mathbb{Z}_2\)}{Z2} Superconnection Grading, and Goldstone Accounting}
+Multi-plaquette anyon condensation maps the coarse-grained bond space onto the 16-dimensional single-generation endpoint fiber (\(\overline{\mathcal{H}}_{16} \equiv \overline{\mathcal{H}}_{\mathrm{gen}}\) in Paper~I~\cite{PaperI_v1})
+\begin{equation}
+\overline{\mathcal{H}}_{16} = \Big(\mathbb{C}\lvert 0_C\rangle \oplus \mathcal{V}_C\Big) \otimes \Big(\mathbb{C}\lvert 0_{\mathrm{EW}}\rangle \oplus \mathbb{C}^2_L \oplus \mathbb{C}^1_R\Big), \qquad \dim\overline{\mathcal{H}}_{16} = (1 + 3)\times(1 + 2 + 1) = 16,
+\label{eq:H16_factorization}
+\end{equation}
+where \(\lvert 0_C\rangle, \lvert 0_{\mathrm{EW}}\rangle\) denote trivial-flux vacuum slots, \(\mathcal{V}_C \cong \mathbb{C}^3\) carries fundamental \(SU(3)_C\), \(\mathbb{C}^2_L\) carries the \(SU(2)_L\) doublet, and \(\mathbb{C}^1_R\) carries the right-handed singlet termination. Removing the 7 trivial vacuum-slot states leaves the active 9-dimensional bulk fiber \(\mathcal{H}_9^{\mathrm{eff}} \cong \mathcal{V}_C \otimes (\mathbb{C}^2_L \oplus \mathbb{C}^1_R)\) (\(Y = I_3 \otimes \mathrm{diag}(\tfrac{1}{6}, \tfrac{1}{6}, -\tfrac{1}{3})\)), on which \(G_{\mathrm{SM}}\) acts at uniform Dynkin embedding index \(I_{\mathrm{emb}} = 3\).
+
+We assume emergent relativistic continuum kinematics (\(z = 1\)); deriving continuous non-Abelian Gauss-law constraints without gauge-breaking relevant operators and locking a common species light cone \(\Delta c_{ab}^{\mathrm{rad}} \to 0\) at finite plaquette stiffness belong to Open Problem~2b. On this basis, Lorentz spin assignment on \(\mathcal{H}_9^{\mathrm{eff}}\) is modeled as a chiral superconnection~\cite{PaperI_v1} graded by \(\Gamma_\chi \equiv I_3 \otimes \gamma_{\mathrm{EW}}\) with electroweak involution \(\gamma_{\mathrm{EW}} = \mathrm{diag}(+1, +1, -1)\). Under \(\Gamma_\chi\), \(\mathbf{80}_{\mathfrak{su}(9)}\) splits into \(44\) \(\Gamma_\chi\)-even generators (\(\mathfrak{s}(\mathfrak{u}(6)_L \oplus \mathfrak{u}(3)_R)\), coupling to spacetime 1-form connections \(A_\mu\)) and \(36\) \(\Gamma_\chi\)-odd off-diagonal real generators (\(\mathbb{C}^2_L \leftrightarrow \mathbb{C}^1_R\), coupling to spacetime 0-form scalars \(\Phi\)) coupled through the causal-cone interlayer plaquette holonomy \(U_{\mathrm{plaq},(x,s)} = U_s(x) U_x(x+\hat{s}) U_s^\dagger(x+\hat{x}) U_x^\dagger(x)\). Parameterizing the scale-direction link by the uniform Higgs condensate \(U_s = \exp(i a g_{\mathrm{UV}} h T_H)\) and spatial-bond fluctuations by \(U_x = \exp\big(i a g_{\mathrm{UV}}(A_x + \Phi_x)\big)\) enforces an exact Wilson-line D-flat tree direction \(U_s I_9 U_s^\dagger I_9 = I_9\) (\(\lambda_H^{\mathrm{tree}}(\mu_*) = 0\) to all orders in \(h\)) while generating at quadratic fluctuation order the unified commutator portal \(\tfrac{1}{2}g_{\mathrm{UV}}^2 h^2\,\mathrm{Tr}\big(|[T_H, A_x]|^2 + |[T_H, \Phi_x]|^2\big)\) (with zero even--odd cross-term by \(\Gamma_\chi\) orthogonality) at \(g_{\mathrm{UV}}^2 = 4\pi/\mathcal{D}^2(8)\):
+\begin{equation}
+\begin{aligned}
+\mathbf{80}_{\mathfrak{su}(9)} &= \underbrace{(\mathbf{8},\mathbf{1})_0 \oplus (\mathbf{1},\mathbf{3})_0 \oplus (\mathbf{1},\mathbf{1})_0}_{12\text{ conserved }\Gamma_\chi\text{-even }G_{\mathrm{SM}}\text{ vectors}} \;\oplus\; \underbrace{R_{24} \;\oplus\; R_8}_{32\text{ heavy }\Gamma_\chi\text{-even vectors}} \\
+&\quad \oplus\; \underbrace{R_{32}}_{32\text{ heavy }\Gamma_\chi\text{-odd scalars}} \;\oplus\; \underbrace{R_4}_{4\text{ }\Gamma_\chi\text{-odd Higgs}},
+\end{aligned}
+\label{eq:su9_80_decomp}
+\end{equation}
+where \(R_{24} = (\mathbf{8},\mathbf{3})_0\) and \(R_8 = (\mathbf{8},\mathbf{1})_0^{\perp}\) are \(\Gamma_\chi\)-even massive vectors, \(R_{32} = \Phi_8 \oplus \Phi_8^\dagger = (\mathbf{8},\mathbf{2})_{+1/2} \oplus (\mathbf{8},\mathbf{2})_{-1/2}\) is the \(\Gamma_\chi\)-odd color-octet electroweak-doublet scalar coset, and \(R_4 = H \oplus H^\dagger = (\mathbf{1},\mathbf{2})_{+1/2} \oplus (\mathbf{1},\mathbf{2})_{-1/2}\) is the SM Higgs doublet. Their real Dynkin indices sum to \((3,2,0) + (9,16,0) + (3,0,0) + (12,8,8) + (0,1,1) = (27, 27, 9)\) (Lean Theorem~4):
+\begin{equation}
+T_R(R_{24}) = (9,\, 16,\, 0), \qquad T_R(R_8) = (3,\, 0,\, 0), \qquad T_R(R_{32}) = (12,\, 8,\, 8), \qquad \sum_{\mathbf{80}} T_R = (27,\, 27,\, 9).
+\label{eq:dynkin_indices_64}
+\end{equation}
+Because \(R_{32}\) carries \(Y = \pm 1/2\) in the \(\Gamma_\chi\)-odd 0-form sector whereas \(R_{24} \oplus R_8\) carry \(Y = 0\) in the \(\Gamma_\chi\)-even 1-form sector, \(R_{32}\) is distinct from the longitudinal Goldstone sector of \(R_{24} \oplus R_8\). Instead, the 32 longitudinal Goldstone modes eaten by \(R_{24} \oplus R_8\) originate from condensate phase fluctuations of the broken \(\Gamma_\chi\)-even group \(S(U(6)_L\times U(3)_R)/\allowbreak G_{\mathrm{SM}}\) and enter the renormalizable \(R_\xi\)-gauge Weinberg--Hall vector coefficient (\(-2_{\mathrm{ghost}} + 20_{\mathrm{vec}} + 1_{\mathrm{Goldstone}} = +21 = 3\times 7\)), under the explicit strong-condensation premise that the associated radial amplitude modes decouple well above \(\mu_*\) (\(M_{\mathrm{rad}} \gg \mu_*\)). 
+
+Structurally, this framework differs from alternative categorical or algebraic Standard Model proposals in three respects. Constructions that postulate direct-product modular categories (\(SU(3)_k \times SU(2)_{k'}\)) at the outset or identify the Higgs scalar with a Lorentz- and gauge-singlet spacetime metric trace fluctuation \(g^{\mu\nu}\delta g_{\mu\nu}\) do not derive the global \(/\mathbb{Z}_6\) quotient from a single category or lack chiral electroweak-doublet \((\mathbf{1},\mathbf{2})_{\pm 1/2}\) weak-current responses, Yukawa couplings, and multi-loop pole-mass matching. Likewise, without invoking octonions or exceptional Jordan algebras~\cite{BaezHuerta2010,TodorovDV2018}, the Paper~I--II series obtains both the complex Higgs doublet \(R_4 = (\mathbf{1},\mathbf{2})_{+1/2}\oplus(\mathbf{1},\mathbf{2})_{-1/2}\) and the 64 gapped mixed coset modes (\(R_{24}\oplus R_8\oplus R_{32}\)) from the \(\mathbb{Z}_2\)-graded Lie bracket on \(\mathrm{End}(\mathcal{H}_9^{\mathrm{eff}})\) of the single minimal odd-composite category \(SU(2)_8\) (\(\chi = 9 = 3\times 3\)), subjecting its one-loop UV thresholds to Ward--Takahashi-calibrated (\(\Pi_{\mu\nu}(0)=0\)) 4D overlap / Pauli--Villars lattice perturbation theory and self-consistent 2--3-loop continuum RGEs. With factorized endpoint isometry (\(p_{LL} = 0\)), all 12 \(G_{\mathrm{SM}}\) currents have \(\nu_{\mathrm{gauge}} = 1/2\), while isotropic Sugawara braiding at \(\alpha = \pi/5\) (\texttt{Base\_M2}) gives \(\nu_8 = (13+\sqrt{5})/32\) and \(\nu_{24} = (73+7\sqrt{5})/192\) (Lean Theorem~2), leaving \(M_{24} > M_{32} > M_8 > \mu_*\) uninverted as addressed next.
+
+% ==========================================================================
+\section{One-Loop UV Gauge Thresholds: \texorpdfstring{\texttt{K3}}{K3} Odd-Coset Inversion, Dispersion Sensitivity, and Chiral Boundary Thresholds}
+\label{sec:gauge_thresholds}
+% ==========================================================================
+
+\subsection{Criterion A Audit, Hybrid cMERA Decoupling Premise, and Pareto Bounds}
+Evaluating bare tree-level inverse-coupling traces confirms Paper~I's Criterion~A: naive linear trace \(\mathrm{Tr}_9(Q_a^2) = (3/2, 3/2, 1/2)\) gives \(\sin^2\theta_W(\mu_*) = 3/4\), endpoint trace \(\mathrm{Tr}_{16}(Q_a^2) = (2, 2, 10/3)\) gives \(3/8\), and only the flux-quantized modular-\(S\) projector gives \(1:1:1\) (framed \(\sin^2\theta_W(\mu_*) = (\mathcal{D}^2-3)/(2\mathcal{D}^2) = 0.471353\)). 
+To match the 64 gapped coset modes onto continuum \(\overline{\mathrm{MS}}\) gauge couplings at \(\mu_*\), we employ the leading-order one-loop Weinberg--Hall decoupling formula~\cite{Weinberg1980,Hall1981},
+\begin{equation}
+\Delta_a^{\mathrm{heavy}}(\mu_*) = \sum_{V \in \{R_{24}, R_8\}} T_R(V; a)\left[-\frac{c_V}{12\pi} + \frac{7}{4\pi}\ln\frac{M_V}{\mu_*}\right] - T_R(R_{32}; a)\,\frac{1}{12\pi}\ln\frac{M_{32}}{\mu_*},
+\label{eq:weinberg_hall}
+\end{equation}
+at continuum \(\overline{\mathrm{MS}}\) constant \(c_V = 1\) with the linear cMERA scaling map \(M_r / \mu_* = -\log_2\nu_r = 1 + \alpha_{\mathrm{map}}\gamma_r\) (\(\alpha_{\mathrm{map}} = 1\)), where \(\gamma_r \equiv -\log_2(2\nu_r) \ge 0\) is the anomalous coarse-graining decay exponent per scale step \(s = 2\). Three modeling aspects must be stated transparently:
+\begin{enumerate}
+\item \textbf{Condensation-horizon baseline gap \(M_0 = \mu_*\) vs.\ quasi-marginal braid splitting}: The \(SU(2)_8\) spin-\(1\) twist angle \(\phi = 2\pi/5\) is topologically discrete rather than continuously tunable to \(\phi \to 0\), and the 12 unbroken \(G_{\mathrm{SM}}\) gauge bosons (\(\nu_{\mathrm{gauge}} = 1/2,\, \gamma_{\mathrm{gauge}} = 0\)) remain active in the low-energy EFT without entering Eq.~\eqref{eq:weinberg_hall}. Although the braid-induced anomalous decay exponents \(\gamma_r \in [0.042, 0.130]\) (\(2\nu_r \in [0.914, 0.971]\)) are small per coarse-graining step, in the multi-plaquette condensation picture \(\mu_* = 2/a_{\mathrm{bond}}\) acts as a sharp phase-boundary horizon where \(\mathfrak{su}(9) \to \mathfrak{g}_{\mathrm{SM}}\) condensation imparts a baseline Stueckelberg/Higgs mass gap \(M_0 = \mu_*\) (the unit term in \(M_r/\mu_* = 1 + \gamma_r\)) to all 64 broken coset modes, with \(\gamma_r\) supplying the multiplet splitting above \(M_0\). Verifying this sharp horizon-decoupling premise against a gradual multi-step sub-cutoff RG flow (which would amplify \(\ln(M_8/M_{24})\) several-fold) is a central target of Open Problems~2a--2b.
+\item \textbf{Hybrid continuum vs.\ Brillouin-zone regularization}: Whereas the scalar quartic box integral (Section~\ref{sec:higgs}) can be evaluated directly on a 4D hypercubic Brillouin zone in Landau gauge, evaluating non-Abelian massive vector vacuum polarization on a lattice near \(M_r a_{\mathrm{bond}} \approx 2.08\text{--}2.26\) without breaking Ward--Takahashi transversality requires a complete gauge-fixed \((3+1)\mathrm{D}\) lattice coset action including non-linear link-tadpole and Faddeev--Popov ghost vertices (Open Problem~2b). Equation~\eqref{eq:weinberg_hall} therefore serves as a continuum-regularized leading surrogate, whose sensitivity to \(\mathcal{O}(M_r^2 a_{\mathrm{bond}}^2)\) cutoff dispersion we quantify below.
+\item \textbf{Isotropic No-Go and Commutant Pareto Bound}: Eliminating \(\ln(M_{32}/\mu_*)\) at \(c_V = 1\) gives the universal identity (Lean Theorems~4 and~9)
+\begin{equation}
+4\big(12\pi\Delta_3^{\mathrm{heavy}}\big) - 3\big(12\pi\Delta_2^{\mathrm{heavy}} + 12\pi\Delta_Y^{\mathrm{heavy}}\big) = 252\left(\ln\frac{M_8}{\mu_*} - \ln\frac{M_{24}}{\mu_*}\right),
+\label{eq:hierarchy_inversion_identity}
+\end{equation}
+making \(M_8 > M_{24}\) mandatory for \(\Delta_3^{\mathrm{heavy}} > 0,\, \Delta_2^{\mathrm{heavy}} < 0\). Isotropic braiding (\texttt{Base\_M2}, \(M_{24}/\mu_* = 1.11487 > M_8/\mu_* = 1.07058\)) fails with same-sign shifts \((+0.30874, +0.52337, -0.02139)\), while Pareto optimization across the 14D pure-bulk (\texttt{P3}, \(L_2 = 0.37916\)) and 60D slot-preserving (\texttt{P1}, \(L_2 = 0.30665\); \texttt{P2}) commutant groups confirms \(\Delta_Y^{\mathrm{heavy}} \le 0\) (\(T_R(R_{24,8};Y)=0,\, T_R(R_{32};Y)=8\) in Eq.~\eqref{eq:weinberg_hall}), leaving a purely chiral residual \(\mathrm{Residual}(\texttt{P2}) = [0,\, -0.29371,\, +0.29371]\).
+\end{enumerate}
+
+\subsection{Active-Bulk Odd-Coset Braiding \texorpdfstring{\texttt{K3}}{K3}, Twofold Gauge Matching, and Dispersion Window}
+Motivated by Paper~I Section~2.4, restricting the disentangler to the active bulk bond \(\mathcal{H}_9^{\mathrm{eff}} \otimes \mathcal{H}_9^{\mathrm{eff}}\) (vacuum slots \(\lvert 0_C\rangle, \lvert 0_{\mathrm{EW}}\rangle\) inert) and braiding along the chiral odd-coset generator \(K_{\mathrm{odd}}^{(9)}\) at the intrinsic \(SU(2)_8\) spin-\(1\) twist angle \(\phi = 2\pi/5\) defines the tuning-free discrete algebraic ansatz \texttt{K3} (\texttt{K3\_\allowbreak{}Bulk9\_\allowbreak{}OddCoset\_\allowbreak{}2pi5}; deriving \texttt{K3} dynamically from multi-plaquette 2,241-block contraction constitutes Open Problem~2a):
+
+\begin{theorem}[Active-Bulk Odd-Coset Hierarchy Inversion]
+\label{thm:k3_inversion}
+\leavevmode
+\begin{enumerate}
+\item[\emph{(a)}] \textbf{\emph{[Lean-certified algebraic kernel; Lean Theorem~9]}}: At \(\phi = 2\pi/5\), the active-bulk odd-coset MERA channel \texttt{K3} has exact \(\mathbb{Q}(\sqrt{5})\) eigenvalues
+\begin{equation}
+\nu_8 = \frac{27 + \sqrt{5}}{64} = \frac{81 + 3\sqrt{5}}{192} \;<\; \nu_{32} = \frac{13 + \sqrt{5}}{32} = \frac{78 + 6\sqrt{5}}{192} \;<\; \nu_{24} = \frac{91 + \sqrt{5}}{192} \;<\; \frac{1}{2},
+\label{eq:k3_eigenvalues}
+\end{equation}
+strictly inverting the squared-mass ordering to \(M_8^2 > M_{32}^2 > M_{24}^2 > \mu_*^2\) and satisfying the algebraic opposite-sign threshold inequalities \(\Delta_3^{\mathrm{heavy}} > 0\) and \(\Delta_2^{\mathrm{heavy}} < 0\) at \(c_V = \alpha_{\mathrm{map}} = 1\).
+\item[\emph{(b)}] \textbf{\emph{[Logarithmic numerical evaluation; \texttt{step1\_6a}]}}: Under \(M_r/\mu_* = -\log_2\nu_r\), Eq.~\eqref{eq:k3_eigenvalues} evaluates to \((M_{24}, M_8, M_{32})/\mu_* = (1.04215,\, 1.13032,\, 1.07058)\) and produces the one-loop Weinberg--Hall shifts
+\begin{equation}
+\Delta_{(3,2,Y)}^{\mathrm{heavy}}(\mu_*)\big|_{\texttt{K3}} = \big(+0.07166,\; -0.07095,\; -0.01447\big), \quad \Delta_{\mathrm{EM}}^{\mathrm{heavy}} = \Delta_2^{\mathrm{heavy}} + \Delta_Y^{\mathrm{heavy}} = -0.08542.
+\label{eq:k3_shifts}
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+Two remarks clarify both the genuine strength and the cutoff sensitivity of \texttt{K3}. First, \texttt{K3} accomplishes \emph{twofold bulk gauge matching} without continuous tuning: (i)~it achieves opposite-sign separation \(\Delta_3^{\mathrm{heavy}} > 0,\, \Delta_2^{\mathrm{heavy}} < 0\) at \(L_2 = 0.40010\), close to the 14-parameter continuous bulk Pareto bound (\(0.37916\)), and (ii)~its electromagnetic shift \(-0.08542\) matches Paper~I's target sum \(-0.08400\) to \(0.0014\), giving \(\alpha_{\mathrm{EM}}^{-1}(0) = 137.0348\) at NLL 2-loop order (\texttt{S1}). (By contrast, the Higgs quartic shift \(\Delta\lambda_H^{\mathrm{lat}} = -0.017475\) differs by only \(0.27\%\) from \texttt{Base\_M2}'s \(-0.017522\) and therefore tests the global 64-mode index-3 trace rather than overdetermining \texttt{K3} specifically.) Second, because \(R_{24}\)'s negative threshold factor in Eq.~\eqref{eq:weinberg_hall} arises from an \(87\%\) cancellation between the finite constant and the logarithm, \(-\tfrac{1}{12\pi} + \tfrac{7}{4\pi}\ln(1.04215) \approx -0.02653 + 0.02298 = -0.00355\), we audit how much cutoff-scale dispersion distortion \texttt{K3} tolerates before losing opposite-sign separation: varying \(\alpha_{\mathrm{map}}\) in \(M_r/\mu_* = 1 + \alpha_{\mathrm{map}}\gamma_r\) (at \(c_V = 1\)) or varying \(c_V\) in \(-c_V/(12\pi)\) (at \(\alpha_{\mathrm{map}} = 1\)) preserves \(\Delta_3^{\mathrm{heavy}} > 0\) and \(\Delta_2^{\mathrm{heavy}} < 0\) across the finite windows \(\alpha_{\mathrm{map}} \in [0.811,\, 1.205]\) (\(\sim \pm 20\%\)) and \(c_V \in [0.833,\, 1.225]\) (\(\sim \pm 18\%\)). Stronger lattice compression (such as naive quadratic mapping \(\sqrt{1+\gamma_r^2}\)) exits this window, providing a sharp falsifiability criterion for Open Problem~2b.
+
+\subsection{Chiral Boundary Surrogate, Vector-Like Regulator Thresholds, and Mirror-SMG Tiers}
+Pending an explicit \((3+1)\mathrm{D}\) spatial MERA construction (Open Problem~2b), we model the chiral boundary threshold \(\Delta_a^{\mathrm{DW}}(\mu_*)\) of the 3-generation 48-Weyl light fermion sector using a 4D hypercubic Neuberger overlap Dirac operator \(D_{\mathrm{ov}}(M_0) = M_0\big(1 + X(X^\dagger X)^{-1/2}\big)\) (\(X = D_W - M_0\))~\cite{Neuberger1998,KikukawaYamada1999} on a single shared gauge lattice. Across three generations (\(3\times 16 = 48\) Weyl states), the left-handed (\(Q_L, L_L\)) and right-handed (\(u_R, d_R, e_R, \nu_R\)) gauge traces satisfy (Lean Theorem~10):
+\begin{equation}
+T_L = (3,\, 6,\, 2), \qquad T_R = (3,\, 0,\, 8), \qquad T_V = T_L + T_R = (6,\, 6,\, 10), \qquad T_\chi = T_L - T_R = (0,\, +6,\, -6).
+\label{eq:chiral_charge_split}
+\end{equation}
+We detail both the calibrated properties and the remaining lattice-chiral caveats of this boundary surrogate:
+\begin{enumerate}
+\item \textbf{Vector-Determinant Ward--Takahashi Calibration and 5D/SMG L\"uscher Bypass}: Including one- and two-gluon Kikukawa--Yamada contact vertices, our 4D Brillouin-zone vacuum polarization kernel \(\Pi_{22}(q_1)\) matches exact matrix-determinant differentiation \(-\tfrac{1}{2}\partial_\epsilon^2\ln\det D_{\mathrm{ov}}[U(\epsilon)]\) on an \(N=8\) torus to \(5.82\times 10^{-10}\) (Wilson: \(2.68\times 10^{-10}\)), satisfies infinite-volume Ward--Takahashi transversality to \(|\Pi_{22}^{(\infty)}(0)| \le 4.4\times 10^{-7}\) after Jacobi Casimir subtraction across \(N \in \{20,28,36\}\), and reproduces the Kawai--Nakayama--Seo Wilson constant \(k_f^{\mathrm{Wilson}} = +0.0066960\)~\cite{KNS1981} at \(+0.0066981\) (\(0.03\%\)). This yields \(k_f^{\mathrm{ov}}(4/5) = -0.0151713\), \(k_f^{\mathrm{ov}}(1) = -0.0143538\), and \(k_f^{\mathrm{ov}}(6/5) = -0.0140749\). Candidly, this benchmark calibrates the \emph{vector-like} overlap determinant. Constructing a non-perturbative non-Abelian Weyl fermion path-integral measure when left and right chiral projectors \(\hat{\gamma}_5^{(L)} \ne \hat{\gamma}_5^{(R)}\) differ in smearing radius and height \(M_0\) (L\"uscher's local current integrability problem; cf.\ recent 4D Euclidean chiral-measure and \((3+1)\mathrm{D}\) self-adjoint Hamiltonian rotor-entangler formulations~\cite{Craig2026Measure,Craig2026Hamiltonian}) is bypassed in our target architecture by combining a vector-like 5D MERA bulk with mirror-boundary SMG gapping (Open Problems~2b and~3b).
+\item \textbf{Anomaly-Free Vector-Like 5D/Pauli--Villars Regulator Thresholds (\(\Delta_3^{\mathrm{DW,kin}} \equiv 0\)) and Additive \texttt{DW1a} Ansatz}: In 4D lattice perturbation theory, merely smearing gauge links \(U_\mu(x)\) on a common lattice spacing \(a_{\mathrm{bond}}\) modifies only dimension-6 \(\mathcal{O}(a_{L/R}^2 (DF)^2)\) form factors without shifting the dimension-4 \(\mathrm{Tr}(F_{\mu\nu}^2)\) logarithm, whereas cutting off 4D chiral Weyl propagators at \(\Lambda_L \ne \Lambda_R\) would violate \(U(1)_Y^3\) and mixed gauge-anomaly cancellation across \([\Lambda_L, \Lambda_R]\). Instead, in Paper~I Eq.~(7)'s holographic domain-wall picture, all 48 physical chiral Weyl modes propagate across the full 4D Brillouin zone (preserving gauge-anomaly cancellation at every scale), while the half-layer or full-layer MERA termination offset (\(\rho \equiv a_L / a_R \in \{\sqrt{2}, 2\}\) around geometric mean \(a_{\mathrm{bond}} \equiv \sqrt{a_L a_R} = 2/\mu_*\)) shifts the decoupling mass ratio \(M_{\mathrm{PV},L} / M_{\mathrm{PV},R} = a_R / a_L = \rho^{-1}\) (\(M_{\mathrm{PV},L/R} = 2/a_{L/R} = \rho^{\mp 1/2}\mu_*\)) of the heavy \emph{vector-like} 5D bulk Kaluza--Klein / Pauli--Villars regulator Dirac pairs (\(\Psi_{\mathrm{PV},L/R} \oplus \Psi_{\mathrm{PV},L/R}^c\), which carry zero chiral anomaly identically). Integrating out these vector-like regulator pairs around \(\mu_* = \sqrt{M_{\mathrm{PV},L} M_{\mathrm{PV},R}}\) yields---without invoking Postulate~3.1' \(T_V\) subtraction---the exact chiral shift
+\begin{equation}
+\begin{aligned}
+\Delta_a^{\mathrm{DW,kin}}(\rho) &= \frac{1}{3\pi}\left[T_L(a)\ln\frac{a_{\mathrm{bond}}}{a_L} + T_R(a)\ln\frac{a_{\mathrm{bond}}}{a_R}\right] \\
+&= -\frac{\ln\rho}{6\pi}\,\big(T_L(a) - T_R(a)\big) = -\frac{\ln\rho}{6\pi}\,T_\chi(a),
+\end{aligned}
+\label{eq:geom_mean_dw}
+\end{equation}
+with \(\Delta_3^{\mathrm{DW,kin}} = \Delta_{\mathrm{EM}}^{\mathrm{DW,kin}} \equiv 0\) (Theorem~10), giving \([0, -0.11032, +0.11032]\) at \(\rho = \sqrt{2}\) (\texttt{DW3}, \texttt{S5}) and \([0, -0.22064, +0.22064]\) at \(\rho = 2\) (\texttt{DW4}, \texttt{S6}). Optionally adding the exploratory discrete subspace-weight height ansatz \(M_{0,L}=4/5\) vs.\ \(M_{0,R}=6/5\) (\texttt{DW1a}: \([0, -0.04133, +0.04133]\), \texttt{S3}, motivated heuristically by \(\mathcal{D}_{\mathrm{low}}^2 : \mathcal{D}_{\mathrm{high}}^2 = 2:3\) rather than derived from representation theory) defines \texttt{DW5} (\([0, -0.15165, +0.15165]\), \texttt{S7}) and \texttt{DW6} (\([0, -0.26197, +0.26197]\), \texttt{S8}). Note that linearly summing Eq.~\eqref{eq:geom_mean_dw} with unsmeared \(k_f^{\mathrm{ov}}(M_0)\) constants is an additive leading approximation neglecting \(\mathcal{O}(0.01\text{--}0.03)\) smearing-\(M_0\) cross-terms (comparable to the \(0.00032\) \(\sin^2\hat{\theta}_W\) difference between pure-footprint \texttt{S6} and \texttt{S8}). Because \((a_{L/R}, M_{0,L/R})\) act as real generation-identity scalars \(z_{L/R} I_3\), they commute with all Yukawa matrices and preserve one-loop Strong-CP protection (Section~\ref{sec:strong_cp}).
+\item \textbf{Two-Tier Separation of SMG-Invariant Bulk vs.\ SMG-Conditional Chiral Predictions}: Vanishing perturbative and global Dai--Freed / Witten spin-bordism anomalies (\(\Omega_4^{\mathrm{Spin}}\), \(\Omega_5^{\mathrm{Spin}}(BG_{\mathrm{SM}})\)) of each 16-Weyl \(\mathrm{Spin}(10)\) generation~\cite{WangWen2019,RazamatTong2021} permit gauge-invariant multi-fermion Symmetric Mass Generation (SMG) gapping of the opposite mirror boundary at \(M_{\mathrm{SMG}} \sim \mathcal{O}(\mu_*)\), though obstruction vanishing alone does \emph{not} fix \(M_{\mathrm{SMG}}/\mu_* = 1\) (e.g., when adapting Gauss-law-preserving unitary rotor-entangler gapping in \((3+1)\mathrm{D}\) Hamiltonian chiral lattice gauge theory~\cite{Craig2026Hamiltonian} from chiral \(SU(5)\) to the leptoquark-free quotient \(G_{\mathrm{SM}}\) across the MERA slab). Indeed, a factor-of-\(2\) departure (\(M_{\mathrm{SMG}}/\mu_* \in [1/2, 2]\)) would generate a mirror chiral threshold \(\Delta_a^{\mathrm{SMG}}(\mu_*) \sim \pm\tfrac{\ln 2}{6\pi}T_\chi \approx (0, \mp 0.221, \pm 0.221)\) as large as \texttt{DW4} itself (Open Problem~3b). Crucially, however, as long as mirror gapping acts purely within \(\overline{\mathcal{H}}_{16}\) factorization~\eqref{eq:H16_factorization} (or any auxiliary gauge-charged rotor decouples in the sublattice limit with parity-even stiffness absorbed into Postulate~3.1'), species universality still enforces \(\Delta_3^{\mathrm{SMG}} = \Delta_{\mathrm{EM}}^{\mathrm{SMG}} = 0\). As compiled in Table~\ref{tab:master_synthesis}, our IR predictions separate cleanly into (i)~\emph{leading-order mirror-SMG-invariant bulk observables} \(\alpha_s^{(5)}(M_Z)\), \(\alpha_{\mathrm{EM}}^{-1}(0)\), \(M_t^{\mathrm{pole}}\), and \(M_H^{\mathrm{pole}}\) (strictly invariant at one-loop UV threshold order, with sub-leading two-loop EW RGE feed-down \(\le 0.26\,\mathrm{GeV}\) across \texttt{DW0}--\texttt{DW6}), and (ii)~\emph{SMG-conditional chiral observables} \(\sin^2\hat{\theta}_W(M_Z)\) and \(m_c/m_u\), whose \texttt{S6}--\texttt{S8} precision holds conditionally on near-symmetric mirror gapping \(M_{\mathrm{SMG}} \approx \mu_*\) (\(|\Delta_a^{\mathrm{SMG}}| \ll |\Delta_a^{\mathrm{DW}}|\)).
+\end{enumerate}
+
+\begin{table}[t!]
+\centering
+\caption{Complete disclosure of tuning-free discrete UV prescriptions (and empirically excluded double-subtracted controls \texttt{C5}, \texttt{C6}, \texttt{S2}) under consistent NLL 2-loop and partial 3-loop continuum SM running. Bulk observables (\(\alpha_s^{(5)}(M_Z), \alpha_{\mathrm{EM}}^{-1}(0), M_t^{\mathrm{pole}}, M_H^{\mathrm{pole}}\)) are invariant under \(\Delta_3^{\mathrm{SMG}}=\Delta_{\mathrm{EM}}^{\mathrm{SMG}}=0\), whereas \(\sin^2\hat{\theta}_W(M_Z)\) is evaluated conditionally at \(\Delta_a^{\mathrm{SMG}} = 0\) (\(M_{\mathrm{SMG}} = \mu_*\)); labels preserve frozen telemetry IDs (exploratory \texttt{DW2}/\texttt{S4} omitted).}
+\label{tab:master_synthesis}
+\vspace{4pt}
+\footnotesize
+\setlength{\tabcolsep}{3.8pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+UV Prescription (0 Free UV Params) & \(\Delta_{(3,2,Y)}^{\mathrm{lat}}(\mu_*)\) & \(\Delta\lambda_H^{\mathrm{lat}}\) & \(\alpha_s^{(5)}(M_Z)\) & \(\sin^2\hat{\theta}_W(M_Z)\) & \(\alpha_{\mathrm{EM}}^{-1}(0)\) & \(M_t^{\mathrm{pole}}\) & \(M_H^{\mathrm{pole}}\) \\
+\midrule
+\texttt{S0}: Paper~I \texttt{[0-th]} (2L) & \([0,\,0,\,0]\) & \(0\) & \(0.12055\) & \(0.23376\) & \(137.1243\) & \(173.89\) & \(131.47\) \\
+\texttt{Base\_M2}: Isotropic (\(\pi/5\), 2L) & \([+0.3087,+0.5234,-0.0214]\) & \(-0.01752\) & \(0.11610\) & \(0.23690\) & \(137.6277\) & \(170.77\) & \(123.24\) \\
+\texttt{C5}: Unabsorbed 3D Tadpole (2L) & \([+0.0852,+0.4803,-0.4030]\) & --- & \(0.11929\) & \(0.23736\) & \(137.1977\) & --- & --- \\
+\texttt{C6}: Unabsorbed 4D Wilson (2L) & \([-4.3613,-2.1537,-0.2647]\) & --- & \(0.26844\) & \(0.22150\) & \(134.8511\) & --- & --- \\
+\texttt{S2}: Unsubtracted \(T_V\) Control (2L) & \([-1.4519,-1.5945,-2.5537]\) & \(-0.01748\) & \(0.14718\) & \(0.22881\) & \(132.9175\) & \(190.75\) & \(140.53\) \\
+\midrule
+\texttt{S1}: Bulk \texttt{K3} Alone (\texttt{DW0}, 2L) & \([+0.0717,-0.0710,-0.0145]\) & \(-0.01748\) & \(0.11948\) & \(0.23336\) & \(137.0348\) & \(173.34\) & \(125.64\) \\
+\texttt{S3}: \texttt{K3 + DW1a} (\(M_0\) split, 2L) & \([+0.0717,-0.1123,+0.0269]\) & \(-0.01748\) & \(0.11948\) & \(0.23303\) & \(137.0351\) & \(173.37\) & \(125.68\) \\
+\texttt{S5}: \texttt{K3 + DW3} (\(\rho=\sqrt{2}\), 2L) & \([+0.0717,-0.1813,+0.0959]\) & \(-0.01748\) & \(0.11948\) & \(0.23250\) & \(137.0356\) & \(173.42\) & \(125.75\) \\
+\texttt{S6}: \texttt{K3 + DW4} (\(\rho=2\) only, 2L) & \([+0.0717,-0.2916,+0.2062]\) & \(-0.01748\) & \(0.11948\) & \(0.23163\) & \(137.0365\) & \(173.51\) & \(125.85\) \\
+\texttt{S7}: \texttt{K3 + DW5} (\(\rho=\sqrt{2} + M_0\), 2L) & \([+0.0717,-0.2226,+0.1372]\) & \(-0.01748\) & \(0.11948\) & \(0.23217\) & \(137.0359\) & \(173.45\) & \(125.79\) \\
+\texttt{S7}: \texttt{K3 + DW5} (\(\rho=\sqrt{2} + M_0\), 3L) & \([+0.0717,-0.2226,+0.1372]\) & \(-0.01748\) & \(0.11947\) & \(0.23224\) & \(137.0566\) & \(173.44\) & \(125.78\) \\
+\textbf{\texttt{S8}: \texttt{K3 + DW6} (\(\rho=2 + M_0\), 2L)} & \([+0.0717,-0.3329,+0.2475]\) & \(-0.01748\) & \(\mathbf{0.11948}\) & \(\mathbf{0.23131}\) & \(\mathbf{137.0368}\) & \(\mathbf{173.54}\) & \(\mathbf{125.90}\) \\
+\textbf{\texttt{S8}: \texttt{K3 + DW6} (\(\rho=2 + M_0\), 3L)} & \([+0.0717,-0.3329,+0.2475]\) & \(-0.01748\) & \(\mathbf{0.11947}\) & \(\mathbf{0.23138}\) & \(\mathbf{137.0573}\) & \(\mathbf{173.53}\) & \(\mathbf{125.89}\) \\
+\midrule
+Experiment (PDG 2024 / CODATA) & \([+0.1726,-0.3440,+0.2600]\) & \(-0.01762\) & \(0.11800\) & \(0.23122\) & \(137.0360\) & \(172.57\) & \(125.20\) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+% ==========================================================================
+\section{One-Loop UV Higgs Quartic Matching, Compact Coset Criticality, and Vacuum Metastability}
+\label{sec:higgs}
+% ==========================================================================
+
+\subsection{Landau-Gauge 4D Box Matching, Braid Insensitivity, and \texttt{V1}--\texttt{V5} Disclosure}
+In Paper~I~\cite{PaperI_v1}, the electroweak Higgs doublet \(R_4 = H \oplus H^\dagger\) emerges from the \(\Gamma_\chi\)-odd \(\mathfrak{su}(9)\) coset sector at tree-level flat criticality \(\lambda_H^{\mathrm{tree}}(\mu_*) = 0\), which under two-loop continuum running yields \(M_H^{\mathrm{pole}} = 131.47\,\mathrm{GeV}\) on self-consistent zeroth-order gauge couplings (\(130.8\,\mathrm{GeV}\) on PDG gauge inputs). At one loop, integrating out the 64 heavy mixed coset modes \(R_{24} \oplus R_8 \oplus R_{32}\) at \(\mu_* = 2/a_{\mathrm{bond}}\) generates a finite negative UV threshold shift \(\Delta\lambda_H^{\mathrm{lat}}(\mu_*)\) governed by the index-3 algebraic coupling sum:
+
+\begin{theorem}[64-Mode Higgs Quartic Coupling Sum]
+\label{thm:higgs_quartic_sum}
+\leavevmode
+\begin{enumerate}
+\item[\emph{(a)}] \textbf{\emph{[Lean-certified algebraic kernel \& sector split; Lean Theorem~5]}}: Across all 64 broken coset modes, the squared-commutator adjoint trace with the Higgs generator \(T_H\) equals \(8\) (\(16\cdot 0 + 32\cdot 1 + 16\cdot 4 = 8\times 12\)). Because \(T_H\) is \(\Gamma_\chi\)-odd, \(\mathrm{ad}_{T_H}^2\) commutes with \(\Gamma_\chi\) and partitions identically (\(1:1\)) across the 32 \(\Gamma_\chi\)-even vectors (\(R_{24} \oplus R_8\), mixing neutral \(\tau_3 \in R_{24}\) and \(\tau_8 \in R_8\)) and the 32 \(\Gamma_\chi\)-odd scalars (\(R_{32}\)): each 32-mode sector carries 8 neutral modes (\(\kappa_r = 0\)), 16 modes at \(\kappa_r = \tfrac{1}{4}g_{\mathrm{UV}}^2\), and 8 modes at \(\kappa_r = g_{\mathrm{UV}}^2\), giving \(\sum_{r=1}^{32}\kappa_r^2 = \big(16\cdot\tfrac{1}{16} + 8\cdot 1\big)g_{\mathrm{UV}}^4 = 9\,g_{\mathrm{UV}}^4\) per sector. The unweighted 64-mode sum (certified in Lean Theorem~5) and Landau-gauge spin-weighted sum (\(n_V = 3,\, n_S = 1\)) satisfy
+\begin{equation}
+\begin{aligned}
+\sum_{r \in \mathbf{64}} \kappa_r^2 &= (9_{\mathrm{vec}} + 9_{\mathrm{sca}})\,g_{\mathrm{UV}}^4 = 18\,g_{\mathrm{UV}}^4, \\
+\sum_{r \in \mathbf{64}} n_r\,\kappa_r^2 &= \big(3\cdot 9_{\mathrm{vec}} + 1\cdot 9_{\mathrm{sca}}\big)\,g_{\mathrm{UV}}^4 = (27 + 9)\,g_{\mathrm{UV}}^4 = 36\,g_{\mathrm{UV}}^4.
+\end{aligned}
+\label{eq:quartic_index_sums}
+\end{equation}
+\item[\emph{(b)}] \textbf{\emph{[Landau-gauge 4D Brillouin-zone box \& overlap chiral-top integration; \texttt{step1\_4a}]}}: Evaluating the 4D hypercubic Brillouin-zone integrals at \(g_{\mathrm{UV}}^2 = 4\pi/\mathcal{D}^2(8) \approx 0.239996\) in renormalizable \emph{Landau gauge} (\(\xi_{\mathrm{gf}} = 0\)), where the transverse vector projector \(\Delta_{\mu\nu}^T(k) = \delta_{\mu\nu} - \hat{k}_\mu\hat{k}_\nu/\hat{k}^2\) carries exact trace multiplicity \(n_V = \mathrm{Tr}\big((\Delta^T)^2\big) = d - 1 = 3\) without unitary-gauge \(p_\mu p_\nu/M_V^2\) UV power divergences (and massless eaten-Goldstone quartic box diagrams vanish identically at \(\lambda_H^{\mathrm{tree}}(\mu_*) = 0\)), directly reflects the \(27 : 9 = 3 : 1\) spin-weighted ratio in Eq.~\eqref{eq:quartic_index_sums}, giving heavy vector box shift \(-0.011488\) and heavy scalar box shift \(-0.003698\) (ratio \(3.11 : 1\) with \texttt{Base\_M2} mass splitting; sum \(-0.015185\)). Including light \(W/Z\) and Neuberger overlap chiral-top Ginsparg--Wilson contact matching (prescription \texttt{V4}) yields \(\Delta\lambda_H^{\mathrm{lat}}(\mu_*) = -0.017522\) on \texttt{Base\_M2} and \(\Delta\lambda_H^{\mathrm{lat}}(\mu_*) = -0.017475\) on \texttt{K3}.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[t!]
+\centering
+\caption{Complete disclosure of all five discrete 4D Brillouin-zone Higgs quartic UV matching prescriptions (\texttt{V1}--\texttt{V5}) recorded in \texttt{step1\_4a\_higgs\_quartic\_threshold.json}. Prescriptions \texttt{V3} and \texttt{V5} add unabsorbed non-idempotent link-holonomy tadpoles (\(-0.008454\)), serving as scalar-sector double-subtraction controls analogous to \texttt{C5}/\texttt{C6} under Refined Postulate~3.1'.}
+\label{tab:higgs_variants}
+\vspace{4pt}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Quartic Prescription & Lattice Diagram Content Included & \(\Delta\lambda_H^{\mathrm{lat}}\) (\texttt{M2}) & \(\Delta\lambda_H^{\mathrm{lat}}\) (\texttt{K3}) & \(M_H^{\mathrm{pole}}\) (\texttt{[0-th]} Gauge) & \(M_H^{\mathrm{pole}}\) (PDG Gauge) \\
+\midrule
+\texttt{V1\_HeavyBox\_Only} & Heavy \(R_{24}\oplus R_{32}\) Landau boxes only & \(-0.015185\) & \(-0.015138\) & \(126.79\,\mathrm{GeV}\) & \(126.07\,\mathrm{GeV}\) \\
+\texttt{V2\_Boxes\_plus\_LightDispBZ} & \texttt{V1} + light \(W/Z\) (\(-0.00132\)) \& disp.\ top (\(+0.00431\)) & \(-0.012199\) & \(-0.012152\) & \(127.80\,\mathrm{GeV}\) & \(127.08\,\mathrm{GeV}\) \\
+\textbf{\texttt{V4\_Boxes\_plus\_ExactGW\_ChiralTop}} & \textbf{\texttt{V2} + overlap GW chiral-top contact (\(-0.00532\))} & \(\mathbf{-0.017522}\) & \(\mathbf{-0.017475}\) & \(\mathbf{125.98\,\mathrm{GeV}}\) (\textbf{S8}: \(\mathbf{125.90}\)) & \(\mathbf{125.24\,\mathrm{GeV}}\) (\textbf{K3}: \(\mathbf{125.25}\)) \\
+\midrule
+\texttt{V3\_Interlayer\_Holonomy\_DispTop} & \texttt{V2} + unabsorbed link-holonomy tadpoles (control) & \(-0.020653\) & \(-0.020606\) & \(124.84\,\mathrm{GeV}\) & \(124.07\,\mathrm{GeV}\) \\
+\texttt{V5\_Interlayer\_Holonomy\_ExactGW\_Full} & \texttt{V4} + unabsorbed link-holonomy tadpoles (control) & \(-0.025976\) & \(-0.025929\) & \(122.76\,\mathrm{GeV}\) & \(121.96\,\mathrm{GeV}\) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Table~\ref{tab:higgs_variants} discloses all five discrete lattice prescriptions (\texttt{V1}--\texttt{V5}) from \texttt{step1\_4a}. Two physical lessons stand out. First, across every prescription, \(\Delta\lambda_H^{\mathrm{lat}}(\mu_*)\) changes by only \(+0.000047\) (\(0.27\%\)) between isotropic \texttt{Base\_M2} and odd-coset \texttt{K3}, confirming that the Higgs mass bridge is an essentially braid-insensitive consequence of the index-3 trace~\eqref{eq:quartic_index_sums} and \(\mu_* = 2/a_{\mathrm{bond}}\). Second, \texttt{V4} incorporates the full Ginsparg--Wilson chiral-top contact vertex consistent with Section~\ref{sec:gauge_thresholds}'s overlap fermion regulator, yielding our primary self-consistent predictions on \texttt{S8},
+\begin{equation}
+M_H^{\mathrm{pole}}\big|_{\texttt{S8,V4}} = 125.90\,\mathrm{GeV}\;\;\text{(NLL 2L)}, \quad 125.89\,\mathrm{GeV}\;\;\text{(3L)} \qquad \Big(M_t^{\mathrm{pole}}\big|_{\texttt{S8}} = 173.54 / 173.53\,\mathrm{GeV}\Big),
+\label{eq:mh_self_consistent}
+\end{equation}
+along with \(125.79 / 125.78\,\mathrm{GeV}\) on \texttt{S7} and \(125.85\,\mathrm{GeV}\) on \texttt{S6} (vs.\ PDG~2024 \(125.20 \pm 0.11\,\mathrm{GeV}\)~\cite{PDG2024}). Parametric \(\delta\alpha_s\) feed-down accounts for the bulk of both pole-mass offsets: evaluating on external PDG \(\alpha_s^{(5)}(M_Z) = 0.11800\) simultaneously lowers \(M_t^{\mathrm{pole}}\) from \(173.53\text{--}173.54\,\mathrm{GeV}\) to \(172.71\,\mathrm{GeV}\) (\(+0.5\sigma\) vs.\ PDG \(172.57 \pm 0.29\,\mathrm{GeV}\)) and \(M_H^{\mathrm{pole}}\) to \(125.25\,\mathrm{GeV}\) on \texttt{K3}. Comparing \texttt{V1}--\texttt{V2} against \texttt{V4} transparently brackets the \(\sim 0.8\text{--}1.8\,\mathrm{GeV}\) sensitivity at fixed gauge inputs (\(0.9\text{--}1.9\,\mathrm{GeV}\) vs.\ \texttt{S8}) to light-regulator contact matching, whereas double-subtracting non-idempotent link-holonomy tadpoles (\texttt{V3}, \texttt{V5}) undershoots experiment down to \(121.96\text{--}124.84\,\mathrm{GeV}\).
+
+\subsection{Reconciling Critical Mass Tuning \texorpdfstring{\(\delta m_H^2\)}{dmH2} with \texorpdfstring{\(\lambda_H^{\mathrm{tree}}(\mu_*)=0\)}{lambda\_tree=0} on a Compact Coset}
+On the 4D UV lattice, one-loop fluctuations generate a local quadratic mass shift \(\delta m_H^2 / \mu_*^2 = +0.473743\) (\(\delta m_H^2 \approx 3.2\times 10^{37}\,\mathrm{GeV}^2\)). As emphasized in Section~\ref{sec:intro}, we do \emph{not} claim a perturbative self-tuning solution to the quadratic hierarchy problem: restricting local UV fluctuations to the massless critical RG separatrix (\(m_{H,0}^2 + \delta m_H^2 \to m_{H,\mathrm{crit}}^2\)) is an explicit criticality premise of the scale-invariant MERA ansatz~\cite{PaperI_v1,KRV2009}, providing the perturbatively massless background on which Paper~I Section~3.2's global \(\mathbb{Z}_9\) magnetic bions non-perturbatively generate \(-\mu_H^2 \sim \Lambda_{\mathrm{EW}}^2 \ll \mu_*^2\). However, combining critical mass tuning with the compact \(SU(9)\) coset geometry of Section~\ref{sec:metastability} raises a non-trivial consistency requirement that must be stated explicitly. For a linear scalar field on \(\mathbb{R}^4\), \(m_{H,0}^2 |H|^2\) and \(\lambda_{H,0} |H|^4\) are independent monomials; by contrast, for an angular coset coordinate \(U_H = \exp(i\,h\,T_H/f_H) \in SU(9)\) with decay constant \(f_H \sim \mu_*\), a single-harmonic periodic counterterm \(A_1\big(1 - \cos(h/f_H)\big) = \tfrac{1}{2}A_1(h/f_H)^2 - \tfrac{1}{24}A_1(h/f_H)^4 + \dots\) satisfying \(m_{H,0}^2 \approx -0.474\,\mu_*^2\) would generically induce a tree-level quartic shift \(\delta\lambda_{H,0} \sim \mathcal{O}(|m_{H,0}^2|/f_H^2) \sim \mathcal{O}(0.1)\), spoiling \(\lambda_H^{\mathrm{tree}}(\mu_*) = 0\).
+
+Preserving \(\lambda_H^{\mathrm{tree}}(\mu_*) = 0\) while tuning \(m_{H,0}^2 \ne 0\) on a compact \(SU(9)\) fiber requires at least two representation harmonics in the Levin--Wen plaquette potential \(\sum_{n=0}^{8} c_n \hat{B}_p^{(n)}\),
+\begin{equation}
+V_{\mathrm{crit}}(h) = A_1\!\left(1 - \cos\frac{h}{f_H}\right) + A_2\!\left(1 - \cos\frac{2h}{f_H}\right) = \left(\frac{1}{2}A_1 + 2A_2\right)\frac{h^2}{f_H^2} - \frac{1}{24}\big(A_1 + 16 A_2\big)\frac{h^4}{f_H^4} + \mathcal{O}\!\left(\frac{h^6}{f_H^6}\right),
+\label{eq:two_harmonic_flattening}
+\end{equation}
+subject to the collective quartic-flattening condition \(A_1 + 16 A_2 = 0\) (more generally \(\sum_n c_n n^4 = 0\), analogous to collective two-plaquette Little-Higgs constructions), which yields \(m_{H,0}^2 = -12 A_2 / f_H^2 \ne 0\) at strictly vanishing tree-level quartic coupling \(\lambda_H^{\mathrm{tree}}(\mu_*) = 0\) while keeping \(V_{\mathrm{crit}}(h)\) bounded and periodic globally. Crucially, if \(A_1/A_2\) were treated as a second freely tuned continuous parameter alongside \(m_{H,0}^2\), tree-level \(\lambda_{H,0}\) would become arbitrary and predictive power for \(M_H^{\mathrm{pole}}\) would be lost; hence \(A_1 + 16 A_2 = 0\) must be enforced by an exact microscopic \emph{collective symmetry} (such as a two-plaquette Little-Higgs-type structure or the interlayer Wilson-line D-flatness of Section~\ref{sec:condensed_fiber} acting on the singlet radial mode \(R_4\) without flattening the non-commuting spatial-link portal \(\mathrm{Tr}|[T_H, \Phi_x]|^2\)), an explicit obligation of Open Problem~2a recorded in Table~\ref{tab:spec_gap}.
+
+\subsection{Electroweak Vacuum Metastability and Compact \texorpdfstring{\(SU(9)\)}{SU(9)} Coset UV Boundedness}
+\label{sec:metastability}
+Table~\ref{tab:metastability} reports the RG trajectory of \(\lambda_H(\mu)\) and the one-loop Landau-gauge effective coupling \(\lambda_{\mathrm{eff}}(\mu)\)~\cite{Buttazzo2013} across \(\mu \in [M_t^{\mathrm{pole}}, \mu_*]\), together with the WKB bounce action \(S_B^{(1\mathrm{L})} = \min_{\mu_B} \frac{8\pi^2}{3|\lambda_{\mathrm{eff}}(\mu_B)|}\) and past light-cone decay probability \(p = (T_U \mu_B)^4 e^{-S_B^{(1\mathrm{L})}}\) (\(T_U = 13.787\,\mathrm{Gyr}\)). For \(\mu < \mu_*\), the upward pull of \(M_t^{\mathrm{pole}} = 173.53\,\mathrm{GeV}\) is compensated by \(M_H^{\mathrm{pole}} = 125.89\,\mathrm{GeV}\) and \(\alpha_s^{(5)}(M_Z) = 0.11947\), maintaining \(S_B^{(1\mathrm{L})} = 1532.89\) (vs.\ PDG \(1599.49\)) and \(\tau / T_U \sim 10^{+425.8} \gg 1\).
+
+
+Above \(|H| = h/\sqrt{2} \gtrsim \mu_*\), rather than extrapolating a continuum 4D Coleman--Weinberg potential into the trans-Planckian regime \(h \gg \mu_*\), UV stability follows from (i)~non-perturbative operator-norm boundedness of the compact coset potential~\eqref{eq:two_harmonic_flattening} on the \(\chi = 9\) Hilbert space, joined smoothly at \(h \sim \mu_*\) by (ii)~the perturbative threshold-slope reversal from restoring the 64 heavy coset bosons,
+\begin{equation}
+\begin{aligned}
+\Delta\lambda_{\mathrm{UV}}^{\mathrm{heavy}}(h) &= \frac{1}{16\pi^2}\sum_{r \in \mathbf{64}} n_r\,\frac{M_r^4}{h^4}\,f\!\left(\frac{\kappa_r h^2}{M_r^2}\right), \\
+f(x) &= (1+x)^2\ln(1+x) - x - \frac{3}{2}x^2 = \mathcal{O}(x^3),
+\end{aligned}
+\label{eq:uv_cw_restoration}
+\end{equation}
+
+\begin{table}[t!]
+\centering
+\caption{Electroweak vacuum metastability audit across \(\mu \in [M_t^{\mathrm{pole}}, \mu_*]\) comparing discrete prescriptions \texttt{S7} and \texttt{S8} against the PDG~2024 central trajectory (\(M_t = 172.57\,\mathrm{GeV},\, M_H = 125.20\,\mathrm{GeV},\, \alpha_s^{(5)}(M_Z) = 0.11800\)).}
+\label{tab:metastability}
+\vspace{4pt}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Trajectory / Prescription & \(\lambda_{\min}\) & \(\lambda_{\mathrm{eff},\min}^{(1\mathrm{L})}\) & \(\mu_B\) (GeV) & \(S_B^{(1\mathrm{L})}\) & \(\log_{10} p_{\mathrm{decay}}\) & \(\log_{10}(\tau/T_U)\) & Vacuum Status \\
+\midrule
+\texttt{S7}: \texttt{K3 + DW5} (3L) & \(-0.017771\) & \(-0.017170\) & \(1.46\times 10^{18}\) & \(1532.86\) & \(-425.77\) & \(+425.77\) & Metastable \\
+\texttt{S8}: \texttt{K3 + DW6} (2L) & \(-0.017772\) & \(-0.017169\) & \(1.46\times 10^{18}\) & \(1532.89\) & \(-425.78\) & \(+425.78\) & Metastable \\
+\textbf{\texttt{S8}: \texttt{K3 + DW6} (3L)} & \(\mathbf{-0.017772}\) & \(\mathbf{-0.017169}\) & \(\mathbf{1.46\times 10^{18}}\) & \(\mathbf{1532.89}\) & \(\mathbf{-425.78}\) & \(\mathbf{+425.78}\) & \textbf{Metastable} \\
+\midrule
+PDG~2024 Central (3L) & \(-0.017044\) & \(-0.016455\) & \(1.48\times 10^{18}\) & \(1599.49\) & \(-454.69\) & \(+454.69\) & Metastable \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+which serves as a sub-threshold onset indicator (\(h \lesssim \mu_*\)) showing that the 64 heavy bosons begin decelerating and reversing the negative quartic RG slope (\(\partial\Delta\lambda_{\mathrm{UV}}^{\mathrm{heavy}}/\allowbreak\partial\ln(h^2) \to +\frac{36\,g_{\mathrm{UV}}^4}{16\pi^2} \approx +0.0131 > 0\), or \(+0.0263\) per \(\ln h\)) as the potential joins onto the non-linear compact \(SU(9)\) coset saturation regime (\(h \sim f_H \sim \mu_*\)).
+
+% ==========================================================================
+\section{One-Loop Strong-CP Parity Protection, Spatial Selection Rules, and Two-Loop Spontaneous-Parity Requirement}
+\label{sec:strong_cp}
+% ==========================================================================
+
+\subsection{Mirror-Paired Quantum-\texorpdfstring{\(6j\)}{6j} Disentanglers and Uniform-Block Phase Cancellation}
+Paper~I Section~5 established tree-level Strong-CP vanishing \(\bar{\theta}_{\mathrm{tree}}(\mu_*) = 0\) from parity-paired bulk holonomy. At one loop, a nonzero \(\Delta\bar{\theta}_{\mathrm{UV}}^{(1)} = \Delta\theta_G^{(1)} - \arg\det(M_u^{\mathrm{1L}} M_d^{\mathrm{1L}})\) could potentially enter either through complex \(SU(2)_8\) braiding eigenvalues \(R_c^{ab} = (-1)^{j_a+j_b-j_c}\exp\!\big[i\pi(h_c - h_a - h_b)\big]\) or through chiral quark self-energies at \(J_{\mathrm{CKM}} = 3.07\times 10^{-5}\). For mirror-paired disentangler blocks (Channel~1), the global determinant phase cancels algebraically:
+
+\begin{theorem}[Mirror Disentangler Phase Cancellation; Certified in Lean Theorem~6]
+\label{thm:mirror_phase_cancel}
+For any quantum-\(6j\) MERA disentangler block \(u = F_2 R F_1^{\mathsf{T}}\) and its spatial-reflection partner \(u_{\mathrm{mir}} = F_2 R^* F_1^{\mathsf{T}}\) with real orthogonal \(F\)-symbols (\(F_i^\dagger = F_i^{\mathsf{T}},\, \det F_i^2 = 1\)) and unit-modulus braiding eigenvalues (\(|R_c^{ab}|^2 = 1\)),
+\begin{equation}
+\det(u)\,\det(u_{\mathrm{mir}}) = (\det F_2 \det F_1)^2 \prod_{\alpha} R_\alpha (R_\alpha)^* = 1 \quad \Longrightarrow \quad \Delta\theta_G^{(1)} = \arg\det(u \otimes u_{\mathrm{mir}}) = 0.
+\label{eq:mirror_det_cancel}
+\end{equation}
+\end{theorem}
+
+Note on field-theoretic scope: Theorem~\ref{thm:mirror_phase_cancel} certifies exact vacuum/uniform-block determinant cancellation; verifying local linear-response cancellation in a spatially varying topological background \(F\tilde{F}(x) \ne 0\) on a finite slab with asymmetric chiral boundaries belongs to Open Problems~2b and~3b.
+
+\subsection{Six-Channel Quark-Determinant Audit and Compatibility with \texttt{DW5}/\texttt{DW6} Boundary Asymmetry}
+In the quark sector (Channels~2a, 2b, 3, 4, 5, and 6), one-loop UV mass-matrix shifts \(\delta M_q^{(1)}\) enter via \(\Delta\bar{\theta}_q^{(1)} = -\mathrm{Im}\,\mathrm{Tr}\big(M_q^{-1}\delta M_q^{(1)}\big)\), governed by two ring-theoretic trace identities:
+
+\begin{theorem}[Spatial Projector \& Cross-Flavor Trace Vanishing; Certified in Lean Theorems~7 \& 8]
+\label{thm:strong_cp_traces}
+Over any commutative ring \(R\) without \(2\)-torsion (\(2x = 0 \Rightarrow x = 0\)), let \(Y_u, Y_d, K_u, K_d, P_1, P_2, P_3 \in M_3(R[i])\).
+\begin{enumerate}
+\item If \(K_q^\dagger = K_q\), \(Y_q^\dagger = Y_q\), and the spatial axis projectors satisfy \(P_a^\dagger = P_a\) (\(a = 1,2,3\)), then \((P_a Y_q P_a)^\dagger = P_a Y_q P_a\) and both \(\mathrm{Im}\,\mathrm{Tr}(K_q P_1 Y_q P_1) = 0\) and \(\mathrm{Im}\,\mathrm{Tr}\big(K_q \sum_{a=1}^{3} P_a Y_q P_a\big) = 0\) vanish identically (Channels~2a, 4, 5, 6).
+\item Whenever \(Y_u K_u = I_3\), the cross-flavor wavefunction and \(\Phi_8\)-exchange trace satisfies \(\mathrm{Im}\,\mathrm{Tr}\big(K_u (Y_d Y_d^\dagger) Y_u\big) = \mathrm{Im}\,\mathrm{Tr}(Y_d Y_d^\dagger) = 0\) for \emph{arbitrary} (even non-Hermitian) \(Y_d\) (Channels~2b, 3).
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[t!]
+\centering
+\caption{Sixty-digit arbitrary-precision (\texttt{mpmath}) one-loop Strong-CP quark-determinant audit across all six UV lattice channels at active CKM CP violation \(J_{\mathrm{CKM}} = 3.07\times 10^{-5}\), plus two-loop variational operator-flow diagnostic.}
+\label{tab:strong_cp}
+\vspace{4pt}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Holonomy / Coarse-Graining Scenario & Symmetry Structure & Same-Axis Cubic Ch.~5 (rad) & Max \(|\Delta\bar{\theta}_{\mathrm{UV}}|\) (rad) & Verdict \\
+\midrule
+\texttt{H\_Hermitian\_VectorParity} & \(Y_q^\dagger = Y_q,\; A_L = B_R\) (+ \texttt{DW5/6} \(z_{L/R} I_3\)) & \(-2.16\times 10^{-60}\) & \(3.88\times 10^{-60}\) & Protected (0; Thms~7--8) \\
+\texttt{C1\_Chiral\_LeftOnly\_Yd} & Left-chiral \(Y_d^\dagger \ne Y_d\) & \(6.65\times 10^{-4}\) & \(6.65\times 10^{-4}\) & Excluded (nEDM) \\
+\texttt{C2\_Chiral\_Asym\_SpatialHop} & Flavor-non-diag.\ asym.\ spatial hop & \(-2.16\times 10^{-60}\) & \(2.91\times 10^{-5}\) & Excluded (nEDM) \\
+\midrule
+2-Loop Jordan-Hermitian cMERA Projection & Variational projection \(\delta Y_q^{(2)} = (\delta Y_q^{(2)})^\dagger\) & --- & \(<1.00\times 10^{-64}\) & Needs spont.\ \(\mathcal{P}\) (Prob.~3b) \\
+2-Loop Unsymmetrized Wilsonian Flow & Generic parity-broken 2L mixed op. & --- & \(8.62\times 10^{-7}\) & Excluded (nEDM) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Table~\ref{tab:strong_cp} summarizes our 60-digit audit at \(J_{\mathrm{CKM}} = 3.07\times 10^{-5}\). Under Hermitian vector-parity holonomy (\texttt{H\_\allowbreak{}Hermitian\_\allowbreak{}VectorParity}: \(Y_u^\dagger = Y_u,\, Y_d^\dagger = Y_d,\, [Y_u, Y_d] \ne 0,\, A_L = B_R\)), \(|\Delta\bar{\theta}_{\mathrm{UV}}^{(1)}| \le 3.88\times 10^{-60}\,\mathrm{rad}\) across all six channels, whereas unsymmetrized left-chiral Yukawa holonomy (\texttt{C1\_\allowbreak{}Chiral\_\allowbreak{}LeftOnly\_\allowbreak{}Yd}) induces \(6.65\times 10^{-4}\,\mathrm{rad}\) in Channel~5 and flavor-non-diagonal asymmetric spatial hopping (\texttt{C2\_\allowbreak{}Chiral\_\allowbreak{}Asym\_\allowbreak{}SpatialHop}) induces \(2.91\times 10^{-5}\,\mathrm{rad}\). Crucially, \texttt{DW5}/\texttt{DW6} (\(\rho \ne 1,\, M_{0,L} \ne M_{0,R}\)) avoid \texttt{C2}-type phases because their boundary factors act solely on \(\mathbb{C}^2_L, \mathbb{C}^1_R\) as real generation-identity scalars \(Z_{L/R} = z_{L/R} I_3\) (\(z_{L,R} \in \mathbb{R}_{>0}\)): vertex dressing multiplies each trace by \(c_{\mathrm{DW}} = z_L z_R \in \mathbb{R}_{>0}\), preserving \(\mathrm{Im}\,\mathrm{Tr}\big(K_q (c_{\mathrm{DW}} I_3) P_a Y_q P_a\big) = 0\) with \(\arg\det(z_L z_R I_3) = 0\) and zero Fujikawa Jacobian.
+
+\subsection{Two-Loop Variational Truncation vs.\ Spontaneous Microscopic Parity Requirement}
+At two loops, because \(SU(2)_L\times U(1)_Y\) and \texttt{DW5}/\texttt{DW6} explicitly break left--right exchange parity \(\mathcal{P}: Q_L \leftrightarrow q_R\) at \(\mu_*\), generic Wilsonian path-integral partial tracing generates a non-Hermitian mixed electroweak-spatial Yukawa update \(\Delta Y_q^{(2)}\) (\(-8.62\times 10^{-7}\,\mathrm{rad}\) in Table~\ref{tab:strong_cp}). Moreover, once \(\arg\det(Y_q + \Delta Y_q^{(2)}) \ne 0\) is generated, removing it \emph{a posteriori} via a chiral rotation \(q_R \to U_q^\dagger q_R\) fails because the \(SU(3)_C\) Fujikawa Jacobian transfers \(\arg\det U_q\) into \(\theta_G F\tilde{F}\), leaving \(\bar{\theta}\) invariant. Thus, maintaining UV Strong-CP protection at two loops (prior to standard IR CKM running, which induces only \(\Delta\bar{\theta}_{\mathrm{IR,SM}} \sim 10^{-16}\)) would require the mirror-paired cMERA variational coarse-graining map itself to project operator updates onto the Jordan-Hermitian subspace \(\delta Y_q^{(2)} = \tfrac{1}{2}\big(\Delta Y_q^{(2)} + (\Delta Y_q^{(2)})^\dagger\big)\) at fixed fermion measure (\(|\Delta\bar{\theta}_{\mathrm{UV}}^{(2,\mathrm{diag})}| < 10^{-64}\,\mathrm{rad}\)). Importantly, if the true microscopic UV Hamiltonian broke parity \(\mathcal{P}\) explicitly and possessed a physical ground-state phase \(\bar{\theta}_{\mathrm{phys}} \sim 8.6\times 10^{-7}\,\mathrm{rad}\), restricting a variational tensor-network ansatz to the Jordan-Hermitian subspace would merely hide CP violation inside the variational truncation error without vanishing the physical neutron EDM. Genuine two-loop UV Strong-CP protection in Open Problem~3b therefore requires that electroweak and boundary parity violation (including \texttt{DW5}/\texttt{DW6}) arise via \emph{spontaneous} breaking of an exact microscopic parity symmetry (with Nelson--Barr-type suppression of two-loop back-reaction); in this paper, exact Strong-CP protection is established strictly at one loop.
+
+% ==========================================================================
+\section{Three-Loop Continuum SM Audit, UV Scale-Shift Tension Analysis, and Common-Scale \texorpdfstring{\(m_c / m_u\)}{mc/mu} Cross-Check}
+\label{sec:three_loop}
+% ==========================================================================
+
+\subsection{NLL vs.\ NNLL EFT Matching Consistency and Two-Loop Electroweak Benchmark}
+Keeping the MERA UV thresholds fixed (\texttt{S7} and \texttt{S8}), we test continuum perturbative stability using three-loop SM gauge \(\beta\)-functions~\cite{Mihaila2012,Buttazzo2013}, dynamic matching at \(\mu = M_t^{\mathrm{pole}}\) with two-loop \(6 \to 5\) flavor QCD decoupling~\cite{Chetyrkin2000}, and three-loop \(N_f = 5\) QCD running to \(M_Z\). Opposite-sign gluon/top-Yukawa cancellation in \(\beta_{g_3}^{(3)}|_{N_f=6}\) keeps \(\alpha_s^{(5)}(M_Z)\) stable from \texttt{Stage~A} (\(0.11953\)) and \texttt{Stage~B} (NLL 2L: \(0.11948\)) to \texttt{Stage~D} (3L gauge: \(0.11947\)), leaving a \(+0.10049\) UV QCD residual (\(0.19\%\) of \(\mathcal{D}^2(8)\)).
+
+In the electromagnetic channel, advancing from \texttt{Stage~B} (\(\alpha_{\mathrm{EM}}^{-1}(0) = 137.0368\) on Paper~I's 1-loop IR map) to \texttt{Stage~D} (\(137.0573\), a \(+0.02056\) three-loop shift; cf.\ CODATA \(137.035999\)~\cite{CODATA2022}) shifts the top-subtracted \(M_Z\) coupling sum \(\Sigma(M_Z) \equiv \alpha_{2,\mathrm{SM}}^{-1}(M_Z) + \alpha_{Y,\mathrm{SM}}^{-1}(M_Z) - \Delta_{\mathrm{top}}\) by \(+0.0200\) (from \(127.9506\) to \(127.9706\)). Standard Weinberg--Hall EFT power counting~\cite{Weinberg1980,Hall1981,FKS1993} clarifies what this means: while \emph{2-loop RGEs + 1-loop UV/IR matching} form a closed NLL (\(\mathcal{O}(1)\)) truncation, \emph{3-loop RGEs} belong to NNLL (\(\mathcal{O}(\alpha/\pi)\)) order and require \emph{both} 2-loop IR electroweak matching at \(M_t/M_Z\) and 2-loop UV lattice matching at \(\mu_*\). Against the full 2-loop \(\overline{\mathrm{MS}}\) electroweak IR benchmark of Buttazzo \textit{et~al.}~\cite{Buttazzo2013,FKS1993} (\(\Sigma_{\mathrm{target}}^{\mathrm{2L\text{-}EW}}(M_Z) = 128.0359\), which sits \(+0.0859\) above Paper~I's 1-loop IR target \(127.9500\) due to the \(+\frac{1}{3\pi}\) standard-vs.-pinch \(W^\pm\) constant and 2-loop EW self-energies), Paper~I's Stage~B ppm closeness reflects an accidental cancellation between omitted 2-loop IR and 2-loop UV thresholds. Upgrading 2L\(\to\)3L RGEs actually moves \texttt{S8} \emph{closer} to \(\Sigma_{\mathrm{target}}^{\mathrm{2L\text{-}EW}}\) (reducing the shortfall \(\Sigma(M_Z) - \Sigma_{\mathrm{target}}^{\mathrm{2L\text{-}EW}}\) from \(-0.0853\) to \(-0.0653\), consistent with an uncomputed 2-loop UV lattice threshold \(\Delta_{\mathrm{EM}}^{(2),\mathrm{lat}} \sim \mathcal{O}(C_A \alpha_{\mathrm{UV}}) \approx 0.04\text{--}0.07\)). We therefore retain Paper~I's 1-loop IR map for baseline continuity while reporting \(\Sigma(M_Z) - \Sigma_{\mathrm{target}}^{\mathrm{2L\text{-}EW}}\) explicitly in Table~\ref{tab:scale_refutation} and assigning an NNLL matching uncertainty \(\delta\alpha_{\mathrm{EM}}^{-1}(0) \sim \pm(0.02\text{--}0.07)\).
+
+
+\begin{table}[h!]
+\centering
+\caption{Upper block: four-stage continuum RGE ladder for \texttt{S8} (\texttt{K3 + DW6}). Lower block: uniform UV scale-shift tests \(\mu_* \to \xi\mu_*\) showing both Paper~I's 1-loop IR \(\alpha_{\mathrm{EM}}^{-1}(0)\) map and the full 2-loop EW \(\overline{\mathrm{MS}}\) benchmark difference \(\Delta\Sigma_{2\mathrm{L\text{-}EW}} \equiv \Sigma(M_Z) - 128.0359\) (requiring compensating 2-loop UV threshold \(\Delta_{\mathrm{EM}}^{(2),\mathrm{lat}} \approx -\Delta\Sigma_{2\mathrm{L\text{-}EW}}\)).}
+\label{tab:scale_refutation}
+\vspace{4pt}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Continuum Stage / Scale-Shift Test & \(\delta\Delta_{(3,2,Y)}^{\mathrm{UV}}\) & \(\alpha_s^{(5)}(M_Z)\) & \(\sin^2\hat{\theta}_W(M_Z)\) (\(\Delta^{\mathrm{SMG}}=0\)) & \(\alpha_{\mathrm{EM}}^{-1}(0)\) (1L IR) & \(\Delta\Sigma_{2\mathrm{L\text{-}EW}}(M_Z)\) & EFT Status \\
+\midrule
+\texttt{Stage A}: 2L RGE, 1L top match (\texttt{S8}) & \([0,0,0]\) & \(0.11953\) & \(0.23131\) (\(+2.3\sigma\)) & \(137.0368\) & \(-0.0853\) & NLL approx. \\
+\texttt{Stage B}: NLL 2L Baseline (\texttt{S8}, \(\xi=1\)) & \([0,0,0]\) & \(0.11948\) & \(0.23131\) (\(+2.3\sigma\)) & \(137.0368\) & \(-0.0853\) & Closed NLL \\
+\texttt{Stage C}: 2L RGE, dynamic \(\mu = M_t^{\mathrm{pole}}\) & \([0,0,0]\) & \(0.11948\) & \(0.23131\) (\(+2.3\sigma\)) & \(137.0374\) & \(-0.0847\) & Closed NLL \\
+\texttt{Stage D}: 3L Gauge + dynamic \(M_t^{\mathrm{pole}}\) (\(\xi=1\)) & \([0,0,0]\) & \(0.11947\) & \(0.23138\) (\(+4.0\sigma\)) & \(137.0573\) & \(-0.0653\) & Partial NNLL \\
+\midrule
+Topo-entropy scale \(\xi_{\mathrm{topo}} = 1.05367\) (3L) & \([+0.0582,+0.0264,-0.0569]\) & \(0.11861\) & \(0.23164\) (\(+10.5\sigma\)) & \(137.0248\) & \(-0.0958\) & Open (Prob.~2b/3b) \\
+Full QCD scale tune \(\xi = 1.09440\) (2L) & \([+0.1005,+0.0455,-0.0981]\) & \(0.11802\) & \(0.23176\) (\(+13.4\sigma\)) & \(136.9793\) & \(-0.1379\) & In tension \\
+Full QCD scale tune \(\xi = 1.09440\) (3L) & \([+0.1005,+0.0455,-0.0981]\) & \(0.11800\) & \(0.23183\) (\(+15.2\sigma\)) & \(137.0012\) & \(-0.1179\) & Disfavored \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Consistent EFT Evaluation of Uniform UV Scale Shifts (\texorpdfstring{\(\xi = 1.0944\)}{xi = 1.0944} vs.\ \texorpdfstring{\(\mu_{\mathrm{topo}}\)}{mu\_topo})}
+To test whether an \(\mathcal{O}(1)\) UV scale redefinition \(\mu_* \to \xi\mu_*\) could absorb the \(+0.1005\) QCD offset, we apply the exact same NNLL uncertainty criterion to the one-loop SM RG slope shift
+\begin{equation}
+\delta\Delta_{(3,2,Y)}^{\mathrm{scale}}(\xi) = -\frac{b_{(3,2,Y)}}{2\pi}\ln\xi = \left(+\frac{7}{2\pi},\; +\frac{19}{12\pi},\; -\frac{41}{12\pi}\right)\ln\xi \approx \big(+1.11408,\; +0.50399,\; -1.08756\big)\ln\xi,
+\label{eq:uniform_xi_slopes}
+\end{equation}
+which deposits \(53.65\%\) of its squared norm into the electroweak sector and induces a boundary- and SMG-invariant shift \(\delta\Delta_{\mathrm{EM}}^{\mathrm{scale}}(\xi) = -\frac{11}{6\pi}\ln\xi\). Table~\ref{tab:scale_refutation} compares both the 1-loop IR pipeline \(\alpha_{\mathrm{EM}}^{-1}(0)\) and the 2-loop EW benchmark shortfall \(\Sigma(M_Z) - \Sigma_{\mathrm{target}}^{\mathrm{2L\text{-}EW}}\):
+\begin{enumerate}
+\item \textbf{Full QCD scale-tuning (\(\xi = 1.09440\)) is disfavored / in tension (though not strictly excluded at 1-loop UV order)}: Tuning \(\xi = 1.09440\) to absorb the entire \(+0.1005\) QCD residual induces \(\delta\Delta_{\mathrm{EM}}^{\mathrm{UV}} = -0.05264\). On the 1-loop IR map, \(\alpha_{\mathrm{EM}}^{-1}(0)\) drops to \(136.9793\) (2L) / \(137.0012\) (3L, a \(-0.0348\) offset sitting inside the \(\pm 0.07\) NNLL band); however, against the consistent 2-loop EW benchmark \(\Sigma_{\mathrm{target}}^{\mathrm{2L\text{-}EW}}\), the 3-loop shortfall nearly doubles from \(-0.0653\) (\(\xi=1\)) to \(-0.1179\) (\(\sim 6.2\,\alpha_{\mathrm{UV}}\), and \(-0.1379\) at 2L), while \(\sin^2\hat{\theta}_W(M_Z)\) at \(\Delta_a^{\mathrm{SMG}}=0\) moves to \(0.23183\) (\(+15.2\sigma\)). Because \(94.11\%\text{--}97.33\%\) of the actual UV residual norm-squared lies in pure QCD \((1,0,0)\) (cosine \(0.858\) with \(C_A^2 = (9,4,0)\)), attributing the full QCD offset to a uniform scale shift \(\xi = 1.09440\) is strongly disfavored unless two-loop UV lattice matching supplies a large positive compensation \(\Delta_{\mathrm{EM}}^{(2),\mathrm{lat}} \approx +0.12\).
+\item \textbf{Topological-entropy scale \(\mu_{\mathrm{topo}} = M_P/\sqrt{\ln\mathcal{D}(8)}\) (\(\xi_{\mathrm{topo}} = 1.05367\)) remains open}: At \(\xi_{\mathrm{topo}} = 1.05367\) (\(\delta\Delta_{\mathrm{EM}}^{\mathrm{UV}} = -0.03051\)), \(\sim 58\%\) of the QCD offset is absorbed (\(\alpha_s^{(5)}(M_Z) \to 0.11861\)), the 2-loop EW shortfall is \(-0.0958\) (\(\sim 5.0\,\alpha_{\mathrm{UV}}\), intermediate between \(\xi=1\) and \(\xi=1.0944\)), and the \(+0.00026\) shift in \(\sin^2\hat{\theta}_W(M_Z)\) lies well inside the discrete \texttt{DW5}--\texttt{DW6} and \(\Delta_a^{\mathrm{SMG}}\) uncertainty budget, leaving \(\mu_*\) vs.\ \(\mu_{\mathrm{topo}}\) open for Open Problems~2b and~3b.
+\end{enumerate}
+
+
+\subsection{Scale-Invariance Basis and Conditional Common-Scale PDG/FLAG Cross-Check for \texorpdfstring{\(m_c / m_u\)}{mc/mu}}
+In Paper~I Section~4.2~\cite{PaperI_v1}, the up-sector circulant Koide roots are \(r_k = 1 + \sqrt{10/3}\cos\!\big(\frac{2\pi(k+1)}{3} + \frac{2}{9}\sin^2\hat{\theta}_W(M_Z)\big)\) (\(k=0,1,2\)), giving \(m_c / m_u = (r_1 / r_0)^2\); evaluating this phase at the infrared \(M_Z\) horizon rather than \(\mu_*\) is a projection premise targeted in Open Problem~3a. Because \(u\) and \(c\) share identical \(G_{\mathrm{SM}}\) charges, pure QCD (all orders) and QED/EW gauge anomalous dimensions cancel identically in \(y_c(\mu)/y_u(\mu)\), leaving a Yukawa/CKM RG drift of only \(7.09\times 10^{-7}\) from \(\mu_*\) to \(M_Z\).
+
+
+
+\begin{table}[h!]
+\centering
+\caption{Sixty-digit cross-check of \(m_c / m_u\) (conditional on \(\Delta_a^{\mathrm{SMG}} = 0\)) compared against common-scale \(\mu = 2.0\,\mathrm{GeV}\) (\(\overline{\mathrm{MS}}, N_f = 4\)) determinations from PDG~2024~\cite{PDG2024} and FLAG~2024~\cite{FLAG2024} (\(m_c(2\,\mathrm{GeV}) = 1094.36\,\mathrm{MeV}\)).}
+\label{tab:mc_over_mu}
+\vspace{4pt}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Prescription / Experimental Benchmark & \(\sin^2\hat{\theta}_W(M_Z)\) & Near-Zero Root \(r_0\) & \(m_c / m_u\) (\(\mu = 2\,\mathrm{GeV}\)) & Diff.\ vs.\ PDG~2024 (\(2\,\mathrm{GeV}\)) & \texttt{S0} Gap Reduction \\
+\midrule
+\texttt{S0}: Paper~I \texttt{[0-th]} (2L) & \(0.233760\) & \(0.0062625\) & \(740.87\) & \(+46.23\%\) (\(+13.77\sigma\)) & \(0.0\%\) \\
+\texttt{S7}: \texttt{K3 + DW5} (3L, \(\Delta^{\mathrm{SMG}}=0\)) & \(0.232242\) & \(0.0067792\) & \(628.17\) & \(+23.98\%\) (\(+7.14\sigma\)) & \(48.1\%\) \\
+\textbf{\texttt{S8}: \texttt{K3 + DW6} (2L, \(\Delta^{\mathrm{SMG}}=0\))} & \(\mathbf{0.231312}\) & \(\mathbf{0.0070958}\) & \(\mathbf{571.11}\) & \(\mathbf{+12.72\%}\) (\(+3.79\sigma\)) & \(\mathbf{72.5\%}\) \\
+\textbf{\texttt{S8}: \texttt{K3 + DW6} (3L, \(\Delta^{\mathrm{SMG}}=0\))} & \(\mathbf{0.231381}\) & \(\mathbf{0.0070724}\) & \(\mathbf{575.06}\) & \(\mathbf{+13.50\%}\) (\(+4.02\sigma\)) & \(\mathbf{70.8\%}\) \\
+\midrule
+PDG~2024 Common Scale (\(2\,\mathrm{GeV},\,\overline{\mathrm{MS}}\)) & \(0.231220\) & --- & \(506.65 \pm 17.01\) & \(0.00\%\) & --- \\
+FLAG~2024 Lattice Ratio Chain (\(N_f=2+1+1\)) & --- & --- & \(498.90 \pm 12.34\) & \(-1.53\%\) & --- \\
+Mixed-Scale Ref.\ \(m_c(m_c)/m_u(2\,\mathrm{GeV})\) & --- & --- & \(589.35 \pm 19.22\) & (unmatched scales) & --- \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Conditionally on near-symmetric mirror-SMG gapping (\(M_{\mathrm{SMG}} \approx \mu_*,\; |\Delta_a^{\mathrm{SMG}}| \ll |\Delta_a^{\mathrm{DW}}|\)), Table~\ref{tab:mc_over_mu} shows that \texttt{S8}'s weak mixing angle lowers \(m_c/m_u\) from \(740.87\) (\(+46.23\%\) vs.\ PDG~2024 \(506.65 \pm 17.01\) and \(+48.50\%\) vs.\ FLAG~2024 \(498.90 \pm 12.34\)~\cite{PDG2024,Chetyrkin2000,FLAG2024}) to \(571.11\) (2L) / \(575.06\) (3L), reducing the \texttt{S0} discrepancy by \(70.8\%\text{--}72.5\%\) vs.\ PDG~2024 (\(68.5\%\text{--}70.2\%\) vs.\ FLAG~2024; pure-footprint \texttt{S6} at \(\sin^2\hat{\theta}_W = 0.23163\) yields \(589.7\), a \(64.5\%\) PDG gap reduction), leaving the remaining \(\sim 13\%\) flavor threshold shift to Open Problem~3a (Paper~III) and mirror-SMG locking to Open Problem~3b. This scope boundary also situates our flavor program relative to phenomenological quark-Koide and modified-democratic matrix studies~\cite{Kartavtsev2011,Kleppe2025} as well as 2026 charged-lepton constructions based on a Green-dressed compact family-cycle Berry connection (which yields the phase \(-2/9\) at a unit-coupling benchmark \(\lambda_B = 1\) up to an unmodeled \(\sim 10^{-5}\) pole-mass residual~\cite{Shulga2026}) or a dynamical \(U(3)_F\) flavon effective potential targeting infrared pole-mass equilibrium~\cite{Rousselle2026}. In the \(SU(2)_8\) MERA framework, the discrete branching ratio fixes \(\delta_l = \gamma/\chi = 2/9\) without a continuous Berry-coupling parameter~\cite{PaperI_v1}, while deriving the microscopic cMERA cancellation of the \(-1.86\%\) one-loop QED UV-to-pole running shift~\cite{Sumino2009} (and \(\mathcal{O}(10^{-5})\) finite on-shell residuals) belongs squarely to Open Problem~3a (Paper~III).
+
+% ==========================================================================
+\section{Formal Verification in Lean 4, Specification Gap Boundary, and Outlook}
+\label{sec:lean}
+% ==========================================================================
+
+\subsection{Mechanically Certified Algebraic Kernel (\texorpdfstring{\texttt{MeraMathlib.\allowbreak{}Prob1Thresholds}}{MeraMathlib.Prob1Thresholds})}
+All ten finite-dimensional algebraic, cyclotomic, Dynkin-index, eigenvalue-ordering, and ring-theoretic matrix-trace theorems underlying Sections~\ref{sec:intro}--\ref{sec:strong_cp} are mechanically verified in Lean~4 (\texttt{v4.\allowbreak{}37.\allowbreak{}0-rc2} / Mathlib4)~\cite{Lean4Mathlib} inside \texttt{MeraMathlib.\allowbreak{}Prob1Thresholds} (\texttt{0 sorry}, \texttt{0 Classical.choice}, \texttt{0 warnings}; Table~\ref{tab:lean_theorems}).
+
+\begin{table}[t!]
+\centering
+\caption{Catalog of the 10 formally verified theorems in \texttt{MeraMathlib/\allowbreak{}Prob1Thresholds.\allowbreak{}lean} (namespace \texttt{SU2\_\allowbreak{}8\_\allowbreak{}PaperII\_\allowbreak{}Prob1}) and their exact Lean~4 kernel dependencies via \texttt{\#print axioms}.}
+\label{tab:lean_theorems}
+\vspace{4pt}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}clll@{}}
+\toprule
+Thm & Lean~4 Theorem Identifier & Certified Mathematical Content & Kernel Axioms \\
+\midrule
+1 & \texttt{cyclotomic\_unit\_and\_levin\_wen\_moments} & \(\mathbb{Z}[2\cos(\pi/10)]\) unit, \(d_9=0\), \(\mathcal{D}_{\mathrm{int}}^2=\mathcal{D}_{\mathrm{half}}^2=15+5\sqrt{5}\), \(M_2, M_4\) & \emph{None (axiom-free)} \\
+2 & \texttt{sugawara\_mixed\_mode\_closed\_forms} & Exact \(\mathbb{Q}(\sqrt{5})\) isotropic Sugawara eigenvalues at \(\pi/5\) and \(2\pi/5\) & \emph{None (axiom-free)} \\
+3 & \texttt{krv\_bare\_diagonal\_char\_poly\_and\_end81\_split} & \(81 = 9+20+12+40\) split and \((10\lambda-10)(10\lambda+1)\) KRV polynomial & \texttt{propext, Quot.sound} \\
+4 & \texttt{su9\_dynkin\_indices\_and\_heavy\_threshold\_no\_go} & \(\mathbf{80}_{\mathfrak{su}(9)}\) Dynkin sum \((27,27,9)\), \(\det = -384\), \(R_{32}\)-free invariants & \texttt{propext, Quot.sound} \\
+5 & \texttt{higgs\_mixed\_64\_quartic\_identities} & \(64 = 16+32+16\), trace \(8\), and quartic sum \(\sum \kappa_r^2 = 18\,g^4\) & \emph{None (axiom-free)} \\
+6 & \texttt{mirror\_disentangler\_phase\_cancel} & \(\det(u)\det(u_{\mathrm{mir}}) = 1\) for unit-modulus \(R\) and \(\det F_i^2 = 1\) & \texttt{propext, Quot.sound} \\
+7 & \texttt{strong\_cp\_1loop\_spatial\_and\_projector\_zero} & \(\mathrm{Im}\,\mathrm{Tr}(K P_1 Y P_1) = 0\) and \(\mathrm{Im}\,\mathrm{Tr}(K\sum_{a=1}^3 P_a Y P_a) = 0\) & \texttt{propext, Quot.sound} \\
+8 & \texttt{strong\_cp\_1loop\_wavefn\_and\_phi8\_zero} & \(\mathrm{Im}\,\mathrm{Tr}(K_u Y_d Y_d^\dagger Y_u) = 0\) for invertible \(Y_u\) and arbitrary \(Y_d\) & \texttt{propext, Quot.sound} \\
+9 & \texttt{k3\_bulk\_odd\_coset\_hierarchy\_and\_sign\_split} & \texttt{K3} \(\mathbb{Q}(\sqrt{5})\) roots, \(M_8^2 > M_{32}^2 > M_{24}^2 > \mu_*^2\), \(\Delta_3 > 0,\, \Delta_2 < 0\) & \texttt{propext, Quot.sound} \\
+10 & \texttt{three\_gen\_weyl48\_chiral\_split\_and\_em\_neutrality} & 48-Weyl \(T_V=(6,6,10)\), \(T_\chi=(0,6,-6)\), \(\Delta_3^{\mathrm{DW}} = \Delta_{\mathrm{EM}}^{\mathrm{DW}} = 0\) & \texttt{propext, Quot.sound} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Specification Gap Boundary and Roadmap for Sequel Works}
+Table~\ref{tab:spec_gap} (complemented by the file-level index in Appendix~\ref{app:verification_map}) summarizes the exact \emph{specification gap boundary} separating \textbf{Layer~I} (the Lean~4 algebraic kernel) from \textbf{Layer~II} (all physical postulates, discrete ans\"atze, regularization surrogates, and numerical evaluations in \texttt{prob1\_\allowbreak{}complete\_\allowbreak{}v2\_\allowbreak{}1}).
+
+\begin{table}[t!]
+\centering
+\caption{Specification gap boundary separating propositions proved inside the Lean~4 algebraic kernel from physical postulates, discrete ans\"atze, and open microscopic obligations.}
+\label{tab:spec_gap}
+\vspace{4pt}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{6.0cm}>{\raggedright\arraybackslash}p{6.8cm}@{}}
+\toprule
+Physics Sector & \textbf{Layer~I}: Certified Lean~4 Algebraic Kernel & \textbf{Layer~II}: Modeling Premises \& Open Obligations \\
+\midrule
+UV Topological Stiffness & \textbf{Thm~1}: Exact \(\mathbb{Z}[2\cos(\pi/10)]\) arithmetic, \(\mathcal{D}^2(8) = 30+10\sqrt{5}\), \(M_2, M_4\) moments. & \textbf{Refined Postulate~3.1'}: Sector-wise parity-even fixed-point stiffness \& vanishing \(\mathcal{O}(1)\) finite scheme conversion (\textbf{Probs.~2a, 2b}). \\
+\addlinespace[3pt]
+MERA Coset Spectrum & \textbf{Thms~2, 3, 9}: Bare KRV polynomial; exact \(\mathbb{Q}(\sqrt{5})\) \texttt{M2}/\texttt{K3} roots \& \(M_8 > M_{32} > M_{24}\) opposite-sign split. & Emergent \(z=1\) \(\Gamma_\chi\) interlayer holonomy, \(M_0=\mu_*\) horizon gap (\(M_{\mathrm{rad}}\gg\mu_*\)), discrete \texttt{K3}, \& \(\pm 18\%\text{--}20\%\) dispersion window (\textbf{Probs.~2a, 2b}). \\
+\addlinespace[3pt]
+Chiral Boundary \& SMG & \textbf{Thms~4, 10}: \(\mathbf{80}_{\mathfrak{su}(9)}\) Dynkin indices, 48-Weyl \(T_V/T_\chi\) split, \(\Delta_3^{\mathrm{DW}} = \Delta_{\mathrm{EM}}^{\mathrm{DW}} = 0\). & Vector-like 5D/PV regulator thresholds around \(\sqrt{a_L a_R}\), exploratory \texttt{DW1a}, 5D+SMG L\"uscher bypass, \& conditional \(\Delta_a^{\mathrm{SMG}}\approx 0\) (\textbf{Probs.~2b, 3b}). \\
+\addlinespace[3pt]
+Higgs \& Compact Coset & \textbf{Thm~5}: 64-mode commutator trace \(8\) and index-3 quartic sum \(\sum \kappa_r^2 = 18\,g^4\). & Landau-gauge 4D BZ boxes (\texttt{V1}--\texttt{V5}, \(27:9\) vec/sca split), critical separatrix + \(\mathbb{Z}_9\) bion (\textbf{Prob.~4}), \& collective \(A_1 + 16 A_2 = 0\) (\textbf{Prob.~2a}). \\
+\addlinespace[3pt]
+Strong-CP Protection & \textbf{Thms~6, 7, 8}: Uniform-block \(\det(u)\det(u_{\mathrm{mir}})=1\) and ring-theoretic 1-loop trace vanishing. & Flavor-scalar \(z_{L/R} I_3\) neutrality; 60-dps 1L audit; spontaneous microscopic parity / Nelson--Barr requirement at 2L \& \(F\tilde{F}(x)\) slab test (\textbf{Prob.~3b}). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In confidence hierarchy, the 4D Brillouin-zone Higgs quartic shift \(\Delta\lambda_H^{\mathrm{lat}} \approx -0.01748\) (\(M_H^{\mathrm{pole}} = 125.85\text{--}125.90\,\mathrm{GeV}\) across \texttt{S6}--\texttt{S8}) is a braid- and dispersion-insensitive index-3 trace result, whereas \texttt{K3} gauge sign-splitting carries a falsifiable \(\pm 18\%\text{--}20\%\) cutoff-dispersion window. Resolving Open Problem~1 at one-loop UV accuracy organizes sequel work into five tracks: (1)~\textbf{Open Problem~2a} (\emph{Multi-Plaquette Contraction}): derive \(\mathcal{U}_{\mathrm{cond}}\), ribbon shift \((0,-3,+3)\), \texttt{K3} (\(\phi=2\pi/5\)), and collective flattening \(A_1+16A_2=0\) from 2,241-block \((F,R)\) contraction; (2)~\textbf{Open Problem~2b} (\emph{\((3+1)\mathrm{D}\) Spatial MERA \& UV Thresholds}): build a reflection-positivity-free \((3+1)\mathrm{D}\) spatial MERA transfer/Hamiltonian network to verify emergent \(z=1\) Gauss-law kinematics, finite-stiffness light-cone locking (\(\Delta c_{ab}^{\mathrm{rad}}\to 0\)), and the \(\pm 18\%\text{--}20\%\) dispersion window, lock \texttt{DW4}--\texttt{DW6}, and compute one-loop finite scheme offsets and two-loop UV QCD thresholds (\(\mu_*\) vs.\ \(\mu_{\mathrm{topo}}\)); (3)~\textbf{Open Problem~3a} (\emph{Paper~III: Flavor \& QED Thresholds}): derive infrared \(M_Z\)-horizon \(\sin^2\hat{\theta}_W\) projection, one-loop quark/lepton Yukawa thresholds, and cMERA cancellation of the \(-1.86\%\) QED running shift~\cite{Sumino2009,Shulga2026,Rousselle2026}; (4)~\textbf{Open Problem~3b} (\emph{Mirror SMG \& Spontaneous Parity}): construct a Gauss-law-preserving mirror SMG Hamiltonian on \(\overline{\mathcal{H}}_{16}\) (adapting \((3+1)\mathrm{D}\) rotor-entangler techniques~\cite{Craig2026Hamiltonian} from \(SU(5)\) to \(G_{\mathrm{SM}}\) to fix \(M_{\mathrm{SMG}}/\mu_*\)) and realize spontaneous microscopic parity breaking (Nelson--Barr-type two-loop suppression and \(F\tilde{F}(x)\) slab test); and (5)~\textbf{Open Problem~4} (\emph{\(\mathbb{Z}_9\) Bion Determinant \& Dark Matter}, Paper~I's original Problem~2): evaluate \(K_{\mathrm{bion}}\), prove pure hypercharge cocenter projection \(S_{\mathrm{frac}}^{(Y)} = \frac{2\pi}{9}[\mathcal{D}^2(8)+3]\) across broken \(S(U(6)_L\times U(3)_R)\) core holonomy (\(\rho_9(G_{\mathrm{SM}})\cap Z(SU(9)) = \mathbb{Z}_3 \subsetneq \mathbb{Z}_9\)), and compute closed-loop dark-matter relic abundance. Perturbative \(\delta m_H^2\) cancellation remains a MERA criticality premise, and continuum Einstein gravity / null-cone quantization is a long-term program.
+
+\section*{Code and Data Availability}
+All ten \textbf{Layer~II} Python/JAX/\texttt{mpmath} verification scripts (\texttt{step1\_1}--\texttt{step1\_4b} and \texttt{step1\_6a}--\texttt{step1\_8}), reference JSON telemetry logs, and the zero-warning \textbf{Layer~I} Lean~4 formal proof package (Step~1.5: \texttt{MeraMathlib/\allowbreak{}Prob1Thresholds.\allowbreak{}lean}, \texttt{0 sorry}, \texttt{0 Classical.choice}, \texttt{0 warnings}) are frozen in the standalone archive \texttt{prob1\_\allowbreak{}complete\_\allowbreak{}v2\_\allowbreak{}1.\allowbreak{}tar.\allowbreak{}gz}, building directly upon the unmodified Paper~I baseline (\texttt{v1.0.0}). After extracting the archive, \textbf{Layer~I} proofs are reproduced via \texttt{cd lean\_work/\allowbreak{}mera\_mathlib \&\& lake build}, and \textbf{Layer~II} numerical tables are reproduced by running the ten scripts in \texttt{python\_suite/} (\texttt{step1\_1\_*.py}--\texttt{step1\_4b\_*.py} and \texttt{step1\_6a\_*.py}--\texttt{step1\_8\_*.py}):
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}ll@{}}
+\textbf{Paper~II Verification Archive}: & \texttt{prob1\_complete\_v2\_1.tar.gz} \\
+\textbf{Archive SHA-256}: & \texttt{ec159261a897e7fecaa8b53d4d0ee67b3c61e61af819dcd4599cbca3c41c4fe1} \\
+\textbf{Paper~I Official Zenodo DOI}: & \href{https://doi.org/10.5281/zenodo.25146657}{\texttt{10.5281/zenodo.25146657}} \\
+\textbf{Paper~I GitHub Repository}: & \url{https://github.com/nerosbay/su2-8-mera-sm}
+\end{tabular}
+\end{center}
+
+\section*{Disclosure of AI-Assisted Tools}
+In accordance with Paper~I's transparency policy, the author discloses that Google Gemini was used as an assistive tool during the preparation of this work to aid in Lean~4 / Mathlib4 formal proof scripting, multi-loop RGE and 4D lattice-perturbation Python/JAX verification routine development, and English prose refinement. All mathematical proofs, analytical derivations, numerical computations, bibliographic verifications, and scientific conclusions were independently verified by the author, who bears sole responsibility for the content of this manuscript.
+
+\appendix
+\section{One-to-One Verification Map Across Manuscript, Lean 4, and Python Suite}
+\label{app:verification_map}
+To facilitate independent audit without duplicating Tables~\ref{tab:lean_theorems}--\ref{tab:spec_gap}, Table~\ref{tab:appendix_map} indexes each section, theorem, and data table of this manuscript against its corresponding \textbf{Layer~I} Lean~4 theorem(s) in \texttt{MeraMathlib/\allowbreak{}Prob1Thresholds.\allowbreak{}lean} and \textbf{Layer~II} Python driver / JSON telemetry log inside \texttt{prob1\_\allowbreak{}complete\_\allowbreak{}v2\_\allowbreak{}1}.
+
+\begin{table}[h!]
+\centering
+\caption{File-level traceability map linking manuscript sections, theorems, and tables to \textbf{Layer~I} Lean~4 theorems and \textbf{Layer~II} Python verification scripts / reference JSON outputs.}
+\label{tab:appendix_map}
+\vspace{4pt}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+Manuscript Target & Key Equations / Tables & \textbf{Layer~I} Lean~4 Kernel Theorem(s) & \textbf{Layer~II} Python Driver \& JSON Log \\
+\midrule
+Sec.~\ref{sec:intro} (UV Stiffness) & Eqs.~\eqref{eq:mustar_def}--\eqref{eq:finite_stiffness_action} & Thm~1 (\texttt{cyclotomic\_unit\_...}) & \texttt{step1\_1\_uv\_foundation.\{py,json\}} \\
+Sec.~\ref{sec:condensed_fiber} (KRV \& \(\overline{\mathcal{H}}_{16}\)) & Thm~\ref{thm:krv_nogo}, Eqs.~\eqref{eq:H16_factorization}--\eqref{eq:dynkin_indices_64} & Thms~2, 3, 4 (\texttt{krv\_bare\_...}, \texttt{su9\_...}) & \texttt{step1\_2a\_*}, \texttt{step1\_2b\_*.\{py,json\}} \\
+Sec.~\ref{sec:gauge_thresholds}.1--2 (\texttt{K3} Bulk) & Thm~\ref{thm:k3_inversion}, Eqs.~\eqref{eq:weinberg_hall}--\eqref{eq:k3_shifts} & Thms~4, 9 (\texttt{k3\_bulk\_odd\_coset\_...}) & \texttt{step1\_3\_*}, \texttt{step1\_6a\_*.\{py,json\}} \\
+Sec.~\ref{sec:gauge_thresholds}.3 (Boundary/PV) & Eqs.~\eqref{eq:chiral_charge_split}--\eqref{eq:geom_mean_dw}, Table~\ref{tab:master_synthesis} & Thm~10 (\texttt{three\_gen\_weyl48\_...}) & \texttt{step1\_6b\_domain\_wall\_*.\{py,json\}} \\
+Sec.~\ref{sec:higgs}.1--2 (Higgs \texttt{V1}--\texttt{V5}) & Thm~\ref{thm:higgs_quartic_sum}, Eqs.~\eqref{eq:quartic_index_sums}--\eqref{eq:two_harmonic_flattening}, Table~\ref{tab:higgs_variants} & Thm~5 (\texttt{higgs\_mixed\_64\_...}) & \texttt{step1\_4a\_higgs\_quartic\_*.\{py,json\}} \\
+Sec.~\ref{sec:metastability} (Metastability) & Eq.~\eqref{eq:uv_cw_restoration}, Table~\ref{tab:metastability} & Thm~5 (portal trace input) & \texttt{step1\_8\_referee\_audit.\{py,json\}} \\
+Sec.~\ref{sec:strong_cp} (Strong-CP) & Thms~\ref{thm:mirror_phase_cancel}--\ref{thm:strong_cp_traces}, Eq.~\eqref{eq:mirror_det_cancel}, Table~\ref{tab:strong_cp} & Thms~6, 7, 8 (\texttt{mirror\_...}, \texttt{strong\_cp\_...}) & \texttt{step1\_4b\_strong\_cp\_1loop\_*.\{py,json\}} \\
+Sec.~\ref{sec:three_loop} (3L, \(\xi\), \(m_c/m_u\)) & Eq.~\eqref{eq:uniform_xi_slopes}, Tables~\ref{tab:scale_refutation}--\ref{tab:mc_over_mu} & --- (Continuum RGE \& PDG/FLAG audit) & \texttt{step1\_7\_*}, \texttt{step1\_8\_*.\{py,json\}} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{thebibliography}{99}
+\small\setlength{\itemsep}{1.8pt}\setlength{\parskip}{0pt}
+\bibitem{PaperI_v1} Kent~Abe, ``Standard Model Structure from \(SU(2)_8\) Entanglement Renormalization'' (Version \texttt{v1.0.0}, December 2026), Zenodo DOI:~\href{https://doi.org/10.5281/zenodo.25146657}{10.5281/zenodo.25146657}, GitHub:~\url{https://github.com/nerosbay/su2-8-mera-sm}.
+\bibitem{PDG2024} S.~Navas \textit{et al.} (Particle Data Group), ``Review of Particle Physics,'' Phys.\ Rev.\ D \textbf{110}, 030001 (2024).
+\bibitem{LevinWen2005} M.~A.~Levin and X.-G.~Wen, ``String-net condensation: A physical mechanism for topological phases,'' Phys.\ Rev.\ B \textbf{71}, 045110 (2005).
+\bibitem{KRV2009} R.~K\"onig, B.~W.~Reichardt, and G.~Vidal, ``Exact entanglement renormalization for string-net models,'' Phys.\ Rev.\ B \textbf{79}, 195123 (2009).
+\bibitem{Weinberg1980} S.~Weinberg, ``Effective gauge theories,'' Phys.\ Lett.\ B \textbf{91}, 51 (1980).
+\bibitem{Hall1981} L.~J.~Hall, ``Grand unification of effective gauge theories,'' Nucl.\ Phys.\ B \textbf{178}, 75 (1981).
+\bibitem{Neuberger1998} H.~Neuberger, ``Exactly massless quarks on the lattice,'' Phys.\ Lett.\ B \textbf{417}, 141 (1998).
+\bibitem{KikukawaYamada1999} Y.~Kikukawa and A.~Yamada, ``Weak coupling expansion of massless QCD with a Ginsparg--Wilson fermion and axial U(1) anomaly,'' Phys.\ Lett.\ B \textbf{448}, 265 (1999).
+\bibitem{KNS1981} H.~Kawai, R.~Nakayama, and K.~Seo, ``Comparison of the lattice \(\Lambda\) parameter with the continuum \(\Lambda\) parameter in massless QCD,'' Nucl.\ Phys.\ B \textbf{189}, 40 (1981).
+\bibitem{LuscherWeisz1995} M.~L\"uscher and P.~Weisz, ``Computation of the relation between the bare lattice coupling and the \(\overline{\mathrm{MS}}\) coupling in \(SU(N)\) gauge theories to two loops,'' Nucl.\ Phys.\ B \textbf{452}, 234 (1995).
+\bibitem{WangWen2019} J.~Wang and X.-G.~Wen, ``A Solution to the \(1+1\)D Gauged Chiral Fermion Problem,'' Phys.\ Rev.\ D \textbf{99}, 111501(R) (2019), arXiv:1807.05998 [hep-lat]; Y.-Z.~You, Y.~BenTov, and C.~Xu, ``Interacting Topological Superconductors and possible Origin of \(16n\) Chiral Fermions in the Standard Model,'' arXiv:1402.4151 [cond-mat.str-el] (2014).
+\bibitem{RazamatTong2021} S.~S.~Razamat and D.~Tong, ``Gapped chiral fermions,'' Phys.\ Rev.\ X \textbf{11}, 011063 (2021).
+\bibitem{Buttazzo2013} D.~Buttazzo, G.~Degrassi, P.~P.~Giardino, G.~F.~Giudice, F.~Sala, A.~Salvio, and A.~Strumia, ``Investigating the near-criticality of the Higgs boson,'' JHEP \textbf{12}, 089 (2013).
+\bibitem{Mihaila2012} L.~N.~Mihaila, J.~Salomon, and M.~Steinhauser, ``Gauge coupling beta functions in the Standard Model to three loops,'' Phys.\ Rev.\ Lett.\ \textbf{108}, 151602 (2012).
+\bibitem{Chetyrkin2000} K.~G.~Chetyrkin, J.~H.~K\"uhn, and M.~Steinhauser, ``RunDec: A Mathematica package for running and decoupling of the strong coupling and quark masses,'' Comput.\ Phys.\ Commun.\ \textbf{133}, 43 (2000), arXiv:hep-ph/0004189.
+\bibitem{CODATA2022} P.~J.~Mohr, D.~B.~Newell, B.~N.~Taylor, and E.~Tiesinga, ``CODATA Recommended Values of the Fundamental Physical Constants: 2022,'' Rev.\ Mod.\ Phys.\ \textbf{97}, 025002 (2025).
+\bibitem{FLAG2024} Y.~Aoki \textit{et al.} (Flavour Lattice Averaging Group), ``FLAG Review 2024,'' Phys.\ Rev.\ D \textbf{113}, 014508 (2026), DOI:~\href{https://doi.org/10.1103/nfzp-p5dn}{10.1103/nfzp-p5dn}, arXiv:2411.04268 [hep-lat].
+\bibitem{Lean4Mathlib} L.~de~Moura and S.~Ullrich, ``The Lean~4 theorem prover and programming language,'' in \textit{CADE-28}, LNCS \textbf{12699}, 625 (2021); The mathlib Community, ``The Lean mathematical library,'' in \textit{CPP~2020}, 367 (2020).
+\bibitem{FKS1993} S.~Fanchiotti, B.~A.~Kniehl, and A.~Sirlin, ``Incorporation of QCD effects in basic corrections of the electroweak theory,'' Phys.\ Rev.\ D \textbf{48}, 307 (1993).
+\bibitem{BaezHuerta2010} J.~C.~Baez and J.~Huerta, ``The Algebra of Grand Unified Theories,'' Bull.\ Am.\ Math.\ Soc.\ \textbf{47}, 483--552 (2010), arXiv:0904.1556 [hep-th].
+\bibitem{TodorovDV2018} I.~Todorov and M.~Dubois-Violette, ``Deducing the symmetry of the standard model from the automorphism and structure groups of the exceptional Jordan algebra,'' Int.\ J.\ Mod.\ Phys.\ A \textbf{33}, 1850118 (2018), arXiv:1806.09450 [hep-th].
+\bibitem{Sumino2009} Y.~Sumino, ``Family Gauge Symmetry and Koide's Mass Formula,'' Phys.\ Lett.\ B \textbf{671}, 477--480 (2009), DOI:~\href{https://doi.org/10.1016/j.physletb.2008.12.060}{10.1016/j.physletb.2008.12.060}, arXiv:0812.2090 [hep-ph].
+\bibitem{Kartavtsev2011} A.~Kartavtsev, ``A remark on the Koide relation for quarks,'' arXiv:1111.0480 [hep-ph] (2011).
+\bibitem{Kleppe2025} A.~C.~Kleppe, ``Quark mass matrices inspired by a numerical relation,'' in \textit{Proc.\ 27th Workshop ``What Comes Beyond the Standard Models''}, Vol.~25, pp.~87--101 (2024), arXiv:2504.02104 [hep-ph] (2025).
+\bibitem{Shulga2026} K.~Shulga, ``Charged-Lepton Koide Geometry from a Green-Dressed Compact Family Cycle,'' J.\ Phys.\ G: Nucl.\ Part.\ Phys.\ \textbf{53}, 105001 (2026), DOI:~\href{https://doi.org/10.1088/1361-6471/aea4ce}{10.1088/1361-6471/aea4ce}, arXiv:2605.10245 [hep-ph].
+\bibitem{Rousselle2026} O.~Rousselle, ``Effective flavor interaction for the charged-lepton mass hierarchy and the Koide relation,'' arXiv:2608.19277 [hep-ph] (2026).
+\bibitem{Craig2026Measure} N.~Craig, ``A gauge-invariant measure for lattice chiral fermions,'' arXiv:2610.09093 [hep-lat] (2026).
+\bibitem{Craig2026Hamiltonian} N.~Craig, ``Hamiltonian Formulation of Chiral Lattice Gauge Theories,'' arXiv:2612.33953 [hep-lat] (2026).
+\end{thebibliography}
+
+\end{document}
